@@ -41,35 +41,35 @@
           "label": "Prescribed punch travel"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-sheet-forming-cover.webp",
-      "cover": "assets/media/university/academic-ansys-sheet-forming-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-1.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-1.webp",
           "caption": "Punch, sheet and die assembly"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-2.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-2.webp",
           "caption": "Sheet-to-die frictional contact"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-3.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-3.webp",
           "caption": "Explicit dynamics mesh"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-4.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-4.webp",
           "caption": "Boundary conditions and prescribed displacement"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-5.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-5.webp",
           "caption": "Total deformation contour — assembly"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-6.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-6.webp",
           "caption": "Equivalent stress contour"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-7.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-7.webp",
           "caption": "Equivalent stress time history"
         }
       ],
@@ -118,39 +118,39 @@
           "label": "Final input speed"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-crank-slider-cover.webp",
-      "cover": "assets/media/university/academic-ansys-crank-slider-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-1.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-1.webp",
           "caption": "Mechanism coordinate systems"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-2.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-2.webp",
           "caption": "Revolute joint definition"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-3.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-3.webp",
           "caption": "Translational joint definition"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-4.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-4.webp",
           "caption": "Prescribed crank rotational velocity"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-5.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-5.webp",
           "caption": "Slider X-position over time"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-6.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-6.webp",
           "caption": "Slider velocity over time"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-7.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-7.webp",
           "caption": "Slider acceleration over time"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-8.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-8.webp",
           "caption": "Crank joint moment history"
         }
       ],
@@ -199,31 +199,31 @@
           "label": "Simulated max deformation"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-bracket-cover.webp",
-      "cover": "assets/media/university/academic-ansys-bracket-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-bracket-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-bracket-1.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-1.webp",
           "caption": "Bracket geometry"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-2.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-2.webp",
           "caption": "Finite element mesh"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-3.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-3.webp",
           "caption": "Fixed support and applied forces"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-4.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-4.webp",
           "caption": "Total deformation contour"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-5.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-5.webp",
           "caption": "Deformation load-step history"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-6.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-6.webp",
           "caption": "Equivalent stress load-step history"
         }
       ],
@@ -787,35 +787,35 @@
           "label": "إزاحة المكبس المفروضة"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-sheet-forming-cover.webp",
-      "cover": "assets/media/university/academic-ansys-sheet-forming-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-1.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-1.webp",
           "caption": "تجميع المكبس والصفيحة والقالب"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-2.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-2.webp",
           "caption": "التلامس الاحتكاكي بين الصفيحة والقالب"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-3.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-3.webp",
           "caption": "شبكة الديناميكا الصريحة"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-4.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-4.webp",
           "caption": "شروط الحدود والإزاحة المفروضة"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-5.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-5.webp",
           "caption": "خريطة التشوه الكلي للتجميع"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-6.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-6.webp",
           "caption": "خريطة الإجهاد المكافئ"
         },
         {
-          "src": "assets/media/university/academic-ansys-sheet-forming-7.webp",
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-7.webp",
           "caption": "منحنى الإجهاد المكافئ مع الزمن"
         }
       ],
@@ -864,39 +864,39 @@
           "label": "سرعة الدخل النهائية"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-crank-slider-cover.webp",
-      "cover": "assets/media/university/academic-ansys-crank-slider-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-1.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-1.webp",
           "caption": "أنظمة إحداثيات الآلية"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-2.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-2.webp",
           "caption": "تعريف المفصل الدوراني"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-3.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-3.webp",
           "caption": "تعريف المفصل الانتقالي"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-4.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-4.webp",
           "caption": "السرعة الزاوية المفروضة للمرفق"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-5.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-5.webp",
           "caption": "موضع المنزلق مع الزمن"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-6.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-6.webp",
           "caption": "سرعة المنزلق مع الزمن"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-7.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-7.webp",
           "caption": "تسارع المنزلق مع الزمن"
         },
         {
-          "src": "assets/media/university/academic-ansys-crank-slider-8.webp",
+          "src": "assets/media/university/university/academic-ansys-crank-slider-8.webp",
           "caption": "منحنى عزم مفصل المرفق"
         }
       ],
@@ -945,31 +945,31 @@
           "label": "أقصى تشوه محاكى"
         }
       ],
-      "thumbnail": "assets/media/university/academic-ansys-bracket-cover.webp",
-      "cover": "assets/media/university/academic-ansys-bracket-cover.webp",
+      "thumbnail": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-bracket-cover.webp",
       "gallery": [
         {
-          "src": "assets/media/university/academic-ansys-bracket-1.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-1.webp",
           "caption": "هندسة الحاملة"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-2.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-2.webp",
           "caption": "شبكة العناصر المحددة"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-3.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-3.webp",
           "caption": "التثبيت والقوى المطبقة"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-4.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-4.webp",
           "caption": "خريطة التشوه الكلي"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-5.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-5.webp",
           "caption": "منحنى التشوه خلال التحميل"
         },
         {
-          "src": "assets/media/university/academic-ansys-bracket-6.webp",
+          "src": "assets/media/university/university/academic-ansys-bracket-6.webp",
           "caption": "منحنى الإجهاد المكافئ خلال التحميل"
         }
       ],
