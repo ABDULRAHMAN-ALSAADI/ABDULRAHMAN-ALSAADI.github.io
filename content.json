@@ -65,6 +65,8 @@
       "items": [
         "SolidWorks",
         "SolidWorks Simulation",
+        "ANSYS Rigid Dynamics",
+        "ANSYS Mechanical",
         "FEA",
         "Topology Optimization",
         "DFM",

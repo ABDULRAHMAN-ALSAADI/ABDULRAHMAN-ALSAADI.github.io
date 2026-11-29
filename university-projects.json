@@ -1,6 +1,237 @@
 {
   "en": [
     {
+      "id": "academic-ansys-sheet-forming",
+      "academic": true,
+      "title": "Sheet Metal Forming — Explicit Dynamics",
+      "short": "Sheet metal forming",
+      "category": "CAE & Engineering Simulation",
+      "year": "2026",
+      "timeline": "Jun 2026 · Karabük University",
+      "role": "University engineering project",
+      "status": "Academic simulation",
+      "tagline": "Nonlinear punch-and-die simulation with frictional contact and elastoplastic sheet behavior.",
+      "summary": "Investigated the deformation of a 2 mm sheet between a rigid punch and die using ANSYS Mechanical 2025 R2 and the AUTODYN explicit solver. The academic study used a bilinear isotropic hardening material model, frictional contacts, a fixed die and prescribed punch displacement.",
+      "features": [
+        "Imported a three-body STEP assembly and assigned rigid tooling and a flexible sheet.",
+        "Defined two frictional contact regions and local mesh controls, including 1 mm body sizing.",
+        "Configured two explicit load steps with a final prescribed punch displacement of 10 mm over 1.01 ms.",
+        "Evaluated equivalent von Mises stress and deformation contours and time histories."
+      ],
+      "results": "The model used 15,815 nodes and 18,280 elements. At the final simulated time, maximum total deformation was 10.506 mm and maximum equivalent stress was 868.04 MPa. These outputs reflect the prescribed rapid loading and assumed material/contact model; mesh convergence, physical forming performance and product quality were not established.",
+      "tags": [
+        "ANSYS Mechanical",
+        "Explicit Dynamics",
+        "AUTODYN",
+        "Nonlinear FEA",
+        "Frictional Contact",
+        "Elastoplasticity"
+      ],
+      "metrics": [
+        {
+          "value": "2 mm",
+          "label": "Sheet thickness"
+        },
+        {
+          "value": "18,280",
+          "label": "Mesh elements"
+        },
+        {
+          "value": "10 mm",
+          "label": "Prescribed punch travel"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-1.webp",
+          "caption": "Punch, sheet and die assembly"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-2.webp",
+          "caption": "Sheet-to-die frictional contact"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-3.webp",
+          "caption": "Explicit dynamics mesh"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-4.webp",
+          "caption": "Boundary conditions and prescribed displacement"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-5.webp",
+          "caption": "Total deformation contour — assembly"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-6.webp",
+          "caption": "Equivalent stress contour"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-7.webp",
+          "caption": "Equivalent stress time history"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "academic-ansys-crank-slider",
+      "academic": true,
+      "title": "Crank-Slider Mechanism — Rigid Body Dynamics",
+      "short": "Crank-slider dynamics",
+      "category": "CAE & Engineering Simulation",
+      "year": "2026",
+      "timeline": "May 2026 · Karabük University",
+      "role": "University engineering project",
+      "status": "Academic simulation",
+      "tagline": "Transient multibody analysis of rotary-to-linear motion, joint reactions and slider kinematics.",
+      "summary": "Simulated a four-body crank-slider mechanism in ANSYS Rigid Dynamics. The model used a fixed base, three revolute joints and one translational joint, with a prescribed crank angular velocity ramp over five seconds.",
+      "features": [
+        "Imported the mechanism geometry and configured rigid bodies and joint coordinate systems.",
+        "Defined five joint connections to constrain the mechanism motion.",
+        "Applied a rotational velocity ramp from 0 to 2 rad/s over five seconds.",
+        "Recorded position, velocity, acceleration, angular acceleration, joint force, moment and crank rotation using solution probes."
+      ],
+      "results": "The reported slider X-position ranged from 665.30 to 768.67 mm, giving a 103.37 mm simulated travel range. The maximum absolute sampled slider velocity was approximately 78.58 mm/s. The study characterizes numerical mechanism motion and joint reactions under the prescribed input, not measured hardware performance or flexible-body stresses.",
+      "tags": [
+        "ANSYS Rigid Dynamics",
+        "Multibody Dynamics",
+        "Kinematics",
+        "Revolute Joints",
+        "Translational Joints",
+        "Motion Analysis"
+      ],
+      "metrics": [
+        {
+          "value": "5",
+          "label": "Joint connections"
+        },
+        {
+          "value": "103.37 mm",
+          "label": "Simulated travel range"
+        },
+        {
+          "value": "2 rad/s",
+          "label": "Final input speed"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-1.webp",
+          "caption": "Mechanism coordinate systems"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-2.webp",
+          "caption": "Revolute joint definition"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-3.webp",
+          "caption": "Translational joint definition"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-4.webp",
+          "caption": "Prescribed crank rotational velocity"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-5.webp",
+          "caption": "Slider X-position over time"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-6.webp",
+          "caption": "Slider velocity over time"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-7.webp",
+          "caption": "Slider acceleration over time"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-8.webp",
+          "caption": "Crank joint moment history"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "academic-ansys-bracket",
+      "academic": true,
+      "title": "L-Shaped Bracket — Nonlinear Static Structural Analysis",
+      "short": "Bracket structural analysis",
+      "category": "CAE & Engineering Simulation",
+      "year": "2026",
+      "timeline": "Mar 2026 · Karabük University",
+      "role": "University engineering project",
+      "status": "Academic simulation",
+      "tagline": "Elastoplastic finite element analysis of a bracket under two orthogonal loads.",
+      "summary": "Evaluated the structural response of a 15 mm thick L-shaped component in ANSYS Mechanical 2025 R2 using the Mechanical APDL static structural solver. The model used a bilinear isotropic hardening material law, a fixed support and two ramped orthogonal forces of 4,007 N and 4,000 N.",
+      "features": [
+        "Imported the bracket STEP geometry and assigned a material with 187 GPa Young’s modulus and 250 MPa yield strength.",
+        "Generated a 2 mm nominal mesh containing 86,436 nodes and 18,784 elements.",
+        "Applied fixed support and two orthogonal forces using surface loading.",
+        "Reviewed equivalent stress and total deformation contours and load-step histories."
+      ],
+      "results": "At full applied load the solver reported 1.5775 mm maximum deformation and 431.27 MPa maximum von Mises stress. This exceeds the defined 250 MPa yield strength, indicating modeled yielding rather than a successful strength validation. Further mesh convergence, assessment of stress concentrations and physical validation would be required before a design acceptance decision.",
+      "tags": [
+        "ANSYS Mechanical",
+        "Static Structural",
+        "Mechanical APDL",
+        "Nonlinear FEA",
+        "von Mises Stress",
+        "Mesh Generation"
+      ],
+      "metrics": [
+        {
+          "value": "86,436",
+          "label": "Mesh nodes"
+        },
+        {
+          "value": "~4 kN",
+          "label": "Per applied force"
+        },
+        {
+          "value": "1.58 mm",
+          "label": "Simulated max deformation"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-1.webp",
+          "caption": "Bracket geometry"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-2.webp",
+          "caption": "Finite element mesh"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-3.webp",
+          "caption": "Fixed support and applied forces"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-4.webp",
+          "caption": "Total deformation contour"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-5.webp",
+          "caption": "Deformation load-step history"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-6.webp",
+          "caption": "Equivalent stress load-step history"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
+    {
       "id": "academic-suspension",
       "academic": true,
       "title": "Automotive Suspension: Vibration & Fatigue Analysis",
@@ -515,6 +746,237 @@
     }
   ],
   "ar": [
+    {
+      "id": "academic-ansys-sheet-forming",
+      "academic": true,
+      "title": "تشكيل الصفائح المعدنية — الديناميكا الصريحة",
+      "short": "تشكيل الصفائح المعدنية",
+      "category": "الهندسة بمساعدة الحاسوب والمحاكاة",
+      "year": "2026",
+      "timeline": "يونيو 2026، جامعة كارابوك",
+      "role": "مشروع هندسي جامعي",
+      "status": "محاكاة أكاديمية",
+      "tagline": "محاكاة لاخطية لتشكيل صفيحة باستخدام المكبس والقالب مع التلامس الاحتكاكي وسلوك المادة المرن اللدن.",
+      "summary": "دراسة تشوه صفيحة بسماكة 2 مم بين مكبس وقالب صلبين باستخدام ANSYS Mechanical 2025 R2 وحالّ AUTODYN للديناميكا الصريحة. تضمنت الدراسة الأكاديمية نموذج تصلد متساوي الخواص ثنائي الخطية، وتلامساً احتكاكياً، وقالباً مثبتاً وإزاحة محددة للمكبس.",
+      "features": [
+        "استوردت تجميع STEP من ثلاثة أجسام وحددت الأدوات كأجسام صلبة والصفيحة كجسم مرن.",
+        "حددت منطقتي تلامس احتكاكي وضوابط للشبكة المحلية، بما فيها حجم عناصر 1 مم لأحد الأجسام.",
+        "أعددت خطوتي تحميل صريحتين بإزاحة نهائية محددة للمكبس قدرها 10 مم خلال 1.01 مللي ثانية.",
+        "درست خرائط إجهاد فون ميزس المكافئ والتشوه ومنحنيات تغيرهما مع الزمن."
+      ],
+      "results": "استخدم النموذج 15,815 عقدة و18,280 عنصراً. عند نهاية زمن المحاكاة بلغ أقصى تشوه كلي 10.506 مم وأقصى إجهاد مكافئ 868.04 ميغاباسكال. تعكس هذه النتائج التحميل السريع المفروض وافتراضات المادة والتلامس؛ ولم يثبت تقارب الشبكة أو أداء التشكيل الفعلي أو جودة المنتج.",
+      "tags": [
+        "ANSYS Mechanical",
+        "Explicit Dynamics",
+        "AUTODYN",
+        "Nonlinear FEA",
+        "Frictional Contact",
+        "Elastoplasticity"
+      ],
+      "metrics": [
+        {
+          "value": "2 mm",
+          "label": "سماكة الصفيحة"
+        },
+        {
+          "value": "18,280",
+          "label": "عناصر الشبكة"
+        },
+        {
+          "value": "10 mm",
+          "label": "إزاحة المكبس المفروضة"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-sheet-forming-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-1.webp",
+          "caption": "تجميع المكبس والصفيحة والقالب"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-2.webp",
+          "caption": "التلامس الاحتكاكي بين الصفيحة والقالب"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-3.webp",
+          "caption": "شبكة الديناميكا الصريحة"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-4.webp",
+          "caption": "شروط الحدود والإزاحة المفروضة"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-5.webp",
+          "caption": "خريطة التشوه الكلي للتجميع"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-6.webp",
+          "caption": "خريطة الإجهاد المكافئ"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-sheet-forming-7.webp",
+          "caption": "منحنى الإجهاد المكافئ مع الزمن"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "academic-ansys-crank-slider",
+      "academic": true,
+      "title": "آلية المرفق والمنزلق — ديناميكا الأجسام الصلبة",
+      "short": "ديناميكا المرفق والمنزلق",
+      "category": "الهندسة بمساعدة الحاسوب والمحاكاة",
+      "year": "2026",
+      "timeline": "مايو 2026، جامعة كارابوك",
+      "role": "مشروع هندسي جامعي",
+      "status": "محاكاة أكاديمية",
+      "tagline": "تحليل ديناميكي عابر لتحويل الحركة الدورانية إلى خطية وردود أفعال المفاصل وحركيات المنزلق.",
+      "summary": "حاكيت آلية مرفق ومنزلق مكونة من أربعة أجسام باستخدام ANSYS Rigid Dynamics. اشتمل النموذج على قاعدة ثابتة وثلاثة مفاصل دورانية ومفصل انتقالي، مع سرعة زاوية مفروضة للمرفق تزداد تدريجياً خلال خمس ثوانٍ.",
+      "features": [
+        "استوردت هندسة الآلية وأعددت الأجسام الصلبة وأنظمة إحداثيات المفاصل.",
+        "حددت خمس وصلات مفصلية لتقييد حركة الآلية.",
+        "طبقت زيادة تدريجية في السرعة الزاوية من 0 إلى 2 راديان/ثانية خلال خمس ثوانٍ.",
+        "سجلت الموضع والسرعة والتسارع والتسارع الزاوي وقوة المفصل وعزمه ودوران المرفق باستخدام مجسات الحل."
+      ],
+      "results": "تراوح موضع المنزلق على محور X بين 665.30 و768.67 مم، أي مدى حركة محاكى قدره 103.37 مم. وبلغت أكبر قيمة مطلقة للسرعة المسجلة نحو 78.58 مم/ثانية. تصف الدراسة الحركة العددية وردود أفعال المفاصل تحت الدخل المفروض، ولا تمثل قياسات فعلية أو إجهادات أجسام مرنة.",
+      "tags": [
+        "ANSYS Rigid Dynamics",
+        "Multibody Dynamics",
+        "Kinematics",
+        "Revolute Joints",
+        "Translational Joints",
+        "Motion Analysis"
+      ],
+      "metrics": [
+        {
+          "value": "5",
+          "label": "وصلات مفصلية"
+        },
+        {
+          "value": "103.37 mm",
+          "label": "مدى الحركة المحاكى"
+        },
+        {
+          "value": "2 rad/s",
+          "label": "سرعة الدخل النهائية"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-crank-slider-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-1.webp",
+          "caption": "أنظمة إحداثيات الآلية"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-2.webp",
+          "caption": "تعريف المفصل الدوراني"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-3.webp",
+          "caption": "تعريف المفصل الانتقالي"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-4.webp",
+          "caption": "السرعة الزاوية المفروضة للمرفق"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-5.webp",
+          "caption": "موضع المنزلق مع الزمن"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-6.webp",
+          "caption": "سرعة المنزلق مع الزمن"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-7.webp",
+          "caption": "تسارع المنزلق مع الزمن"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-crank-slider-8.webp",
+          "caption": "منحنى عزم مفصل المرفق"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
+    {
+      "id": "academic-ansys-bracket",
+      "academic": true,
+      "title": "حاملة على شكل L — تحليل إنشائي استاتيكي لاخطي",
+      "short": "التحليل الإنشائي للحاملة",
+      "category": "الهندسة بمساعدة الحاسوب والمحاكاة",
+      "year": "2026",
+      "timeline": "مارس 2026، جامعة كارابوك",
+      "role": "مشروع هندسي جامعي",
+      "status": "محاكاة أكاديمية",
+      "tagline": "تحليل بالعناصر المحددة لسلوك مرن لدن لحاملة تحت قوتين متعامدتين.",
+      "summary": "درست الاستجابة الإنشائية لقطعة على شكل L بسماكة 15 مم باستخدام ANSYS Mechanical 2025 R2 وحالّ Mechanical APDL للتحليل الاستاتيكي. استخدم النموذج قانون تصلد متساوي الخواص ثنائي الخطية، وتثبيتاً وقوتين متعامدتين متزايدتين قدرهما 4,007 و4,000 نيوتن.",
+      "features": [
+        "استوردت هندسة الحاملة بصيغة STEP وعينت مادة بمعامل يونغ 187 غيغاباسكال وإجهاد خضوع 250 ميغاباسكال.",
+        "أنشأت شبكة بحجم اسمي 2 مم تضم 86,436 عقدة و18,784 عنصراً.",
+        "طبقت تثبيتاً وقوتين متعامدتين كأحمال سطحية.",
+        "راجعت خرائط الإجهاد المكافئ والتشوه الكلي ومنحنيات خطوات التحميل."
+      ],
+      "results": "عند اكتمال التحميل سجل الحل تشوهاً أقصى قدره 1.5775 مم وإجهاد فون ميزس أقصى قدره 431.27 ميغاباسكال. يتجاوز ذلك إجهاد الخضوع المحدد البالغ 250 ميغاباسكال، مما يشير إلى خضوع في النموذج وليس اعتماداً لمتانة التصميم. يلزم التحقق من تقارب الشبكة وتركيزات الإجهاد والتحقق الفعلي قبل قبول التصميم.",
+      "tags": [
+        "ANSYS Mechanical",
+        "Static Structural",
+        "Mechanical APDL",
+        "Nonlinear FEA",
+        "von Mises Stress",
+        "Mesh Generation"
+      ],
+      "metrics": [
+        {
+          "value": "86,436",
+          "label": "عقد الشبكة"
+        },
+        {
+          "value": "~4 kN",
+          "label": "لكل قوة مطبقة"
+        },
+        {
+          "value": "1.58 mm",
+          "label": "أقصى تشوه محاكى"
+        }
+      ],
+      "thumbnail": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "cover": "assets/media/university/university/academic-ansys-bracket-cover.webp",
+      "gallery": [
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-1.webp",
+          "caption": "هندسة الحاملة"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-2.webp",
+          "caption": "شبكة العناصر المحددة"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-3.webp",
+          "caption": "التثبيت والقوى المطبقة"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-4.webp",
+          "caption": "خريطة التشوه الكلي"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-5.webp",
+          "caption": "منحنى التشوه خلال التحميل"
+        },
+        {
+          "src": "assets/media/university/university/academic-ansys-bracket-6.webp",
+          "caption": "منحنى الإجهاد المكافئ خلال التحميل"
+        }
+      ],
+      "githubUrl": "",
+      "cadUrl": "",
+      "videoUrl": ""
+    },
     {
       "id": "academic-suspension",
       "academic": true,
