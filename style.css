@@ -875,18 +875,17 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 }
 .heroMascot{display:block;width:clamp(88px,8.7vw,144px);height:auto;flex-shrink:0}
 .heroEngineering ul{
-  display:grid;gap:8px;list-style:none;margin:0;padding:0;padding-inline-start:16px;border-inline-start:1px solid #4b8977;
+  display:flex;align-items:center;gap:clamp(8px,1vw,15px);
+  list-style:none;margin:0;padding:0;
 }
-.heroEngineering li{
-  display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;
-  position:relative;line-height:1.2;
+.heroEngineering li span{
+  display:grid;place-items:center;width:clamp(38px,3.4vw,54px);aspect-ratio:1;
+  border:1px solid #386c5c;border-radius:12px;background:#112b24;color:#b3ead5;
 }
-.heroEngineering li::before{
-  content:"";position:absolute;inset-inline-start:-19px;top:.38em;
-  width:5px;height:5px;border-radius:50%;background:#8dd8bd;
+.heroEngineering svg{
+  width:56%;height:auto;fill:none;stroke:currentColor;stroke-width:1.4;
+  stroke-linecap:round;stroke-linejoin:round;
 }
-.heroEngineering strong{font-size:clamp(12px,1.05vw,15px)}
-.heroEngineering small{color:var(--mu);font-size:clamp(11px,.9vw,13px)}
 @media(max-width:960px){
   html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,10.5vw,82px)}
   .heroDrone{width:108px}

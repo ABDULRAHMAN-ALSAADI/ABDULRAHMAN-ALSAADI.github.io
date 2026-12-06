@@ -53,6 +53,9 @@ const ICON = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   projects: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z M3 8l9 5 9-5 M12 13v8"/></svg>',
   university: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v5c4 3 8 3 12 0v-5 M22 9v6"/></svg>',
+  mechanical: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.7 3h4.6l.5 2.5 1.5.9 2.4-.8 2.3 4-1.9 1.7v1.5l1.9 1.7-2.3 4-2.4-.8-1.5.9-.5 2.4H9.7l-.5-2.4-1.5-.9-2.4.8-2.3-4 1.9-1.7v-1.5L3 9.6l2.3-4 2.4.8 1.5-.9z"/><circle cx="12" cy="12" r="3"/></svg>',
+  embedded: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M10 10l-2 2 2 2m4-4 2 2-2 2"/></svg>',
+  simulation: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M12 18v3m-4 0h8m-4-15 4 2.3v4.4L12 15l-4-2.3V8.3zm-4 2.3 4 2.4 4-2.4m-4 2.4V15"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
 
@@ -300,9 +303,9 @@ function home() {
     <div class="heroEngineering">
       <canvas class="heroMascot" width="158" height="140" aria-hidden="true"></canvas>
       <ul aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
-        <li><strong>${tr('Mechanical design', 'التصميم الميكانيكي')}</strong><small dir="ltr">SOLIDWORKS · FEA</small></li>
-        <li><strong>${tr('Embedded programming', 'البرمجة المضمنة')}</strong><small dir="ltr">ESP32 · C++</small></li>
-        <li><strong>${tr('Robotics simulation', 'محاكاة الروبوتات')}</strong><small dir="ltr">ROS 2 · Gazebo</small></li>
+        <li><span role="img" aria-label="${tr('Mechanical design', 'التصميم الميكانيكي')}" title="${tr('Mechanical design', 'التصميم الميكانيكي')}">${ICON.mechanical}</span></li>
+        <li><span role="img" aria-label="${tr('Embedded programming', 'البرمجة المضمنة')}" title="${tr('Embedded programming', 'البرمجة المضمنة')}">${ICON.embedded}</span></li>
+        <li><span role="img" aria-label="${tr('Robotics simulation with ROS 2', 'محاكاة الروبوتات باستخدام ROS 2')}" title="${tr('Robotics simulation with ROS 2', 'محاكاة الروبوتات باستخدام ROS 2')}">${ICON.simulation}</span></li>
       </ul>
     </div>
   </div>
