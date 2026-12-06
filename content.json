@@ -4,9 +4,9 @@
     "role": "Mechatronics Engineer",
     "hello": "Hey, I'm a",
     "pitch": "Robotics · Autonomous Systems · Mechanical Design · R&D",
-    "sub": "I design and build electromechanical and robotic systems across mechanical design, embedded control, autonomy, simulation, systems integration, and physical testing.",
-    "aboutTitle": "I build from mechanical design to intelligent robotic systems",
-    "summary": "I'm a Mechatronics Engineer focused on robotics, autonomous systems, and electromechanical product development. My work spans mechanical design, FEA, embedded control, computer vision, simulation, manufacturing, and systems integration. I enjoy taking ideas from requirements and CAD through prototyping, debugging, and physical validation.",
+    "sub": "I work on robots and other electromechanical systems, from mechanical design to bench testing.",
+    "aboutTitle": "How I work",
+    "summary": "I studied mechatronics and enjoy making things I can test on a bench. In my robotics projects, I've worked on CAD and FEA, fabricated parts, and written code for embedded control and computer vision. My favorite stage is the first test on hardware, when I can see what needs to change in the design or code.",
     "location": "Saudi Arabia",
     "email": "abdulrahman.sa.eng@gmail.com",
     "github": "https://github.com/Abdulrahman-Alsaadi",
@@ -120,7 +120,7 @@
       "id": "smart-methods-internship",
       "company": "Smart Methods",
       "title": "Full Stack Robotics Engineering Internship",
-      "tagline": "Multidisciplinary robotics training across mechanical design, embedded control, kinematics, vision, AI, and robot interfaces",
+      "tagline": "I assembled and programmed a 5-DOF training arm and built web and mobile interfaces to control it.",
       "category": "Internship",
       "year": "2025",
       "timeline": "Jul – Aug 2025",
@@ -165,7 +165,7 @@
         "PHP / MySQL",
         "Flutter"
       ],
-      "summary": "During a two-month robotics training internship, I worked across mechanical design, embedded control, robot kinematics, computer vision, AI, and robotic interfaces. The experience combined CAD and engineering analysis with physical robot assembly, embedded programming, and web/mobile control interfaces.",
+      "summary": "During my two months at Smart Methods, I designed and analyzed robot-arm parts, then assembled and programmed a physical training arm. I worked on its kinematics and web and mobile controls and completed exercises in computer vision and AI.",
       "features": [
         "Designed robotic-arm concepts in SolidWorks, including a complete 5-DOF mechanical assembly with links, joint structures and motor mounts",
         "Redesigned a robotic-arm joint bracket with an integrated bearing housing and evaluated it using SolidWorks Simulation FEA",
@@ -175,7 +175,7 @@
         "Worked on Python/OpenCV computer-vision exercises and AI voice-assistant applications with speech-to-text and text-to-speech integration"
       ],
       "architecture": "The internship was structured as a multidisciplinary robotics training program. Mechanical CAD and analysis tasks were paired with embedded-control exercises and software interfaces, allowing each subsystem to be developed independently and then connected through robot-control workflows.",
-      "results": "Completed the internship with hands-on exposure across the full robotics stack, from mechanical concepts and actuator sizing to embedded control, computer vision, and operator interfaces. Project repositories and training work were documented on GitHub.",
+      "results": "I documented the training exercises and project repositories on GitHub.",
       "metrics": [
         {
           "value": "Internship",
@@ -199,7 +199,7 @@
       "id": "wash-thru-panel-assembly",
       "company": "Wash Thru",
       "title": "Industrial Control Panel Assembly & Wiring",
-      "tagline": "Hands-on industrial control-panel assembly, wiring and electrical documentation",
+      "tagline": "I assembled and wired industrial control panels using electrical schematics.",
       "category": "Internship",
       "year": "2025",
       "timeline": "Jun – Jul 2025",
@@ -223,7 +223,7 @@
         "Contactors",
         "Motor Protection"
       ],
-      "summary": "During a two-month internship at Wash Thru, I worked on the assembly and wiring of customized industrial control panels using electrical schematics and wiring diagrams.",
+      "summary": "During my two-month internship at Wash Thru, I helped assemble and wire custom control panels. I followed the electrical schematics and wiring diagrams for each panel.",
       "features": [
         "Interpreted electrical schematics and wiring diagrams to position components and prepare connections.",
         "Worked with PLC modules, contactors, relays, motor overloads, variable frequency drives, energy meters, phase-failure relays and terminal blocks.",
@@ -393,7 +393,7 @@
     {
       "id": "scara-robotic-arm",
       "title": "3-DOF SCARA Robotic Arm",
-      "tagline": "Independently designed, manufactured, programmed, and physically validated from CAD to autonomous cell integration.",
+      "tagline": "I designed, built and programmed this SCARA arm, then tested it as part of an automated box transfer system.",
       "category": "Robotic Arms & Manipulation",
       "year": "2026",
       "timeline": "Apr – Jun 2026, Karabük",
@@ -432,7 +432,7 @@
         "MQTT",
         "NEMA 17"
       ],
-      "summary": "A 3-DOF SCARA robotic arm independently developed from concept to physical prototype. I owned the mechanical design, DFM, dimensional tolerancing, bearing fits, BOM, manufacturing drawings, FDM production, assembly, electronics, ESP32 firmware, kinematics, browser-based control, testing, and MQTT integration.",
+      "summary": "I built this 3-DOF SCARA arm on my own. I designed it for FDM printing, chose tolerances and bearing fits, and prepared the parts list and manufacturing drawings. After assembly and wiring, I wrote the ESP32 firmware and kinematics, built the browser controls, and tested the arm with the rest of the system over MQTT.",
       "features": [
         "Two-stage GT2 belt transmission with NEMA 17 steppers, DRV8825 drivers, bearings, limit switches, and servo gripper",
         "DFM, dimensional tolerancing, fits and clearances, and bearing-fit principles applied through physical prototyping",
@@ -441,7 +441,7 @@
         "Three-node MQTT integration with a vision-enabled conveyor and mobile robot for autonomous box transfer and handling"
       ],
       "architecture": "The ESP32 handles automatic homing, motion limits, forward and inverse kinematics, Cartesian point commands, stepper control, gripper operation, and stored motion recipes. A browser interface supports manual control, point-to-point motion, sequence creation, storage, and playback. MQTT connects the arm to a vision-enabled conveyor and mobile robot so subsystems can trigger the next stage of the automated material-handling sequence.",
-      "results": "Topology optimization drove a physical redesign of Arm Link 1, reducing mass by 16.5% from 201 g to 168 g while retaining critical mounting and load-bearing regions. The revised PLA+ components were manufactured and tested, the arm repeatedly handled a 100 g payload at full extension, and the integrated system demonstrated autonomous box transfer and handling.",
+      "results": "I used topology optimization to redesign the first link. Its mass dropped from 201 g to 168 g (16.5%), with the mounting and load-bearing areas intact. I printed the revised parts in PLA+ and tested them on the arm. It repeatedly handled 100 g at full extension and transferred boxes in the automated cell.",
       "metrics": [
         {
           "label": "Reach",
@@ -488,15 +488,15 @@
       ],
       "status": "Physically Validated",
       "contribution": [
-        "Owned the full CAD-to-hardware workflow: mechanical design, DFM, fits/tolerances, BOM, drawings, FDM manufacturing, and assembly.",
-        "Implemented the ESP32 control system, homing logic, forward/inverse kinematics, browser interface, and MQTT integration.",
-        "Planned and executed physical testing, redesign iterations, and payload validation."
+        "Designed the parts for printing and prepared the drawings and parts list.",
+        "Wrote the ESP32 code for homing and forward and inverse kinematics. Built the browser controls and connected the arm to the rest of the cell over MQTT.",
+        "Planned the physical tests, revised the design, and checked the payload at full extension."
       ]
     },
     {
       "id": "wd-drone-teknofest-2026",
       "title": "WD Drone: TEKNOFEST 2026",
-      "tagline": "Autonomous rotary-wing UAV developed from requirements and simulation through integration and flight testing.",
+      "tagline": "I developed the autonomous flight logic in simulation, integrated the onboard computer with the flight controller, and helped run 15 flight tests.",
       "category": "UAVs & Drones",
       "year": "2026",
       "timeline": "Feb – Jul 2026, Karabük",
@@ -534,7 +534,7 @@
         "Cube Orange",
         "SolidWorks FEA"
       ],
-      "summary": "A six-month multidisciplinary UAV R&D project for TEKNOFEST 2026. I contributed to system requirements, UAV architecture, autonomy and simulation, computer vision, flight-controller integration, technical coordination, mechanical development, and staged physical testing across a six-member team.",
+      "summary": "Six of us worked on the WD Drone for six months for TEKNOFEST 2026. I worked on the flight software, simulation and onboard integration. I also helped define the system requirements, work through mechanical and assembly issues, and plan and run tests.",
       "features": [
         "System requirements, UAV architecture, component selection, BOM/costing, and technical documentation during the R&D phase",
         "Mechanical development support including component placement, BOM development, prototyping, assembly, fastener selection, SolidWorks structural FEA, and physical load validation",
@@ -594,16 +594,16 @@
       ],
       "status": "Flight Tested",
       "contribution": [
-        "Primary ownership: autonomy and simulation architecture, Gazebo/ArduPilot SITL environment, Pi–Cube Orange integration, and OpenCV mission logic.",
-        "Contributed to system requirements, component selection, BOM/costing, technical documentation, and day-to-day team coordination.",
-        "Supported mechanical development, assembly, troubleshooting, and staged physical testing."
+        "Set up Gazebo and ArduPilot SITL, wrote the OpenCV mission logic, and connected the Raspberry Pi to the Cube Orange flight controller.",
+        "Helped define requirements, select components, estimate costs and prepare the parts list and technical documentation. I also helped coordinate the team's day-to-day work.",
+        "Helped with mechanical development, assembly, troubleshooting and testing."
       ]
     },
     {
       "id": "6DOF_ROBOTIC_ARM",
       "title": "6-DOF Cycloidal Robot Arm",
       "short": "6-DOF Cycloidal Arm",
-      "tagline": "Custom 6-DOF cycloidal-drive robot arm; mechanical design complete, with prototyping, reducer validation, FEA, and ROS 2 integration in progress.",
+      "tagline": "I finished the mechanical design for a 6-DOF arm with custom cycloidal reducers. Prototyping, reducer testing, FEA and ROS 2 integration are in progress.",
       "category": "Robotic Arms & Manipulation",
       "year": "2026",
       "timeline": "Mechanical design completed Sep 2026 · Prototyping & ROS 2 in progress",
@@ -642,7 +642,7 @@
         "ROS 2",
         "CAD"
       ],
-      "summary": "An original 6-DOF desktop robotic-arm design built around five custom 27:1 cycloidal-reducer joints integrated into the structural links. The completed mechanical-design phase covers kinematic architecture, joint torque and inertia calculations, motor sizing, bearing and shaft selection, fits and tolerances, reducer packaging, DFMA, BOM development, manufacturing drawings, and a synchronized parallel gripper. Physical prototyping and ROS 2/URDF validation are the next stages.",
+      "summary": "I designed this desktop arm around five custom 27:1 cycloidal reducers built into its links. I calculated joint torque and inertia to size the motors and selected the bearings, shafts and fits. I also worked out how to package the reducers, designed a synchronized parallel gripper, and prepared the parts list and drawings for fabrication and assembly. The next steps are a physical prototype and validation with URDF and ROS 2.",
       "features": [
         "6-DOF anthropomorphic cobot-style topology with five custom 27:1 cycloidal-reducer joints",
         "Joint torque and inertia calculations used for actuator sizing and mechanical architecture decisions",
@@ -684,7 +684,7 @@
     {
       "id": "mycobot-280-ros2-simulation",
       "title": "myCobot 280 ROS 2 Learning Simulation",
-      "tagline": "Guided ROS 2 learning project used to practice manipulator modeling, communication, and trajectory control.",
+      "tagline": "I used a simulated myCobot 280 to practice ROS 2 and send joint trajectories to a robot arm.",
       "category": "Learning & Technical Exercises",
       "year": "Personal",
       "timeline": "Personal project",
@@ -702,7 +702,7 @@
         "URDF/Xacro",
         "ros2_control"
       ],
-      "summary": "A guided learning project completed while building practical ROS 2 fundamentals. I configured and simulated a 6-DOF myCobot 280 with ROS 2 Humble, URDF/Xacro, RViz, Gazebo, and ros2_control, then practiced topics, publishers/subscribers, parameters, actions, launch files, state publishing, and FollowJointTrajectory commands.",
+      "summary": "I followed a guided exercise to model and simulate a 6-DOF myCobot 280 with ROS 2 Humble, URDF/Xacro, RViz, Gazebo and ros2_control. I set up launch files, worked with topics, publishers, subscribers, parameters and actions, and practiced publishing joint states and sending FollowJointTrajectory commands.",
       "features": [
         "ROS 2 topics, publishers/subscribers, parameters, actions and launch files",
         "Manipulator motion commanded through FollowJointTrajectory",
@@ -717,8 +717,8 @@
       "short": "ROS 2 Learning Sim",
       "status": "Learning Project",
       "contribution": [
-        "Built as a hands-on ROS 2 learning exercise to understand URDF structure, joint states, and simulation workflow.",
-        "Used as a foundation before moving to custom robot-arm modeling and integration work."
+        "Set up the URDF model and joint states, then ran the arm in simulation.",
+        "Used the exercise to prepare for modeling and integrating my own robot arms."
       ]
     }
   ]
