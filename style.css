@@ -869,15 +869,24 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 @keyframes heroHover{
   50%{transform:translateY(-5px)}
 }
-.heroDisciplines{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-  list-style:none;padding:14px 0 0;margin:clamp(22px,3vw,38px) 0 0;
-  max-width:660px;border-top:1px solid #4b89776b;
+.heroEngineering{
+  display:flex;align-items:center;gap:clamp(16px,2vw,34px);
+  margin-block-start:clamp(18px,2.1vw,30px);
 }
-.heroDisciplines strong,.heroDisciplines small{display:block}
-.heroDisciplines strong{font-size:clamp(12px,1.05vw,16px);line-height:1.25}
-.heroDisciplines small{margin-top:5px;color:var(--mu);font-size:clamp(11px,.9vw,14px);line-height:1.35;text-align:start}
-html[dir='rtl'] .heroDisciplines small[dir='ltr']{text-align:right}
+.heroMascot{display:block;width:clamp(88px,8.7vw,144px);height:auto;flex-shrink:0}
+.heroEngineering ul{
+  display:grid;gap:8px;list-style:none;margin:0;padding:0;padding-inline-start:16px;border-inline-start:1px solid #4b8977;
+}
+.heroEngineering li{
+  display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px;
+  position:relative;line-height:1.2;
+}
+.heroEngineering li::before{
+  content:"";position:absolute;inset-inline-start:-19px;top:.38em;
+  width:5px;height:5px;border-radius:50%;background:#8dd8bd;
+}
+.heroEngineering strong{font-size:clamp(12px,1.05vw,15px)}
+.heroEngineering small{color:var(--mu);font-size:clamp(11px,.9vw,13px)}
 @media(max-width:960px){
   html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,10.5vw,82px)}
   .heroDrone{width:108px}

@@ -214,6 +214,52 @@ function drawHeroDrone(canvas) {
   oval(103, 64, 6, 5);
 }
 
+function drawHeroMascot(canvas) {
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.ceil(canvas.width * dpr);
+  canvas.height = Math.ceil(canvas.height * dpr);
+  ctx.scale(dpr, dpr);
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  const shell = ctx.createLinearGradient(36, 16, 118, 128);
+  shell.addColorStop(0, '#d4eee5');
+  shell.addColorStop(.36, '#9ec9b8');
+  shell.addColorStop(1, '#47766c');
+  const visor = ctx.createLinearGradient(0, 38, 0, 74);
+  visor.addColorStop(0, '#183535');
+  visor.addColorStop(1, '#0a1b20');
+  const shape = (outline, fill, stroke, width = 1) => {
+    const path = new Path2D(outline);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill(path);
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke(path);
+    }
+  };
+
+  shape('M32 129C52 138 106 138 126 129C106 121 52 121 32 129Z', '#0a201a', '#467c6b');
+  shape('M56 128H102M79 17V8', null, '#75baa3');
+  shape('M76 7A3 3 0 1 1 82 7A3 3 0 1 1 76 7Z', '#80e4bd');
+  shape('M52 86Q39 105 29 93L24 80M106 86Q119 105 129 93L134 80', null, '#517e73', 8);
+  shape('M52 85Q39 103 30 92L26 82M106 85Q119 103 128 92L132 82', null, '#a3cdbf', 2);
+  shape('M24 83Q17 80 19 73M24 83Q30 79 27 73M134 83Q141 80 139 73M134 83Q128 79 131 73', null, '#a3cdbf', 2.5);
+  shape('M55 77Q79 68 103 77L105 93Q102 116 79 124Q56 116 53 93Z', shell, '#c1e6d8');
+  shape('M67 88Q79 84 91 88V100Q89 109 79 111Q69 109 67 100Z', '#175347', '#477e70');
+  shape('M73 97H76L78 93L81 101L83 97H86', null, '#99eac9', 1.25);
+  shape('M40 47Q30 46 30 56Q30 66 40 66M118 47Q128 46 128 56Q128 66 118 66', '#31554e', '#9bc6b6');
+  shape('M39 50Q41 29 61 22Q79 16 97 22Q117 29 119 50L118 62Q116 78 102 82Q79 87 56 82Q42 78 40 62Z', shell, '#d4eee5');
+  shape('M48 48Q50 39 64 38H94Q108 39 110 48L109 63Q106 73 95 74H63Q52 73 49 63Z', visor, '#4b756a');
+  shape('M55 46Q59 42 66 42H91', null, '#70a392');
+  shape('M66 54V58M92 54V58M75 62Q79 66 83 62', null, '#d2fae9', 3);
+}
+
 function musnadRain() {
   const letters = Array.from({ length: 29 }, (_, index) => String.fromCodePoint(0x10A60 + index));
   const streams = Array.from({ length: 40 }, (_, column) => {
@@ -251,11 +297,14 @@ function home() {
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
-    <ul class="heroDisciplines" aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
-      <li><strong>${tr('Mechanical design', 'التصميم الميكانيكي')}</strong><small>${tr('SOLIDWORKS · FEA', 'SOLIDWORKS · تحليل العناصر المحدودة')}</small></li>
-      <li><strong>${tr('Electronics', 'الإلكترونيات')}</strong><small>${tr('Sensors · Integration', 'الحساسات · التكامل')}</small></li>
-      <li><strong>${tr('Embedded software', 'البرمجيات المضمنة')}</strong><small dir="ltr">ESP32 · C++</small></li>
-    </ul>
+    <div class="heroEngineering">
+      <canvas class="heroMascot" width="158" height="140" aria-hidden="true"></canvas>
+      <ul aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
+        <li><strong>${tr('Mechanical design', 'التصميم الميكانيكي')}</strong><small dir="ltr">SOLIDWORKS · FEA</small></li>
+        <li><strong>${tr('Embedded programming', 'البرمجة المضمنة')}</strong><small dir="ltr">ESP32 · C++</small></li>
+        <li><strong>${tr('Robotics simulation', 'محاكاة الروبوتات')}</strong><small dir="ltr">ROS 2 · Gazebo</small></li>
+      </ul>
+    </div>
   </div>
   <div class="hireDetails">
     <div class="heroActions">
@@ -447,13 +496,18 @@ function render() {
 let io;
 let rainLayoutObserver;
 function afterRender() {
-  drawHeroDrone(app.querySelector('.heroDrone'));
+  const drone = app.querySelector('.heroDrone');
+  drawHeroDrone(drone);
+  drawHeroMascot(app.querySelector('.heroMascot'));
   rainLayoutObserver?.disconnect();
   rainLayoutObserver = undefined;
   const rain = app.querySelector('.musnadRain');
   if (rain) {
     const homeHero = rain.closest('.homeHero');
-    const protectedAreas = [...homeHero.querySelectorAll('.hin > nav, .hireIntro, .hireDetails')];
+    const nav = homeHero.querySelector('.hin > nav');
+    const intro = homeHero.querySelector('.hireIntro');
+    const details = homeHero.querySelector('.hireDetails');
+    const protectedAreas = [nav, intro, details];
     const updateRainClip = () => {
       const frame = rain.getBoundingClientRect();
       const rectangle = (left, top, right, bottom) => `M ${left} ${top} H ${right} V ${bottom} H ${left} Z`;
@@ -466,12 +520,22 @@ function afterRender() {
           Math.min(frame.height, box.bottom - frame.top + 8)
         );
       });
+      // Join the drone clearance to the intro hole without overlapping it under the even-odd fill rule.
+      const introTop = intro.getBoundingClientRect().top - frame.top;
+      const droneBox = drone.getBoundingClientRect();
+      const droneTop = Math.max(nav.getBoundingClientRect().bottom - frame.top + 8, introTop - drone.offsetHeight - 14);
+      if (droneTop < introTop - 8) {
+        holes.push(rectangle(
+          Math.max(0, droneBox.left - frame.left - 8), droneTop,
+          Math.min(frame.width, droneBox.right - frame.left + 8), introTop - 8
+        ));
+      }
       rain.style.clipPath = `path(evenodd, "${rectangle(0, 0, frame.width, frame.height)} ${holes.join(' ')}")`;
     };
     updateRainClip();
     if ('ResizeObserver' in window) {
       rainLayoutObserver = new ResizeObserver(updateRainClip);
-      for (const area of [rain, ...protectedAreas]) rainLayoutObserver.observe(area);
+      for (const area of [rain, drone, ...protectedAreas]) rainLayoutObserver.observe(area);
     }
     const rainToggle = homeHero.querySelector('.heroMotion');
     rainToggle.addEventListener('click', () => {
