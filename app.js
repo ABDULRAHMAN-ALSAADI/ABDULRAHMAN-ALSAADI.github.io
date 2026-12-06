@@ -128,11 +128,13 @@ ${socials()}${langBtn()}${page !== 'home' ? `<span class="navcta">${arrow(T('con
 <button class="ib st menuBtn" type="button" aria-label="${T('openMenu')}" aria-expanded="false" aria-controls="mpanel" data-menu>${ICON.menu}</button></div>
 <div class="mpanel" id="mpanel"><a href="#/">${T('home')}</a><a href="#/about" data-about>${T('about')}</a><a href="#/projects">${T('projects')}</a><a href="#/experience">${T('experience')}</a><a href="#/certifications" data-certs-link>${T('certNav')}</a>${langBtn(true)}<a class="mc" href="${esc(safeUrl(mail))}">${T('contact')}</a></div></nav>`;
 
+const droneFieldPhoto = 'assets/media/057daea82c91d4ea.jpg';
+
 const card = (p, i, featured = false) => {
   const isScara = p.id === 'scara-robotic-arm';
   const photos = isScara ? [p.gallery?.[13], p.gallery?.[12]].map(safeImg).filter(Boolean) : [];
   const isDrone = p.id === 'wd-drone-teknofest-2026';
-  const dronePhoto = isDrone ? 'assets/media/057daea82c91d4ea.jpg' : '';
+  const dronePhoto = isDrone ? droneFieldPhoto : '';
   const demo = featured && (isScara || isDrone) && p.videoUrl;
   const href = esc(projectPath(p));
   return `<article class="card reveal${p.academic ? ' academicCard' : ''}" style="transition-delay:${(i % 3) * 90}ms">
@@ -358,10 +360,28 @@ function detail(id, group = 'main') {
   const links = [[T('github'), p.githubUrl], [T('demo'), p.videoUrl], [T('cad'), p.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('') || `<span class="mu">${T('coming')}</span>`;
   const sec = (h, body) => body ? `<div class="cols"><h3 class="reveal">${h}</h3><div>${body}</div></div>` : '';
   const stackPreview = (p.tags || []).slice(0, 5).join(', ') + ((p.tags || []).length > 5 ? ` +${p.tags.length - 5} ${T('moreItems')}` : '');
+  const portrait = p.id === 'scara-robotic-arm';
+  const fieldPhoto = p.id === 'wd-drone-teknofest-2026';
+  const leadImage = safeImg(portrait ? p.cover : fieldPhoto ? droneFieldPhoto : '');
+  const intro = `<p class="mu" style="font-size:clamp(18px,1.6vw,22px);max-width:60ch;margin-top:32px">${esc(p.tagline)}</p>${p.status ? `<div class="statusWrap"><span class="statusBadge">${esc(p.status)}</span></div>` : ''}`;
   return `<div class="proj${p.academic ? ' academicProject' : ''}" style="--acc:${A.acc};--acc-soft:${A.soft};--acc-bd:${A.bd};--acc-glow:${A.glow}">
-<div class="cover">${img(p.cover || p.thumbnail, p.title, p.short, p.coverPos)}<div class="wrap wide navwrap">${nav('projects')}</div>
-<div class="ttl wrap wide"><span class="k">${catIcon(p.category)}${esc(p.category)}</span><h1 style="font-size:clamp(42px,8vw,108px)">${esc(p.title)}</h1></div></div>
-<main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}<p class="mu" style="font-size:clamp(18px,1.6vw,22px);max-width:60ch;margin-top:32px">${esc(p.tagline)}</p>${p.status ? `<div class="statusWrap"><span class="statusBadge">${esc(p.status)}</span></div>` : ''}
+${leadImage ? `<header class="projectLead">
+  <div class="wrap wide">${nav('projects')}</div>
+  <div class="wrap projectLeadGrid${portrait ? ' projectLeadPortrait' : ''}">
+    <div class="projectLeadText">
+      <span class="k">${catIcon(p.category)}${esc(p.category)}</span>
+      <h1>${esc(p.title)}</h1>
+      ${intro}
+    </div>
+    <figure class="projectLeadPhoto">
+      <img src="${esc(leadImage)}" alt="${portrait
+        ? tr('Full assembly render of the SCARA robotic arm', 'رسم ثلاثي الأبعاد يظهر ذراع SCARA كاملة')
+        : tr('Completed WD Drone on the field before testing', 'طائرة WD Drone كاملة في ميدان الاختبار')}" width="${portrait ? 1129 : 1600}" height="${portrait ? 1600 : 899}" fetchpriority="high" decoding="async">
+    </figure>
+  </div>
+</header>` : `<div class="cover">${img(p.cover || p.thumbnail, p.title, p.short, p.coverPos)}<div class="wrap wide navwrap">${nav('projects')}</div>
+<div class="ttl wrap wide"><span class="k">${catIcon(p.category)}${esc(p.category)}</span><h1 style="font-size:clamp(42px,8vw,108px)">${esc(p.title)}</h1></div></div>`}
+<main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}${leadImage ? '' : intro}
 <div class="bar"><div><small>${T('timeline')}</small>${esc(p.timeline || p.year)}</div><div><small>${T('role')}</small>${esc(p.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
 ${projectHighlights[p.id] ? `<dl class="projectHighlights">${projectHighlights[p.id].map(([en, ar], index) => `<div><dt>${[
   tr('What I owned', 'مسؤوليتي'), tr('What I developed', 'ما طوّرته'), tr('Results', 'النتائج')
