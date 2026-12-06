@@ -218,12 +218,17 @@ function drawHeroCompanions(root) {
       line([[43, 54], [57, 54]]);
       line([[78, 54], [89, 54]]);
     },
-    hexapod(line, oval) {
-      line([[42, 37], [56, 22], [77, 22], [91, 37], [78, 54], [56, 54], [42, 37]]);
-      line([[53, 39], [61, 30], [73, 30], [80, 39], [73, 46], [61, 46], [53, 39]]);
-      for (const [x, y, x2, y2, x3, y3] of [[51, 26, 34, 15, 14, 20], [43, 36, 23, 35, 7, 47], [53, 48, 31, 54, 20, 70], [81, 26, 98, 15, 118, 20], [90, 36, 111, 35, 127, 47], [81, 48, 102, 54, 113, 70]]) {
-        line([[x, y], [x2, y2], [x3, y3]]);
-        oval(x2, y2, 2.5, 2.5);
+    humanoid(line, oval) {
+      line([[58, 17], [59, 10], [64, 6], [72, 6], [77, 10], [78, 17], [75, 24], [61, 24], [58, 17]]);
+      line([[63, 15], [73, 15]]);
+      line([[63, 24], [63, 28], [54, 31], [55, 42], [60, 49], [76, 49], [81, 42], [82, 31], [73, 28], [73, 24]]);
+      line([[57, 34], [68, 37], [79, 34]]);
+      for (const side of [-1, 1]) {
+        const trace = points => line(points.map(([x, y]) => [68 + side * x, y]));
+        oval(68 + side * 16, 33, 3.5, 4);
+        trace([[19, 34], [22, 45], [22, 53], [20, 58], [17, 57], [18, 51], [17, 43], [14, 37]]);
+        trace([[8, 49], [11, 54], [10, 63], [8, 74], [10, 78], [3, 78], [3, 72], [4, 63], [3, 55], [0, 53]]);
+        oval(68 + side * 7, 63, 2.5, 2.5);
       }
     }
   };
@@ -258,14 +263,15 @@ function drawHeroCompanions(root) {
 function musnadRain() {
   const letters = Array.from({ length: 29 }, (_, index) => String.fromCodePoint(0x10A60 + index));
   const streams = Array.from({ length: 40 }, (_, column) => {
-    const length = 8 + (column * 7 % 21);
+    const length = 6 + (column * 7 % 12);
     const glyphs = Array.from({ length }, (_, row) => {
       const index = (column * 17 + row * 11 + row * row * 3 + column * row) % letters.length;
       return letters[index];
     });
-    const top = (column * 37 % 94) - 24;
-    const delay = (column * 13 % 19) * 35;
-    return `<span class="musnadStream" style="--rain-top:${top}%;--rain-delay:${delay}ms">${glyphs.slice(0, -1).join('\n')}
+    const duration = 5.9 + (column * 1.7 % 4.6);
+    const delay = column * 2.3 % duration;
+    const rest = (column * 37 % 80) - 20;
+    return `<span class="musnadStream" style="--rain-duration:${duration}s;--rain-delay:-${delay}s;--rain-rest:${rest}cqh">${glyphs.slice(0, -1).join('\n')}
 <b>${glyphs.at(-1)}</b></span>`;
   });
   return `<div class="musnadRain" aria-hidden="true">${streams.join('')}</div>`;
@@ -273,13 +279,15 @@ function musnadRain() {
 
 function home() {
   const role = String(SITE.role || '').split(' ');
+  const title = LANG === 'en'
+    ? Array.from(role[0], (letter, index) => `<i style="--letter-index:${index}">${esc(letter)}</i>`).join('')
+    : esc(role[0]);
   const featured = DATA.slice(0, 3);
   return `<header class="hero homeHero" data-spot><div class="spot"></div>${musnadRain()}
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
-    <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
-    <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}">${esc(role[0])}</span><span class="grad${LANG === 'ar' ? ' typedTitle' : ''}">${esc(role.slice(1).join(' '))}</span></h1>
+    <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
       'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
       'أحوّل الأفكار الهندسية إلى أجهزة تعمل فعليًا. أجمع بين التصميم الميكانيكي والإلكترونيات والبرمجيات المضمنة وتكامل الأنظمة، من الفكرة الأولى حتى الاختبار العملي.'
@@ -288,17 +296,24 @@ function home() {
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
-    <div class="hireDetails">
-      <div class="heroActions"><a class="pill g heroProject" href="#/projects">${tr('Personal Engineering Projects', 'المشاريع الهندسية الشخصية')}<em>${ICON.projects}</em></a>
-      <a class="pill o heroProject" href="#/projects/university">${universityText()}<em>${ICON.university}</em></a><a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a></div>
-      ${cvBtns(true)}
-    </div>
     <div class="heroCompanions" aria-hidden="true">
-      <canvas data-companion="arm" width="136" height="82"></canvas>
-      <canvas data-companion="amr" width="136" height="82"></canvas>
-      <canvas data-companion="hexapod" width="136" height="82"></canvas>
+      <canvas data-companion="arm" width="120" height="82"></canvas>
+      <canvas data-companion="amr" width="127" height="82"></canvas>
+      <canvas data-companion="humanoid" width="136" height="82"></canvas>
     </div>
   </div>
+  <div class="hireDetails">
+    <div class="heroActions">
+      <a class="pill g heroProject" href="#/projects">${tr('Personal Engineering Projects', 'المشاريع الهندسية الشخصية')}<em>${ICON.projects}</em></a>
+      <a class="pill o heroProject" href="#/projects/university">${universityText()}<em>${ICON.university}</em></a>
+    </div>
+    ${cvBtns(true)}
+    <div class="heroContact">
+      <a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+      <button class="heroMotion" type="button" aria-label="${tr('Pause background animation', 'إيقاف حركة الخلفية مؤقتًا')}" aria-pressed="false"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
@@ -476,8 +491,41 @@ function render() {
 }
 
 let io;
+let flightObserver;
 function afterRender() {
   drawHeroCompanions(app);
+  flightObserver?.disconnect();
+  const drone = app.querySelector('.heroDrone');
+  if (drone) {
+    const layout = app.querySelector('.hireHero');
+    const title = layout.querySelector('h1');
+    const actions = layout.querySelector('.hireDetails');
+    const hero = layout.closest('.homeHero');
+    const motion = layout.querySelector('.heroMotion');
+    const positionFlight = () => {
+      const frame = layout.getBoundingClientRect();
+      const heading = title.getBoundingClientRect();
+      const buttons = actions.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = drone;
+      const rtl = document.documentElement.dir === 'rtl';
+      const startX = rtl ? heading.left : heading.right - width;
+      const stacked = buttons.top > heading.bottom;
+      const endX = rtl === stacked ? buttons.left + 12 : buttons.right - width - 12;
+      drone.style.setProperty('--flight-left', `${startX - frame.left}px`);
+      drone.style.setProperty('--flight-top', `${heading.top - frame.top - height}px`);
+      drone.style.setProperty('--flight-x', `${endX - startX}px`);
+      drone.style.setProperty('--flight-y', `${buttons.top - heading.top}px`);
+    };
+    positionFlight();
+    if ('ResizeObserver' in window) {
+      flightObserver = new ResizeObserver(positionFlight);
+      for (const target of [layout, title, actions]) flightObserver.observe(target);
+    }
+    motion.addEventListener('click', () => {
+      const paused = hero.classList.toggle('motionPaused');
+      motion.setAttribute('aria-pressed', String(paused));
+    });
+  }
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {
