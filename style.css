@@ -783,34 +783,19 @@ article.card{position:relative}
   .projectLeadPortrait .projectLeadPhoto{width:min(100%,285px)}
 }
 
-.engineeringLinks{
-  padding:clamp(16px,2.5vw,38px);
-  border:1px solid rgba(107,222,175,.24);
-  border-radius:24px;
-  background:linear-gradient(145deg,#112d24,#0d1513 86%);
+.heroAssembly{display:block;width:100%;height:auto;aspect-ratio:640/530;pointer-events:none}
+.heroProject svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.heroProject em{flex-shrink:0}
+html[dir='rtl'] .heroProject em{transform:none}
+.internshipStack{display:grid;gap:14px}
+.experienceHome .backgroundExp{padding:clamp(16px,2vw,24px)}
+.experienceHome .backgroundExpTop{margin-bottom:10px}
+.experienceHome .backgroundExpHead{margin-bottom:8px}
+.experienceHome .backgroundExpSummary{margin-bottom:12px}
+.experienceHome .backgroundExpTags{margin-bottom:0}
+.homeMain .experienceHome{padding-bottom:clamp(25px,3vw,44px)}
+.homeMain .experienceHome+#about{padding-top:clamp(25px,3vw,44px)}
+@media(max-width:800px){
+  .hireHero{grid-template-columns:minmax(0,1fr);gap:18px}
+  .heroAssembly{width:min(100%,470px);justify-self:center}
 }
-.engineeringLinks h2{
-  font-size:clamp(24px,2.4vw,39px);
-  line-height:1.12;
-  margin-block:0 17px;
-}
-.engineeringLinks ul{list-style:none;margin:0;padding:0}
-.engineeringLinks li{border-top:1px solid rgba(107,222,175,.23)}
-.engineeringLinks a{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto auto;
-  align-items:center;
-  gap:clamp(8px,1.35vw,20px);
-  padding-block:clamp(12px,1.6vw,23px);
-  border-radius:5px;
-}
-.engineeringLinks a:hover .engineeringCopy strong,.engineeringLinks a:focus-visible .engineeringCopy strong{color:var(--em2)}
-.engineeringCopy strong,.engineeringCopy span{display:block}
-.engineeringCopy strong{color:var(--tx);font-size:clamp(14px,1.3vw,18px);margin-bottom:5px}
-.engineeringCopy span{color:var(--mu);font-size:clamp(12px,1.08vw,15px);line-height:1.55}
-.engineeringValue{color:var(--em2);font-size:clamp(15px,1.8vw,28px);font-weight:750;white-space:nowrap}
-.engineeringArrow{color:var(--em2);font-size:18px;transition:transform .2s ease}
-.engineeringLinks a:hover .engineeringArrow{transform:translateX(3px)}
-html[dir='rtl'] .engineeringArrow{scale:-1 1}
-html[dir='rtl'] .engineeringLinks a:hover .engineeringArrow{transform:translateX(-3px)}
-@media(max-width:800px){.hireHero{grid-template-columns:minmax(0,1fr);gap:24px}}

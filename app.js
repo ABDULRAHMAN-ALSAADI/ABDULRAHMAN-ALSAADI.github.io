@@ -51,6 +51,8 @@ const ICON = {
   gh: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>',
   li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  projects: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8l-9-5Z M3 8l9 5 9-5 M12 13v8"/></svg>',
+  university: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5-10-5Z M6 11v5c4 3 8 3 12 0v-5 M22 9v6"/></svg>',
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
 
@@ -125,16 +127,13 @@ function normalizeGallery(items, captions) {
 }
 
 /* ---------- pages ---------- */
-function backgroundExperienceTeaser() {
-  const e = EXP && EXP.length ? EXP[0] : null;
-  if (!e) return '';
+function backgroundExperienceTeaser(e) {
   const tags = (e.tags || []).slice(0, 5);
   return `<a class="backgroundExp reveal" href="#/experience/${esc(e.id)}" aria-label="${esc(T('viewExperience') + ': ' + (e.company || e.title || ''))}">
-    <div class="backgroundExpTop"><span class="k">${T('industry')}</span><span class="backgroundExpArrow" aria-hidden="true">&#8599;</span></div>
+    <div class="backgroundExpTop"><span class="k">${tr('Internship', 'تدريب عملي')}</span><span class="backgroundExpArrow" aria-hidden="true">&#8599;</span></div>
     <div class="backgroundExpHead"><div><h3>${esc(e.company || e.title)}</h3><p class="backgroundExpRole">${esc(e.role || e.title || '')}</p></div><span class="backgroundExpPeriod">${esc(e.timeline || '')}</span></div>
     <p class="backgroundExpSummary">${esc(e.tagline || e.summary || '')}</p>
     ${tags.length ? `<div class="tags backgroundExpTags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-    <span class="backgroundExpLink">${T('viewExperience')} <b aria-hidden="true">&#8594;</b></span>
   </a>`;
 }
 
@@ -171,26 +170,108 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
-function engineeringLinks() {
-  const steps = [
-    ['6DOF_ROBOTIC_ARM', tr('Design', 'التصميم'), '27:1',
-      tr('Custom cycloidal reducers for a 6-DOF arm', 'مخفّضات سيكلويدية مخصّصة لذراع بست درجات حرية')],
-    ['scara-robotic-arm', tr('Build', 'التصنيع'), '17',
-      tr('Parts printed and assembled for the SCARA prototype', 'قطعة طبعتها وجمّعتها لنموذج ذراع SCARA')],
-    ['wd-drone-teknofest-2026', tr('Test', 'الاختبار'), '15',
-      tr('Flight tests I supported on the WD Drone', 'اختبار طيران شاركت فيه مع فريق WD Drone')]
+function drawHeroAssembly(canvas) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const density = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = 640 * density;
+  canvas.height = 530 * density;
+  ctx.scale(density, density);
+
+  const line = (points, color, width = 1) => {
+    ctx.beginPath();
+    points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.lineWidth = width;
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  };
+  const ellipse = (x, y, radius, stroke, fill) => {
+    ctx.beginPath();
+    ctx.ellipse(x, y, radius, radius * .44, 0, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+  };
+  const ring = (y, radius, thickness, hole) => {
+    const x = 320;
+    const scale = radius * .44;
+    ctx.beginPath();
+    ctx.moveTo(x - radius, y);
+    ctx.ellipse(x, y, radius, scale, 0, Math.PI, 0, true);
+    ctx.lineTo(x + radius, y + thickness);
+    ctx.ellipse(x, y + thickness, radius, scale, 0, 0, Math.PI);
+    ctx.closePath();
+    const face = ctx.createLinearGradient(x - radius, y, x + radius, y + thickness);
+    face.addColorStop(0, '#15372e');
+    face.addColorStop(.5, '#0d2822');
+    face.addColorStop(1, '#091a17');
+    ctx.fillStyle = face;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(95,207,168,.65)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+    ellipse(x, y, radius, '#72d8b2', '#173b32');
+    ellipse(x, y, radius - 8, 'rgba(114,216,178,.38)');
+    if (hole) ellipse(x, y, hole, 'rgba(114,216,178,.64)', '#0d231e');
+  };
+
+  ctx.save();
+  ctx.setLineDash([5, 7]);
+  line([[320, 22], [320, 486]], 'rgba(98,210,169,.48)');
+  for (const x of [225, 415]) line([[x, 124], [x, 410]], 'rgba(98,210,169,.26)');
+  ctx.restore();
+  line([[126, 433], [320, 493], [514, 433], [320, 370], [126, 433]], 'rgba(98,210,169,.20)');
+  line([[225, 451], [225, 470], [415, 470], [415, 451]], 'rgba(98,210,169,.28)');
+  line([[220, 473], [231, 467]], 'rgba(98,210,169,.4)');
+  line([[410, 473], [421, 467]], 'rgba(98,210,169,.4)');
+
+  ring(404, 145, 24, 53);
+  for (const offset of [-112, 112]) ellipse(320 + offset, 410, 7, '#69c9a6', '#0b1a16');
+  ring(328, 119, 20, 72);
+  for (let i = 0; i < 8; i++) {
+    const angle = i * Math.PI / 4;
+    ellipse(320 + 94 * Math.cos(angle), 328 + 41 * Math.sin(angle), 5, '#68c7a5', '#0d231e');
+  }
+
+  const teeth = Array.from({ length: 72 }, (_, i) => {
+    const theta = i * Math.PI / 36;
+    const radius = i % 4 === 0 || i % 4 === 3 ? 70 : 81;
+    return [320 + Math.cos(theta) * radius, 249 + Math.sin(theta) * radius * .44];
+  });
+  ctx.beginPath();
+  teeth.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+  ctx.closePath();
+  ctx.fillStyle = '#235044';
+  ctx.fill();
+  ctx.strokeStyle = '#9ce5c9';
+  ctx.lineWidth = 1.35;
+  ctx.stroke();
+  ellipse(320, 249, 52, 'rgba(152,229,201,.55)');
+  ellipse(320, 249, 27, '#9ce5c9', '#0c241d');
+  for (const offset of [-37, 37]) ellipse(320 + offset, 249, 4, '#9ce5c9');
+
+  ring(172, 106, 14, 34);
+  for (const offset of [-81, 81]) ellipse(320 + offset, 175, 5, '#80d6b7', '#0b1a16');
+  ring(95, 25, 54, 0);
+  ellipse(320, 95, 13, 'rgba(152,229,201,.65)');
+  for (const x of [239, 401]) {
+    line([[x - 4, 110], [x - 4, 133], [x + 4, 133], [x + 4, 110]], '#73cdae');
+    ellipse(x, 108, 9, '#94dfc5', '#254a3e');
+    line([[x - 4, 108], [x + 4, 108]], '#a6e8d2');
+  }
+
+  const guides = [
+    [[421, 162], [471, 131], [522, 131]],
+    [[244, 249], [183, 224], [130, 224]],
+    [[434, 328], [488, 301], [539, 301]]
   ];
-  const links = steps.map(([id, label, value, description]) => {
-    const project = DATA.find(p => p.id === id);
-    return project ? `<li><a href="${esc(projectPath(project))}">
-      <div class="engineeringCopy"><strong>${esc(label)}</strong><span>${esc(description)}</span></div>
-      <bdi class="engineeringValue">${esc(value)}</bdi><span class="engineeringArrow" aria-hidden="true">&#8594;</span>
-    </a></li>` : '';
-  }).join('');
-  return links ? `<section class="engineeringLinks" aria-labelledby="engineeringLinksTitle">
-    <h2 id="engineeringLinksTitle">${tr('From design to test', 'من التصميم إلى الاختبار')}</h2>
-    <ul>${links}</ul>
-  </section>` : '';
+  for (const points of guides) {
+    line(points, 'rgba(118,217,183,.56)');
+    const [x, y] = points.at(-1);
+    ellipse(x, y, 4, '#73cdae');
+  }
 }
 
 function home() {
@@ -210,15 +291,16 @@ function home() {
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
     <div class="hireDetails">
-      <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}<a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a></div>
+      <div class="heroActions"><a class="pill g heroProject" href="#/projects">${tr('Personal Engineering Projects', 'المشاريع الهندسية الشخصية')}<em>${ICON.projects}</em></a>
+      <a class="pill o heroProject" href="#/projects/university">${universityText()}<em>${ICON.university}</em></a><a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a></div>
       ${cvBtns(true)}
     </div>
   </div>
-  ${engineeringLinks()}
+  <canvas class="heroAssembly" aria-hidden="true"></canvas>
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
-<section class="wrap sec experienceHome" id="industry"><span class="k reveal">${T("career")}</span><h2 class="reveal">${T("industry")}</h2>${backgroundExperienceTeaser()}</section>
+<section class="wrap sec experienceHome" id="industry"><span class="k reveal">${T("career")}</span><h2 class="reveal">${T("industry")}</h2><div class="internshipStack">${EXP.map(backgroundExperienceTeaser).join('')}</div></section>
 <section class="wrap sec" id="about"><div class="cols" style="border:0;padding:0"><div><span class="k reveal">${T('about')}</span><h2 class="reveal">${esc(SITE.aboutTitle)}</h2></div><div><p class="reveal" style="font-size:clamp(17px,1.5vw,20px)">${esc(SITE.summary)}</p><div id="resume" class="resumeAnchor"><span class="k resumeLabel">${T('resumes')}</span>${cvBtns()}</div></div></div>
 <div class="strip compactStack"><small>${T("coreStack")}</small><ul>${(SITE.stack || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
 <div class="skills">${(C.skills || []).map((g, i) => `<div class="reveal" style="transition-delay:${i * 70}ms"><h3>${esc(g.group)}</h3><div class="tags">${(g.items || []).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}</div></section>
@@ -393,6 +475,7 @@ function render() {
 
 let io;
 function afterRender() {
+  drawHeroAssembly(app.querySelector('.heroAssembly'));
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {
