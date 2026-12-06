@@ -96,7 +96,16 @@ ${demo ? `<a class="cardDemo" href="${esc(safeUrl(demo))}" target="_blank" rel="
 <div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`;
 };
 
-const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>${arrow(T('email'), mail, 'g')}${socials('lg')}</section>
+const contactArrow = (side) => `<svg class="contactArrow contactArrow--${side}" viewBox="0 0 260 92" aria-hidden="true" focusable="false">
+  <path class="contactArrowLine" pathLength="1" d="M5 28C42 10 62 18 85 43S136 89 169 80C199 72 217 58 251 55"/>
+  <path class="contactArrowTip" d="m239 47 13 8-12 10"/>
+</svg>`;
+const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>
+<div class="contactAction">
+  ${contactArrow('left')}
+  <a class="pill g contactEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+  ${contactArrow('right')}
+</div>${socials('lg')}</section>
 <footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
 
 const cvBtns = (withDownloadLabel = false) => `<div class="cvb">${(SITE.cv || []).filter(c => c.file).map(c => `<a class="pill o" href="${esc(safePdf(c.file))}" download="${esc(c.file.startsWith('data:') ? slugFile(c.label) + '.pdf' : basename(c.file))}">${withDownloadLabel ? esc(tr('Download ', 'تحميل ')) : ''}${esc(c.label)}<em aria-hidden="true">&#8595;</em></a>`).join('')}</div>`;
@@ -170,181 +179,178 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
-function drawHeroSystem(canvas) {
+function drawHumanoidBlueprint(canvas) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const density = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = 640 * density;
-  canvas.height = 530 * density;
+  const width = 760;
+  const height = 530;
+  const density = Math.min(3, Math.max(1, (window.devicePixelRatio || 1) * canvas.clientWidth / width));
+  canvas.width = Math.ceil(width * density);
+  canvas.height = Math.ceil(height * density);
   ctx.scale(density, density);
-  ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  const ink = '#93dfc5';
-  const guide = '#416a5d';
-  const glow = '#b1ffd9';
+  ctx.lineCap = 'round';
 
-  function trace(points, color, width = 1) {
+  const bright = '#a1e4cb';
+  const line = '#60998a';
+  const dim = '#366455';
+  const body = '#14392e';
+  const dark = '#0b241d';
+  const callouts = [
+    [tr('Mechanical', 'التصميم'), tr('design', 'الميكانيكي'), 18, 115, [[192, 126], [230, 126], [293, 158]]],
+    [tr('Electronics', 'الإلكترونيات'), '', 18, 248, [[192, 253], [238, 253], [346, 204]]],
+    [tr('Prototype', 'اختبار'), tr('testing', 'النماذج الأولية'), 18, 385, [[192, 397], [240, 397], [318, 471]]],
+    [tr('Programming', 'البرمجة'), '', 586, 115, [[565, 126], [521, 126], [418, 84]]],
+    [tr('Embedded', 'التحكم'), tr('control', 'المضمن'), 586, 248, [[565, 253], [510, 253], [410, 207]]],
+    [tr('Systems', 'تكامل'), tr('integration', 'الأنظمة'), 586, 385, [[565, 397], [522, 397], [422, 309]]]
+  ];
+
+  function path(points, stroke, weight = 1, fill) {
     ctx.beginPath();
     points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.stroke();
-  }
-  function shape(fill, stroke = ink, width = 1.2) {
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (fill) {
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+    }
+    ctx.lineWidth = weight;
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
     ctx.stroke();
   }
-  function rect(x, y, w, h, radius, fill, stroke) {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, radius);
-    shape(fill, stroke);
-  }
-  function circle(x, y, radius, fill, stroke = ink) {
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    shape(fill, stroke);
-  }
-  function label(text, x, y, color = ink) {
-    ctx.font = '600 13px ui-monospace, monospace';
-    ctx.fillStyle = color;
-    ctx.textAlign = 'left';
-    ctx.fillText(text, x, y);
-  }
-  function ellipse(x, y, rx, ry, fill, stroke = ink) {
+
+  function ellipse(x, y, rx, ry, stroke, fill) {
     ctx.beginPath();
     ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    shape(fill, stroke);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
   }
 
-  const firmwareTrace = [[533, 153], [579, 188], [579, 422], [535, 464], [133, 464], [113, 443], [113, 402]];
-  const motorTrace = [[172, 358], [204, 358], [231, 386], [283, 386]];
-  function pulse(points, progress) {
-    if (progress <= 0 || progress >= 1) return;
-    const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
-    let distance = progress * lengths.reduce((sum, length) => sum + length, 0);
-    const i = lengths.findIndex(length => {
-      if (distance <= length) return true;
-      distance -= length;
-      return false;
-    });
-    if (i < 0) return;
-    const [x, y] = points[i];
-    const [endX, endY] = points[i + 1];
-    const t = distance / lengths[i];
-    ctx.save();
-    ctx.shadowColor = glow;
-    ctx.shadowBlur = 16;
-    circle(x + (endX - x) * t, y + (endY - y) * t, 4, glow, glow);
-    ctx.restore();
-  }
-
-  function firmware(time) {
-    rect(418, 41, 192, 112, 12, '#102921', '#6ca791');
-    trace([[418, 70], [610, 70]], '#4d7869');
-    label('>_ FIRMWARE', 432, 60);
-    ['read_encoder();', 'set_target(angle);', 'drive_motor();'].forEach((text, i) => {
-      const active = time < 1500 && Math.floor(time / 500) === i;
-      if (active) rect(425, 77 + i * 22, 178, 20, 4, '#224c3b', '#224c3b');
-      label(text, 432, 92 + i * 22, active ? glow : '#8fbaaa');
-    });
-  }
-
-  function controller(time) {
-    rect(43, 319, 134, 84, 10, '#153c30', '#80c6ac');
-    for (const [x, y] of [[54, 330], [166, 330], [54, 391], [166, 391]]) circle(x, y, 3, '#0a211a');
-    for (const y of [345, 355, 365, 375]) {
-      trace([[59, y], [88, y], [96, 350]], '#599785');
-      trace([[123, 353], [139, y], [165, y]], '#599785');
-      circle(59, y, 2, '#559983', '#559983');
-      circle(165, y, 2, '#559983', '#559983');
-    }
-    rect(88, 342, 45, 37, 4, '#11251e', '#a3d9c7');
-    label('MCU', 99, 365);
-    circle(151, 386, 3, time > 1400 && time < 2800 ? glow : '#5bae92');
-  }
-
-  function jointDetail() {
-    const x = 129, y = 152;
-    ctx.save();
-    ctx.setLineDash([4, 6]);
-    circle(x, y, 60, null, '#5a8e7e');
-    trace([[187, 167], [226, 181], [261, 201]], '#5a8e7e');
-    ctx.restore();
+  function plate(x, y, w, h, radius, fill, stroke = line) {
     ctx.beginPath();
-    for (let i = 0; i < 56; i++) {
-      const angle = i * Math.PI / 28;
-      const radius = i % 4 === 1 || i % 4 === 2 ? 43 : 36;
-      const point = [x + radius * Math.cos(angle), y + radius * Math.sin(angle)];
-      if (i) ctx.lineTo(...point); else ctx.moveTo(...point);
-    }
-    ctx.closePath();
-    shape('#204638', '#81bfad');
-    circle(x, y, 24, '#102d24', '#a3d9c7');
-    circle(x, y, 11, '#0d2019', '#81bfad');
-    trace([[60, 152], [75, 152]], guide);
-    trace([[129, 83], [129, 93]], guide);
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
   }
 
-  function arm(time) {
-    const phase = Math.max(0, Math.min(1, (time - 1900) / 2350));
-    const sweep = Math.sin(Math.PI * phase) ** 2;
-    const shoulder = [293, 348];
-    const elbow = [281 + 12 * sweep, 208 + 12 * sweep];
-    const wrist = [427 + 23 * sweep, 243 + 23 * sweep];
-    const tip = [wrist[0] + 15, wrist[1] + 57];
-    ellipse(293, 413, 78, 22, '#0b2019', '#5c9987');
-    rect(215, 397, 156, 24, 12, '#173a2f', '#79bfa9');
-    ellipse(293, 397, 70, 17, '#234e40', '#9ad2bf');
-    rect(267, 340, 52, 57, 12, '#1a3e32', '#89cdb6');
-    trace([shoulder, elbow, wrist], '#95d7c2', 49);
-    trace([shoulder, elbow, wrist], '#244f42', 46);
-    trace([shoulder, elbow, wrist], '#132f26', 27);
-    trace([shoulder, elbow, wrist], '#5c9d89', 1.3);
-    [shoulder, elbow, wrist].forEach(([x, y], i) => {
-      circle(x, y, i === 2 ? 18 : 24, '#193d31');
-      circle(x, y, i === 2 ? 7 : 10, '#12291f', '#6eae9b');
-      if (i < 2) for (const [dx, dy] of [[0, -17], [0, 17], [-17, 0], [17, 0]]) circle(x + dx, y + dy, 1.7, ink);
+  function backdrop() {
+    const light = ctx.createRadialGradient(380, 250, 24, 380, 250, 315);
+    light.addColorStop(0, 'rgba(52,163,124,.22)');
+    light.addColorStop(1, 'rgba(52,163,124,0)');
+    ctx.fillStyle = light;
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.setLineDash([3, 7]);
+    path([[380, 26], [380, 505]], '#548273');
+    ellipse(380, 266, 170, 224, 'rgba(132,215,184,.18)');
+    path([[238, 93], [522, 93]], 'rgba(132,215,184,.16)');
+    path([[223, 307], [537, 307]], 'rgba(132,215,184,.16)');
+    ctx.restore();
+
+    ellipse(380, 480, 177, 26, '#487c6c', 'rgba(9,28,23,.72)');
+    ellipse(380, 480, 147, 16, '#30594e');
+    path([[237, 479], [523, 479]], '#325447');
+    for (const x of [238, 272, 488, 522]) path([[x, 491], [x, 497]], '#699789');
+  }
+
+  function humanoid(time) {
+    const metal = ctx.createLinearGradient(263, 0, 497, 0);
+    metal.addColorStop(0, '#19483c');
+    metal.addColorStop(.5, '#112e26');
+    metal.addColorStop(1, '#1d4a3d');
+
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.translate(380, 0);
+      ctx.scale(side, 1);
+      path([[96, 151], [119, 162], [130, 215], [115, 242], [94, 233], [88, 174]], line, 1.2, metal);
+      path([[118, 226], [134, 239], [138, 277], [124, 303], [109, 290], [108, 251]], line, 1.2, body);
+      path([[124, 278], [145, 292], [143, 312], [130, 325], [117, 315], [111, 297]], line, 1.15, dark);
+      path([[133, 307], [132, 317], [127, 321]], '#7cb4a1');
+      ellipse(120, 232, 13, 13, bright, dark);
+      ellipse(120, 232, 5, 5, line, body);
+      path([[103, 169], [112, 211]], '#83bca9');
+      path([[121, 251], [128, 271]], '#83bca9');
+
+      path([[20, 303], [56, 294], [73, 320], [66, 364], [52, 386], [28, 382], [15, 351]], line, 1.2, metal);
+      path([[30, 375], [59, 373], [70, 391], [69, 434], [58, 456], [29, 453], [18, 430], [18, 400]], line, 1.2, body);
+      path([[30, 446], [60, 449], [76, 461], [73, 470], [25, 470], [17, 463]], bright, 1.2, dark);
+      path([[44, 394], [44, 433], [58, 440]], '#77b49f');
+      path([[37, 321], [49, 318], [55, 346]], '#77b49f');
+      ellipse(43, 376, 16, 15, bright, dark);
+      ellipse(43, 376, 6, 6, line, body);
+      ctx.restore();
+    }
+
+    path([[345, 133], [415, 133], [473, 150], [477, 170], [448, 204], [437, 246],
+      [412, 276], [348, 276], [323, 246], [312, 204], [283, 170], [287, 150]], bright, 1.45, metal);
+    path([[298, 158], [331, 177], [344, 247], [358, 258], [402, 258], [416, 247], [429, 177], [462, 158]], line);
+    path([[342, 274], [418, 274], [439, 301], [424, 324], [395, 319], [380, 306], [365, 319], [336, 324], [321, 301]], line, 1.35, dark);
+    path([[358, 285], [371, 292], [389, 292], [402, 285]], bright);
+
+    plate(345, 183, 70, 58, 8, '#122c24', '#77b7a2');
+    plate(366, 201, 28, 24, 4, '#255347', bright);
+    for (const y of [195, 204, 213, 222, 230]) {
+      path([[352, y], [359, y], [367, 212]], '#529381');
+      path([[393, 213], [401, y], [408, y]], '#529381');
+    }
+    ellipse(380, 212, 4, 4, bright, '#9eebd0');
+
+    plate(364, 106, 32, 31, 6, dark);
+    for (const y of [117, 123, 129]) path([[367, y], [393, y]], line);
+    path([[345, 68], [359, 51], [401, 51], [415, 68], [419, 95], [405, 114], [355, 114], [341, 95]], bright, 1.4, metal);
+    path([[353, 67], [407, 67], [411, 86], [398, 100], [362, 100], [349, 86]], '#529582', 1, '#0a241c');
+    plate(357, 76, 46, 6, 3, time > 2400 && time < 3400 ? '#c1ffe6' : '#69bba0', bright);
+    path([[365, 109], [395, 109]], line);
+  }
+
+  function annotate(time) {
+    const mobile = canvas.clientWidth < 520;
+    callouts.forEach(([title, subtitle, x, y, anchors], i) => {
+      const phase = Math.max(0, Math.min(1, (time - 300 - i * 510) / 600));
+      const active = phase > 0 && phase < 1;
+      path(anchors, active ? bright : '#558576', active ? 1.8 : 1.05);
+      const [tipX, tipY] = anchors.at(-1);
+      ellipse(tipX, tipY, active ? 4.5 : 3, active ? 4.5 : 3, bright, active ? bright : dark);
+      if (active) {
+        const [originX, originY] = anchors[1];
+        ellipse(originX + (tipX - originX) * phase, originY + (tipY - originY) * phase, 2.5, 2.5, '#d6ffec', bright);
+      }
+      const rtl = LANG === 'ar';
+      ctx.font = `600 ${mobile ? 21 : 18}px system-ui, sans-serif`;
+      ctx.direction = rtl ? 'rtl' : 'ltr';
+      ctx.textAlign = rtl ? 'right' : 'left';
+      ctx.fillStyle = active ? '#d0f9e9' : '#a4dac7';
+      const textX = rtl ? x + 150 : x;
+      ctx.fillText(title, textX, y, 150);
+      if (subtitle) ctx.fillText(subtitle, textX, y + 24, 150);
     });
-    trace([wrist, [tip[0], tip[1] - 22]], '#84bdaa', 8);
-    rect(tip[0] - 16, tip[1] - 24, 32, 18, 4, '#244f42', ink);
-    const claw = 16 - 5 * sweep;
-    trace([[tip[0] - 10, tip[1] - 7], [tip[0] - claw, tip[1] + 9], [tip[0] - 8, tip[1] + 14]], ink, 2.5);
-    trace([[tip[0] + 10, tip[1] - 7], [tip[0] + claw, tip[1] + 9], [tip[0] + 8, tip[1] + 14]], ink, 2.5);
-    const bedY = 416;
-    trace([[419, bedY], [527, bedY], [557, bedY - 16], [449, bedY - 16], [419, bedY]], guide);
-    trace([[419, bedY], [419, bedY + 12], [527, bedY + 12], [557, bedY - 4], [557, bedY - 16]], '#659985');
-    rect(465, 382, 26, 22, 3, '#255849', '#79c8b0');
   }
 
   function draw(time) {
-    ctx.clearRect(0, 0, 640, 530);
-    ctx.save();
-    ctx.setLineDash([3, 6]);
-    trace(firmwareTrace, '#558a79', 1.2);
-    ctx.restore();
-    trace(motorTrace, '#649d8a', 1.3);
-    jointDetail();
-    firmware(time);
-    controller(time);
-    arm(time);
-    pulse(firmwareTrace, (time - 350) / 1230);
-    pulse(motorTrace, (time - 1530) / 430);
+    ctx.clearRect(0, 0, width, height);
+    backdrop();
+    humanoid(time);
+    annotate(time);
   }
 
-  draw(4800);
+  draw(4400);
   if (REDUCED) return;
-  let began;
-  function animate(now) {
+  let start;
+  function frame(now) {
     if (!canvas.isConnected) return;
-    began ??= now;
-    const elapsed = now - began;
+    start ??= now;
+    const elapsed = now - start;
     draw(elapsed);
-    if (elapsed < 4800) requestAnimationFrame(animate);
+    if (elapsed < 4400) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(animate);
+  requestAnimationFrame(frame);
 }
 
 function home() {
@@ -369,7 +375,10 @@ function home() {
       ${cvBtns(true)}
     </div>
   </div>
-  <canvas class="heroAssembly" aria-hidden="true"></canvas>
+  <canvas class="heroAssembly" role="img" aria-label="${tr(
+    'Humanoid concept schematic with callouts for mechanical design, electronics, embedded control, programming, systems integration and prototype testing',
+    'رسم تصوّري لروبوت بشري يوضّح التصميم الميكانيكي والإلكترونيات والتحكم المضمن والبرمجة وتكامل الأنظمة واختبار النماذج الأولية'
+  )}"></canvas>
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
@@ -548,7 +557,7 @@ function render() {
 
 let io;
 function afterRender() {
-  drawHeroSystem(app.querySelector('.heroAssembly'));
+  drawHumanoidBlueprint(app.querySelector('.heroAssembly'));
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {

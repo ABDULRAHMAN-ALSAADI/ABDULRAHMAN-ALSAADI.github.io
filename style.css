@@ -783,7 +783,6 @@ article.card{position:relative}
   .projectLeadPortrait .projectLeadPhoto{width:min(100%,285px)}
 }
 
-.heroAssembly{display:block;width:100%;height:auto;aspect-ratio:640/530;pointer-events:none}
 .heroProject svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 .heroProject em{flex-shrink:0}
 html[dir='rtl'] .heroProject em{transform:none}
@@ -797,5 +796,39 @@ html[dir='rtl'] .heroProject em{transform:none}
 .homeMain .experienceHome+#about{padding-top:clamp(25px,3vw,44px)}
 @media(max-width:800px){
   .hireHero{grid-template-columns:minmax(0,1fr);gap:18px}
-  .heroAssembly{width:min(100%,470px);justify-self:center}
+}
+
+@media(min-width:801px){
+  .homeHero .hireHero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3vw,52px);padding-block:clamp(28px,4vw,58px) clamp(24px,3vw,42px)}
+  html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(40px,5.9vw,98px)}
+}
+.homeHero .heroAssembly{aspect-ratio:760/530;width:100%;height:auto}
+@media(max-width:800px){.homeHero .heroAssembly{width:min(100%,580px);justify-self:center}}
+.contactAction{width:fit-content;margin-inline:auto;position:relative;isolation:isolate}
+.contactEmail svg{
+  width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+html[dir='rtl'] .contactEmail em{transform:none}
+.contactArrow{
+  position:absolute;top:50%;width:clamp(52px,19vw,290px);height:auto;
+  fill:none;stroke:#9bc9b9;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
+  pointer-events:none;
+}
+.contactArrow--left{right:calc(100% + 14px);transform:translateY(-58%)}
+.contactArrow--right{left:calc(100% + 14px);transform:translateY(-58%) scaleX(-1)}
+.contactArrowLine{stroke-dasharray:1;stroke-dashoffset:1}
+.contactArrowTip{opacity:0}
+.cta.in .contactArrowLine{animation:traceContact 1.25s cubic-bezier(.3,.65,.3,1) .2s forwards}
+.cta.in .contactArrowTip{animation:showContactTip .25s ease 1.35s forwards}
+@keyframes traceContact{to{stroke-dashoffset:0}}
+@keyframes showContactTip{to{opacity:1}}
+@media(max-width:480px){
+  .contactArrow{width:clamp(26px,11vw,52px)}
+  .contactArrow--left{right:calc(100% + 5px)}
+  .contactArrow--right{left:calc(100% + 5px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cta.in .contactArrowLine{stroke-dashoffset:0}
+  .cta.in .contactArrowTip{opacity:1}
 }
