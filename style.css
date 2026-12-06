@@ -803,7 +803,11 @@ html[dir='rtl'] .heroProject em{transform:none}
   html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(40px,5.9vw,98px)}
 }
 .homeHero .heroAssembly{aspect-ratio:760/530;width:100%;height:auto}
-@media(max-width:800px){.homeHero .heroAssembly{width:min(100%,580px);justify-self:center}}
+.heroRobot{margin:0;min-width:0;text-align:center}
+.robotPlayback{min-height:44px;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;background:#122921;color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.robotPlayback:hover,.robotPlayback:focus-visible{border-color:var(--em2);outline-color:var(--em2)}
+.robotPlayback:empty{display:none}
+@media(max-width:800px){.heroRobot{width:min(100%,580px);justify-self:center}}
 .contactAction{width:fit-content;margin-inline:auto;position:relative;isolation:isolate}
 .contactEmail svg{
   width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;

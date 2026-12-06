@@ -179,178 +179,290 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
-function drawHumanoidBlueprint(canvas) {
-  if (!canvas) return;
+function drawHumanoidBlueprint(canvas, control) {
+  if (!canvas || !control) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const width = 760;
-  const height = 530;
-  const density = Math.min(3, Math.max(1, (window.devicePixelRatio || 1) * canvas.clientWidth / width));
-  canvas.width = Math.ceil(width * density);
-  canvas.height = Math.ceil(height * density);
+  const w = 760, h = 530;
+  const density = Math.min(3, Math.max(1, (window.devicePixelRatio || 1) * canvas.clientWidth / w));
+  canvas.width = Math.ceil(w * density);
+  canvas.height = Math.ceil(h * density);
   ctx.scale(density, density);
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  const bright = '#a1e4cb';
-  const line = '#60998a';
-  const dim = '#366455';
-  const body = '#14392e';
-  const dark = '#0b241d';
-  const callouts = [
-    [tr('Mechanical', 'التصميم'), tr('design', 'الميكانيكي'), 18, 115, [[192, 126], [230, 126], [293, 158]]],
-    [tr('Electronics', 'الإلكترونيات'), '', 18, 248, [[192, 253], [238, 253], [346, 204]]],
-    [tr('Prototype', 'اختبار'), tr('testing', 'النماذج الأولية'), 18, 385, [[192, 397], [240, 397], [318, 471]]],
-    [tr('Programming', 'البرمجة'), '', 586, 115, [[565, 126], [521, 126], [418, 84]]],
-    [tr('Embedded', 'التحكم'), tr('control', 'المضمن'), 586, 248, [[565, 253], [510, 253], [410, 207]]],
-    [tr('Systems', 'تكامل'), tr('integration', 'الأنظمة'), 586, 385, [[565, 397], [522, 397], [422, 309]]]
-  ];
+  const mint = '#a9e5cf', seam = '#629889', dark = '#102d25', ink = '#092019';
+  const white = '#f0fff9';
+  const limit = (x) => Math.min(1, Math.max(0, x));
+  const ramp = (t, start, end) => {
+    const x = limit((t - start) / (end - start));
+    return x * x * (3 - 2 * x);
+  };
+  const mix = (a, b, k) => a + (b - a) * k;
 
-  function path(points, stroke, weight = 1, fill) {
+  function paint(draw, fill, stroke = seam, weight = 1.25) {
     ctx.beginPath();
-    points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    if (fill) {
-      ctx.closePath();
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    ctx.lineWidth = weight;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
-
-  function ellipse(x, y, rx, ry, stroke, fill) {
-    ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    draw();
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    ctx.lineWidth = 1.25;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
+    if (stroke) { ctx.lineWidth = weight; ctx.strokeStyle = stroke; ctx.stroke(); }
+  }
+  function trace(points, color = seam, weight = 1) {
+    paint(() => points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)), null, color, weight);
+  }
+  function ellipse(x, y, rx, ry, fill, color = seam) {
+    paint(() => ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2), fill, color);
+  }
+  function box(x, y, width, height, radius, fill, color = seam) {
+    paint(() => ctx.roundRect(x, y, width, height, radius), fill, color);
+  }
+  function textLabel(text, x, y, size = 17, color = mint) {
+    ctx.font = `600 ${size}px system-ui,sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.direction = LANG === 'ar' ? 'rtl' : 'ltr';
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+  }
+  function shade(x1, x2, colors) {
+    const g = ctx.createLinearGradient(x1, 0, x2, 0);
+    colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
+    return g;
   }
 
-  function plate(x, y, w, h, radius, fill, stroke = line) {
-    ctx.beginPath();
-    ctx.roundRect(x, y, w, h, radius);
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
-
-  function backdrop() {
-    const light = ctx.createRadialGradient(380, 250, 24, 380, 250, 315);
-    light.addColorStop(0, 'rgba(52,163,124,.22)');
-    light.addColorStop(1, 'rgba(52,163,124,0)');
-    ctx.fillStyle = light;
-    ctx.fillRect(0, 0, width, height);
-
+  function board(x, y, size, spread, activity) {
     ctx.save();
-    ctx.setLineDash([3, 7]);
-    path([[380, 26], [380, 505]], '#548273');
-    ellipse(380, 266, 170, 224, 'rgba(132,215,184,.18)');
-    path([[238, 93], [522, 93]], 'rgba(132,215,184,.16)');
-    path([[223, 307], [537, 307]], 'rgba(132,215,184,.16)');
-    ctx.restore();
-
-    ellipse(380, 480, 177, 26, '#487c6c', 'rgba(9,28,23,.72)');
-    ellipse(380, 480, 147, 16, '#30594e');
-    path([[237, 479], [523, 479]], '#325447');
-    for (const x of [238, 272, 488, 522]) path([[x, 491], [x, 497]], '#699789');
-  }
-
-  function humanoid(time) {
-    const metal = ctx.createLinearGradient(263, 0, 497, 0);
-    metal.addColorStop(0, '#19483c');
-    metal.addColorStop(.5, '#112e26');
-    metal.addColorStop(1, '#1d4a3d');
-
-    for (const side of [-1, 1]) {
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    const coverY = -spread * 30;
+    const mainY = spread * 18;
+    const lowerY = spread * 44;
+    if (spread > .02) {
       ctx.save();
-      ctx.translate(380, 0);
-      ctx.scale(side, 1);
-      path([[96, 151], [119, 162], [130, 215], [115, 242], [94, 233], [88, 174]], line, 1.2, metal);
-      path([[118, 226], [134, 239], [138, 277], [124, 303], [109, 290], [108, 251]], line, 1.2, body);
-      path([[124, 278], [145, 292], [143, 312], [130, 325], [117, 315], [111, 297]], line, 1.15, dark);
-      path([[133, 307], [132, 317], [127, 321]], '#7cb4a1');
-      ellipse(120, 232, 13, 13, bright, dark);
-      ellipse(120, 232, 5, 5, line, body);
-      path([[103, 169], [112, 211]], '#83bca9');
-      path([[121, 251], [128, 271]], '#83bca9');
+      ctx.setLineDash([2, 4]);
+      for (const px of [-32, 32]) trace([[px, coverY - 18], [px, lowerY + 22]], '#4d8a79');
+      ctx.restore();
+      box(-44, lowerY - 22, 88, 44, 6, '#102a23', '#719b8e');
+    }
+    box(-45, mainY - 25, 90, 50, 7, '#174a3a', mint);
+    for (const yOffset of [-14, -5, 5, 14]) {
+      trace([[-39, mainY + yOffset], [-22, mainY + yOffset], [-15, mainY]], '#75b19e');
+      trace([[15, mainY], [22, mainY + yOffset], [39, mainY + yOffset]], '#75b19e');
+    }
+    box(-18, mainY - 13, 36, 26, 4, '#0c231e', brightPin(activity));
+    ellipse(30, mainY - 15, 2, 2, activity ? white : '#50b398', null);
+    for (const px of [-37, 37]) for (const py of [-19, 19]) ellipse(px, mainY + py, 2.5, 2.5, ink, mint);
+    for (let i = -12; i <= 12; i += 6) {
+      trace([[i, mainY - 14], [i, mainY - 17]], '#91c5b1');
+      trace([[i, mainY + 14], [i, mainY + 17]], '#91c5b1');
+    }
+    if (spread > .02) {
+      box(-43, coverY - 21, 86, 42, 6, '#183e34', '#99cdbd');
+      box(-14, coverY - 10, 28, 20, 4, '#0c231e', mint);
+      for (const px of [-31, 31]) ellipse(px, coverY, 4, 4, '#0b251c', mint);
+    }
+    ctx.restore();
+  }
+  const brightPin = active => active ? white : mint;
 
-      path([[20, 303], [56, 294], [73, 320], [66, 364], [52, 386], [28, 382], [15, 351]], line, 1.2, metal);
-      path([[30, 375], [59, 373], [70, 391], [69, 434], [58, 456], [29, 453], [18, 430], [18, 400]], line, 1.2, body);
-      path([[30, 446], [60, 449], [76, 461], [73, 470], [25, 470], [17, 463]], bright, 1.2, dark);
-      path([[44, 394], [44, 433], [58, 440]], '#77b49f');
-      path([[37, 321], [49, 318], [55, 346]], '#77b49f');
-      ellipse(43, 376, 16, 15, bright, dark);
-      ellipse(43, 376, 6, 6, line, body);
+  function joint(x, y, size, spread) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size, size);
+    const spacing = spread * 29;
+    if (spread > .02) {
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      trace([[-95, 0], [95, 0]], '#579581');
       ctx.restore();
     }
-
-    path([[345, 133], [415, 133], [473, 150], [477, 170], [448, 204], [437, 246],
-      [412, 276], [348, 276], [323, 246], [312, 204], [283, 170], [287, 150]], bright, 1.45, metal);
-    path([[298, 158], [331, 177], [344, 247], [358, 258], [402, 258], [416, 247], [429, 177], [462, 158]], line);
-    path([[342, 274], [418, 274], [439, 301], [424, 324], [395, 319], [380, 306], [365, 319], [336, 324], [321, 301]], line, 1.35, dark);
-    path([[358, 285], [371, 292], [389, 292], [402, 285]], bright);
-
-    plate(345, 183, 70, 58, 8, '#122c24', '#77b7a2');
-    plate(366, 201, 28, 24, 4, '#255347', bright);
-    for (const y of [195, 204, 213, 222, 230]) {
-      path([[352, y], [359, y], [367, 212]], '#529381');
-      path([[393, 213], [401, y], [408, y]], '#529381');
-    }
-    ellipse(380, 212, 4, 4, bright, '#9eebd0');
-
-    plate(364, 106, 32, 31, 6, dark);
-    for (const y of [117, 123, 129]) path([[367, y], [393, y]], line);
-    path([[345, 68], [359, 51], [401, 51], [415, 68], [419, 95], [405, 114], [355, 114], [341, 95]], bright, 1.4, metal);
-    path([[353, 67], [407, 67], [411, 86], [398, 100], [362, 100], [349, 86]], '#529582', 1, '#0a241c');
-    plate(357, 76, 46, 6, 3, time > 2400 && time < 3400 ? '#c1ffe6' : '#69bba0', bright);
-    path([[365, 109], [395, 109]], line);
-  }
-
-  function annotate(time) {
-    const mobile = canvas.clientWidth < 520;
-    callouts.forEach(([title, subtitle, x, y, anchors], i) => {
-      const phase = Math.max(0, Math.min(1, (time - 300 - i * 510) / 600));
-      const active = phase > 0 && phase < 1;
-      path(anchors, active ? bright : '#558576', active ? 1.8 : 1.05);
-      const [tipX, tipY] = anchors.at(-1);
-      ellipse(tipX, tipY, active ? 4.5 : 3, active ? 4.5 : 3, bright, active ? bright : dark);
-      if (active) {
-        const [originX, originY] = anchors[1];
-        ellipse(originX + (tipX - originX) * phase, originY + (tipY - originY) * phase, 2.5, 2.5, '#d6ffec', bright);
+    for (const [slot, rx, ry, color] of [[-2, 15, 32, '#21594a'],[-1, 11, 25, '#112e26'],[0, 14, 28, '#2a6251'],[1, 10, 24, '#12382e'],[2, 15, 31, '#276454']]) {
+      const xx = slot * spacing;
+      if (spread < .02 && slot !== 2) continue;
+      if (spread > .02 && slot === 0) {
+        box(xx - 15, -7, 30, 14, 3, '#143c31', mint);
+        paint(() => {
+          for (let i = 0; i < 56; i++) {
+            const angle = i * Math.PI / 28;
+            const tooth = i % 4 === 1 || i % 4 === 2 ? 1.13 : .94;
+            const px = xx + rx * Math.cos(angle) * tooth;
+            const py = ry * Math.sin(angle) * tooth;
+            if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+          }
+          ctx.closePath();
+        }, color, mint);
+      } else {
+        ellipse(xx, 0, rx, ry, color, mint);
       }
-      const rtl = LANG === 'ar';
-      ctx.font = `600 ${mobile ? 21 : 18}px system-ui, sans-serif`;
-      ctx.direction = rtl ? 'rtl' : 'ltr';
-      ctx.textAlign = rtl ? 'right' : 'left';
-      ctx.fillStyle = active ? '#d0f9e9' : '#a4dac7';
-      const textX = rtl ? x + 150 : x;
-      ctx.fillText(title, textX, y, 150);
-      if (subtitle) ctx.fillText(subtitle, textX, y + 24, 150);
-    });
+      ellipse(xx, 0, rx * .57, ry * .60, '#102a22', '#73ae9c');
+      for (const yy of [-ry * .78, ry * .78]) ellipse(xx, yy, 1.7, 2.3, mint, null);
+    }
+    ctx.restore();
   }
 
-  function draw(time) {
-    ctx.clearRect(0, 0, width, height);
-    backdrop();
-    humanoid(time);
-    annotate(time);
+  function face(x, t, hello, speaking) {
+    ctx.save();
+    ctx.translate(x, 0);
+    box(-35, 39, 70, 73, 28, shade(-35, 35, ['#427568','#224b3e','#16372d']), mint);
+    box(-30, 49, 60, 50, 22, '#071c16', '#376e5d');
+    const look = Math.sin(t * .004) * (hello ? 3.5 : 1);
+    const blink = hello && Math.abs(t - 11200) < 85;
+    for (const eye of [-11, 11]) {
+      ellipse(eye + look, 69, 4.2, blink ? 1.1 : 5.6, white, null);
+    }
+    if (speaking && Math.sin(t / 88) > .12) {
+      ellipse(look * .5, 83, 3.9, 4.2, white, null);
+    } else {
+      paint(() => {
+        ctx.moveTo(-6 + look * .5, 81);
+        ctx.quadraticCurveTo(look * .5, hello ? 91 : 87, 6 + look * .5, 81);
+      }, null, white, 1.65);
+    }
+    ctx.restore();
   }
 
-  draw(4400);
-  if (REDUCED) return;
-  let start;
+  function robot(x, t, removedJoint, removedBoard, hello, speaking) {
+    ctx.save();
+    ctx.translate(x, 0);
+    const shell = shade(-100, 100, ['#346459','#20493c','#2d5b4b']);
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      box(38, 274, 34, 100, 16, shell, '#86b9a9');
+      box(41, 368, 28, 90, 13, shell, '#86b9a9');
+      ellipse(55, 367, 15, 15, ink, mint);
+      ellipse(55, 367, 7, 7, '#25493d', seam);
+      trace([[48, 390], [48, 440]], '#79a496');
+      box(35, 448, 47, 26, 12, dark, mint);
+      box(80, 145, 29, 72, 14, shell, '#85b4a4');
+      box(94, 217, 24, 59, 11, shell, '#85b4a4');
+      ellipse(101, 217, 12, 12, ink, mint);
+      ellipse(101, 217, 5, 5, '#25493d', seam);
+      box(96, 267, 21, 23, 7, dark, mint);
+      for (let f = 0; f < 4; f++) trace([[98 + f * 5, 284], [99 + f * 5, 299]], '#a0beaf', 1.65);
+      trace([[91, 164], [98, 198]], '#82ad9b');
+      ctx.restore();
+    }
+    box(-18, 105, 36, 31, 9, ink, seam);
+    paint(() => {
+      ctx.moveTo(-61, 131);ctx.quadraticCurveTo(-81, 139, -77, 164);
+      ctx.lineTo(-55, 224);ctx.quadraticCurveTo(-50, 242, -34, 243);
+      ctx.lineTo(34, 243);ctx.quadraticCurveTo(50, 242, 55, 224);
+      ctx.lineTo(77, 164);ctx.quadraticCurveTo(81, 139, 61, 131);
+      ctx.quadraticCurveTo(0, 117, -61, 131);ctx.closePath();
+    }, shade(-78, 78, ['#35695a','#204537','#396454']), mint, 1.4);
+    trace([[-64, 149], [-47, 160], [-39, 207], [-25, 222], [25, 222], [39, 207], [47, 160], [64, 149]], '#7aaa9a');
+    box(-34, 223, 68, 44, 15, ink, '#75a697');
+    box(-56, 249, 112, 47, 20, shell, mint);
+    trace([[-35, 265], [-20, 274], [20, 274], [35, 265]], '#84ae9d');
+    ellipse(-80, 153, 19, 20, '#294d40', mint);
+    ellipse(80, 153, 19, 20, '#102d25', mint);
+    if (!removedJoint) ellipse(80, 153, 12, 13, '#326957', seam);
+    else ellipse(80, 153, 10, 11, ink, seam);
+    box(-29, 164, 58, 45, 9, '#0f2a22', seam);
+    if (!removedBoard) board(0, 186, .48, 0, speaking);
+    ctx.restore();
+    face(x, t, hello, speaking);
+  }
+
+  function background(x) {
+    const g = ctx.createRadialGradient(x, 265, 20, x, 265, 255);
+    g.addColorStop(0, 'rgba(52,153,119,.19)');
+    g.addColorStop(1, 'rgba(52,153,119,0)');
+    ctx.fillStyle = g;ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.setLineDash([3, 7]);
+    trace([[x, 22], [x, 496]], '#477365');
+    ellipse(x, 258, 145, 215, null, '#417568');
+    ctx.restore();
+    ellipse(x, 481, 123, 21, 'rgba(7,23,17,.45)', '#65998a');
+    ellipse(x, 481, 106, 12, null, '#3b695c');
+  }
+
+  function overview(x, hello) {
+    const left = [[tr('Mechanical design', 'التصميم الميكانيكي'), 147, [-78, 152]], [tr('Electronics', 'الإلكترونيات'), 258, [-23, 186]], [tr('Prototype testing', 'اختبار النماذج'), 391, [-61, 467]]];
+    const right = [[tr('Programming', 'البرمجة'), 147, [34, 83]], [tr('Embedded control', 'التحكم المضمن'), 254, [24, 185]], [tr('Systems integration', 'تكامل الأنظمة'), 391, [49, 276]]];
+    for (const [group, side] of [[left, -1], [right, 1]]) {
+      for (const [name, y, point] of group) {
+        if (hello && side === 1 && y === 147) continue;
+        const tx = x + point[0], ty = point[1];
+        trace([[x + side * 190, y + 10], [x + side * 148, y + 10], [tx, ty]], '#4c8171');
+        ellipse(tx, ty, 3, 3, dark, mint);
+        textLabel(name, x + side * 266, y, 17);
+      }
+    }
+  }
+
+  function draw(t) {
+    const mechanical = t >= 700 && t < 4870;
+    const electronics = t >= 4910 && t < 9150;
+    const hello = t > 9440;
+    const speaking = t > 9810 && t < 10880;
+    const open = mechanical ? ramp(t, 700, 1500) * (1 - ramp(t, 4140, 4870))
+      : electronics ? ramp(t, 4910, 5740) * (1 - ramp(t, 8420, 9150)) : 0;
+    const spread = mechanical ? ramp(t, 1460, 2270) * (1 - ramp(t, 3650, 4240))
+      : electronics ? ramp(t, 5650, 6440) * (1 - ramp(t, 7940, 8490)) : 0;
+    const openPose = REDUCED ? Number(open > .5) : open;
+    const assembled = REDUCED ? Number(spread > .5) : spread;
+    const x = mix(380, 224, openPose);
+
+    ctx.clearRect(0, 0, w, h);
+    background(x);
+    robot(x, t, mechanical && openPose > .05, electronics && openPose > .05, hello, speaking);
+    if (openPose < .12) overview(x, hello);
+    if (openPose > .04) {
+      const origin = mechanical ? [x + 80, 153] : [x, 186];
+      const fx = mix(origin[0], 530, openPose);
+      const fy = mix(origin[1], 263, openPose);
+      ctx.save();
+      ctx.globalAlpha = openPose;
+      box(379, 99, 331, 321, 22, 'rgba(9,31,24,.8)', '#497b6d');
+      textLabel(mechanical ? tr('Joint assembly', 'مجموعة المفصل') : tr('Controller assembly', 'مجموعة لوحة التحكم'), 544, 141, 21);
+      textLabel(tr('Exploded view', 'منظور تفكيكي'), 544, 385, 16, '#86b9a7');
+      ctx.restore();
+      if (mechanical) joint(fx, fy, mix(.55, 1.43, openPose), assembled);
+      else board(fx, fy, mix(.48, 2.18, openPose), assembled, false);
+    }
+    if (hello) {
+      box(471, 48, 103, 57, 18, '#184739', mint);
+      trace([[478, 99], [465, 113], [498, 104]], mint);
+      textLabel(tr('Hi!', 'مرحبًا!'), 522, 84, 27, white);
+    }
+  }
+
+  const end = 11600;
+  let elapsed = 0, last = null, frameId = 0, reducedStep = 0;
+  const stills = [0, 2900, 7030, 10340];
+  function button(label, pressed = false) {
+    control.textContent = label;
+    control.setAttribute('aria-pressed', String(pressed));
+  }
   function frame(now) {
     if (!canvas.isConnected) return;
-    start ??= now;
-    const elapsed = now - start;
-    draw(elapsed);
-    if (elapsed < 4400) requestAnimationFrame(frame);
+    elapsed += last === null ? 0 : now - last;
+    last = now;
+    draw(Math.min(end, elapsed));
+    if (elapsed < end) frameId = requestAnimationFrame(frame);
+    else { frameId = 0;button(tr('Replay sequence', 'إعادة العرض')); }
   }
-  requestAnimationFrame(frame);
+  function play() {
+    if (elapsed >= end) elapsed = 0;
+    last = null;
+    button(tr('Pause animation', 'إيقاف الحركة مؤقتًا'), true);
+    frameId = requestAnimationFrame(frame);
+  }
+
+  draw(0);
+  if (REDUCED) button(tr('Next view', 'العرض التالي'));
+  else play();
+  control.addEventListener('click', () => {
+    if (REDUCED) {
+      reducedStep = (reducedStep + 1) % stills.length;
+      draw(stills[reducedStep]);
+    } else if (frameId) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+      button(tr('Resume animation', 'متابعة الحركة'));
+    } else play();
+  });
 }
 
 function home() {
@@ -375,10 +487,13 @@ function home() {
       ${cvBtns(true)}
     </div>
   </div>
-  <canvas class="heroAssembly" role="img" aria-label="${tr(
-    'Humanoid concept schematic with callouts for mechanical design, electronics, embedded control, programming, systems integration and prototype testing',
-    'رسم تصوّري لروبوت بشري يوضّح التصميم الميكانيكي والإلكترونيات والتحكم المضمن والبرمجة وتكامل الأنظمة واختبار النماذج الأولية'
-  )}"></canvas>
+  <figure class="heroRobot">
+    <canvas class="heroAssembly" role="img" aria-label="${tr(
+      'Humanoid concept showing an exploded joint, a controller board and an animated face',
+      'رسم تصوّري لروبوت بشري يعرض مفصلًا ولوحة تحكم بمنظور تفكيكي مع تعابير وجه متحركة'
+    )}"></canvas>
+    <button class="robotPlayback" type="button"></button>
+  </figure>
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
@@ -557,7 +672,7 @@ function render() {
 
 let io;
 function afterRender() {
-  drawHumanoidBlueprint(app.querySelector('.heroAssembly'));
+  drawHumanoidBlueprint(app.querySelector('.heroAssembly'), app.querySelector('.robotPlayback'));
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {
