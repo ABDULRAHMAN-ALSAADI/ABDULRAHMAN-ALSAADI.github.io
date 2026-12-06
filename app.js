@@ -155,7 +155,7 @@ ${demo ? `<a class="cardDemo" href="${esc(safeUrl(demo))}" target="_blank" rel="
 const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>${arrow(T('email'), mail, 'g')}${socials('lg')}</section>
 <footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
 
-const cvBtns = () => `<div class="cvb">${(SITE.cv || []).filter(c => c.file).map(c => `<a class="pill o" href="${esc(safePdf(c.file))}" download="${esc(c.file.startsWith('data:') ? slugFile(c.label) + '.pdf' : basename(c.file))}">${esc(c.label)}<em>&#8595;</em></a>`).join('')}</div>`;
+const cvBtns = (withDownloadLabel = false) => `<div class="cvb">${(SITE.cv || []).filter(c => c.file).map(c => `<a class="pill o" href="${esc(safePdf(c.file))}" download="${esc(c.file.startsWith('data:') ? slugFile(c.label) + '.pdf' : basename(c.file))}">${withDownloadLabel ? esc(tr('Download ', 'تحميل ')) : ''}${esc(c.label)}<em aria-hidden="true">&#8595;</em></a>`).join('')}</div>`;
 const statsRow = () => `<div class="stats">${(C.stats || []).map((s, i) => `<div class="reveal" style="transition-delay:${i * 80}ms"><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`;
 const it = (t, s, d, pts) => `<div class="it reveal"><div class="meta"><b>${esc(t)}</b><span>${esc(d)}</span></div><p class="mu">${esc(s)}</p>${pts?.length ? `<ul>${pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
 function certKind(c){return ["credential","professional","course"].includes(c.kind)?c.kind:"course";}
@@ -239,16 +239,16 @@ function home() {
     <p class="hi">${esc(SITE.name)}</p>
     <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
-      'I enjoy turning ideas into prototypes, then testing them to see what works and what needs to change.',
-      'أحب تحويل الأفكار إلى نماذج أولية واختبارها لأعرف ما ينجح وما يحتاج إلى تعديل.'
+      'I turn engineering requirements into working prototypes and verify them through physical testing. My projects show what I built and how I tested it.',
+      'أحوّل المتطلبات الهندسية إلى نماذج أولية قابلة للتشغيل، وأتحقق من أدائها بالاختبار العملي. تعرض مشاريعي ما بنيته وكيف اختبرته.'
     )}</p>
     <p class="hireCredentials">${tr(
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
     <div class="hireDetails">
-      <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${arrow(T('email'), mail, 'o')}</div>
-      ${cvBtns()}
+      <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}<a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a></div>
+      ${cvBtns(true)}
     </div>
   </div>
 </div></div></header>
@@ -282,6 +282,24 @@ function experienceArchive() {
 <p class="mu reveal" style="max-width:52ch;margin-top:20px">${T('experienceLead')}</p></div></header>
 <section class="wrap experienceArchiveSection"><div class="grid experienceArchiveGrid">${EXP.map(experienceListCard).join('')}</div></section><div style="height:clamp(56px,8vw,96px)"></div>${foot()}`;
 }
+function detailHeader({ page, title, category, summary, status, photo, alt, aspect, portrait = false }) {
+  const src = safeImg(photo);
+  return `<header class="projectLead">
+  <div class="wrap wide">${nav(page)}</div>
+  <div class="wrap projectLeadGrid${portrait ? ' projectLeadPortrait' : ''}${src ? '' : ' projectLeadTextOnly'}">
+    <div class="projectLeadText">
+      ${category ? `<span class="k">${page === 'projects' ? catIcon(category) : ''}${esc(category)}</span>` : ''}
+      <h1>${esc(title)}</h1>
+      ${summary ? `<p class="projectLeadSummary mu">${esc(summary)}</p>` : ''}
+      ${status ? `<div class="statusWrap"><span class="statusBadge">${esc(status)}</span></div>` : ''}
+    </div>
+    ${src ? `<figure class="projectLeadPhoto">
+      <img src="${esc(src)}" alt="${esc(alt || title)}"${aspect ? ` width="${aspect[0]}" height="${aspect[1]}"` : ''} fetchpriority="high" decoding="async">
+    </figure>` : ''}
+  </div>
+</header>`;
+}
+
 function experienceDetail(id) {
   const e = EXP.find(x => x.id === id);
   if (!e) return `<div class="wrap wide">${nav('experience')}<h2 style="margin:80px 0 24px">${T('notFoundExperience')}</h2>${arrow(T('backExperience'), '#/experience')}</div>`;
@@ -291,9 +309,11 @@ function experienceDetail(id) {
   const sec = (h, body) => body ? `<div class="cols"><h3 class="reveal">${h}</h3><div>${body}</div></div>` : '';
   const stackPreview = (e.tags || []).slice(0, 5).join(', ') + ((e.tags || []).length > 5 ? ` +${e.tags.length - 5} ${T('moreItems')}` : '');
   return `<div class="proj experienceDetail" style="--acc:${A.acc};--acc-soft:${A.soft};--acc-bd:${A.bd};--acc-glow:${A.glow}">
-<div class="cover">${img(e.cover || e.thumbnail || e.image, e.title || e.company, e.role)}<div class="wrap wide navwrap">${nav('experience')}</div>
-<div class="ttl wrap wide"><span class="k">${esc(e.category || T('industry'))}</span><h1 style="font-size:clamp(42px,8vw,108px)">${esc(e.title || e.role)}</h1></div></div>
-<main class="wrap"><p class="mu" style="font-size:clamp(18px,1.6vw,22px);max-width:60ch;margin-top:32px">${esc(e.tagline || e.company)}</p>${e.status ? `<div class="statusWrap"><span class="statusBadge">${esc(e.status)}</span></div>` : ''}
+${detailHeader({
+  page: 'experience', title: e.title || e.role, category: e.category || T('industry'),
+  summary: e.tagline || e.company, status: e.status, photo: e.cover || e.thumbnail || e.image
+})}
+<main class="wrap">
 <div class="bar"><div><small>${T('timeline')}</small>${esc(e.timeline || e.period || e.year)}</div><div><small>${T('role')}</small>${esc(e.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
 ${(e.tags || []).length > 5 ? `<div class="cloud">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
 ${sec(T('overview'), richText(e.summary))}
@@ -359,26 +379,17 @@ function detail(id, group = 'main') {
   const stackPreview = (p.tags || []).slice(0, 5).join(', ') + ((p.tags || []).length > 5 ? ` +${p.tags.length - 5} ${T('moreItems')}` : '');
   const portrait = p.id === 'scara-robotic-arm';
   const fieldPhoto = p.id === 'wd-drone-teknofest-2026';
-  const leadImage = safeImg(portrait ? p.cover : fieldPhoto ? droneFieldPhoto : '');
-  const intro = `<p class="mu" style="font-size:clamp(18px,1.6vw,22px);max-width:60ch;margin-top:32px">${esc(p.tagline)}</p>${p.status ? `<div class="statusWrap"><span class="statusBadge">${esc(p.status)}</span></div>` : ''}`;
+  const lead = detailHeader({
+    page: 'projects', title: p.title, category: p.category, summary: p.tagline, status: p.status,
+    photo: fieldPhoto ? droneFieldPhoto : p.cover || p.thumbnail,
+    alt: portrait ? tr('Full assembly render of the SCARA robotic arm', 'رسم ثلاثي الأبعاد يظهر ذراع SCARA كاملة')
+      : fieldPhoto ? tr('Completed WD Drone on the field before testing', 'طائرة WD Drone كاملة في ميدان الاختبار') : p.title,
+    aspect: portrait ? [1129, 1600] : fieldPhoto ? [1600, 899] : undefined,
+    portrait
+  });
   return `<div class="proj${p.academic ? ' academicProject' : ''}" style="--acc:${A.acc};--acc-soft:${A.soft};--acc-bd:${A.bd};--acc-glow:${A.glow}">
-${leadImage ? `<header class="projectLead">
-  <div class="wrap wide">${nav('projects')}</div>
-  <div class="wrap projectLeadGrid${portrait ? ' projectLeadPortrait' : ''}">
-    <div class="projectLeadText">
-      <span class="k">${catIcon(p.category)}${esc(p.category)}</span>
-      <h1>${esc(p.title)}</h1>
-      ${intro}
-    </div>
-    <figure class="projectLeadPhoto">
-      <img src="${esc(leadImage)}" alt="${portrait
-        ? tr('Full assembly render of the SCARA robotic arm', 'رسم ثلاثي الأبعاد يظهر ذراع SCARA كاملة')
-        : tr('Completed WD Drone on the field before testing', 'طائرة WD Drone كاملة في ميدان الاختبار')}" width="${portrait ? 1129 : 1600}" height="${portrait ? 1600 : 899}" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</header>` : `<div class="cover">${img(p.cover || p.thumbnail, p.title, p.short, p.coverPos)}<div class="wrap wide navwrap">${nav('projects')}</div>
-<div class="ttl wrap wide"><span class="k">${catIcon(p.category)}${esc(p.category)}</span><h1 style="font-size:clamp(42px,8vw,108px)">${esc(p.title)}</h1></div></div>`}
-<main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}${leadImage ? '' : intro}
+${lead}
+<main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}
 <div class="bar"><div><small>${T('timeline')}</small>${esc(p.timeline || p.year)}</div><div><small>${T('role')}</small>${esc(p.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
 ${projectHighlights[p.id] ? `<dl class="projectHighlights">${projectHighlights[p.id].map(([en, ar], index) => `<div><dt>${[
   tr('What I owned', 'مسؤوليتي'), tr('What I developed', 'ما طوّرته'), tr('Results', 'النتائج')

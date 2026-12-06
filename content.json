@@ -64,105 +64,46 @@
       "group": "Mechanical Design & Prototyping",
       "items": [
         "SOLIDWORKS (CSWP)",
-        "3D CAD & Assemblies",
-        "Reverse Engineering",
-        "Manufacturing Drawings",
-        "Belt Drives",
-        "Cycloidal Reducers",
-        "Torque & Gear Ratio Calculations",
-        "Motor, Bearing & Shaft Selection",
-        "Design for Manufacturing (DFM)",
-        "Design for Assembly (DFA)",
-        "Material Selection",
-        "Tolerancing, Fits & Clearances",
+        "3D CAD & Manufacturing Drawings",
+        "DFM & DFA",
+        "Tolerances & Bearing Fits",
         "3D Printing & Assembly"
       ]
     },
     {
-      "group": "Engineering Analysis",
+      "group": "Engineering Analysis & Testing",
       "items": [
-        "ANSYS Mechanical",
-        "ANSYS Rigid Dynamics",
+        "ANSYS Mechanical & Rigid Dynamics",
         "SOLIDWORKS Simulation",
-        "FEA",
-        "Static Structural Analysis",
-        "Explicit Dynamics",
-        "Fatigue Analysis",
-        "CFD",
-        "Topology Optimization",
-        "MATLAB/Simulink (Academic)"
+        "FEA & Topology Optimization",
+        "Test Planning & Prototype Validation"
       ]
     },
     {
-      "group": "Robotics & Simulation",
+      "group": "Robotics & Embedded Integration",
       "items": [
-        "ROS 2 Humble & Jazzy",
-        "ROS 2 Nodes, Topics & Services",
-        "ROS 2 Actions, Custom Interfaces & Launch Files",
-        "Gazebo",
-        "RViz",
-        "URDF/Xacro",
+        "ROS 2, Gazebo & RViz",
         "ArduPilot SITL",
-        "Forward & Inverse Kinematics"
-      ]
-    },
-    {
-      "group": "Embedded Control & Integration",
-      "items": [
-        "ESP32",
-        "Raspberry Pi 5",
-        "Arduino",
-        "Cube Orange",
-        "Servo, Stepper & BLDC Motors",
-        "MQTT",
-        "MAVLink / pymavlink",
-        "UART",
-        "PWM",
-        "Sensor & Actuator Integration"
-      ]
-    },
-    {
-      "group": "Programming & Computer Vision",
-      "items": [
-        "C++",
-        "Python",
-        "OpenCV",
-        "Linux (Ubuntu)",
-        "Git & GitHub"
+        "C++, Python & OpenCV",
+        "ESP32, Arduino & Raspberry Pi",
+        "MQTT, MAVLink & UART"
       ]
     },
     {
       "group": "Project Planning & Coordination",
       "items": [
-        "Scope & Resource Planning",
-        "Scheduling & Work Breakdown Structure (WBS)",
-        "Milestones, Dependencies & Progress Tracking",
-        "Team Coordination, Task Allocation & Delegation",
-        "Change, Issue & Contingency Management"
+        "Scheduling & Milestone Tracking",
+        "Team Coordination",
+        "BOM & Procurement Tracking",
+        "Technical Reporting"
       ]
     },
     {
-      "group": "Procurement & Cost Control",
+      "group": "Work Tools",
       "items": [
-        "Budget Planning & Tracking",
-        "Cost Estimation",
-        "Procurement Planning",
-        "Supplier Evaluation & Communication",
-        "Quotation Comparison",
-        "Lead Times & Inventory"
-      ]
-    },
-    {
-      "group": "Engineering Quality & Reporting",
-      "items": [
-        "Requirements Definition",
-        "Bill of Materials (BOM)",
-        "Test Planning & Acceptance Criteria",
-        "Quality Inspection & Corrective Actions",
-        "Technical Reporting & Lessons Learned",
-        "Microsoft Excel, Word & Teams",
-        "Notion",
-        "AI Tools"
+        "Microsoft Excel",
+        "Microsoft Word",
+        "AI-Assisted Research & Documentation"
       ]
     }
   ],
@@ -552,7 +493,7 @@
     {
       "id": "wd-drone-teknofest-2026",
       "title": "WD Drone: TEKNOFEST 2026",
-      "tagline": "I coordinated work across our six-person team, helped develop the airframe and onboard systems, and supported 15 flight tests.",
+      "tagline": "Our six-person team spent five months on R&D, then one month building and testing the WD Drone. I coordinated the work and helped bring the aircraft from design to flight.",
       "category": "UAVs & Drones",
       "year": "2026",
       "timeline": "Feb – Jul 2026, Karabük",
@@ -590,7 +531,7 @@
         "Cube Orange",
         "SolidWorks FEA"
       ],
-      "summary": "Six of us built the WD Drone for TEKNOFEST 2026. I planned the work across mechanical, electronics, avionics and software tasks while developing the autonomy software and integrating the onboard hardware. I also helped with frame material selection, structural analysis, fabrication and flight testing.",
+      "summary": "I started this project with limited hands-on drone experience. Over five months of R&D, our team defined requirements, evaluated designs and components, and tested the flight software in simulation. In the final month, we built the aircraft, integrated its onboard systems and ran 15 flight tests. My responsibilities included scheduling and procurement, mechanical analysis and fabrication, and autonomy and onboard integration.",
       "features": [
         "System requirements, UAV architecture, component selection, BOM/costing, and technical documentation during the R&D phase",
         "Mechanical development support including component placement, BOM development, prototyping, assembly, fastener selection, SolidWorks structural FEA, and physical load validation",
