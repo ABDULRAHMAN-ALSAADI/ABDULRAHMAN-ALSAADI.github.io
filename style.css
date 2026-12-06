@@ -898,22 +898,22 @@ html[dir='rtl'] .hero h1 .typedTitle{animation:heroTypingRtl .9s ease-out .2s bo
   position:absolute;inset:0;z-index:0;display:flex;justify-content:space-around;
   overflow:hidden;pointer-events:none;user-select:none;direction:ltr;
   mask-image:linear-gradient(180deg,transparent 3%,#000 20%,#000 78%,transparent 100%);
-  opacity:.64;
+  opacity:.76;
 }
 .musnadStream{
   position:relative;top:var(--rain-top);flex:0 0 1em;text-align:center;
-  font:400 clamp(10px,.95vw,16px)/1.35 'Musnad Rain',sans-serif;
-  white-space:pre;color:#3d9f77;
+  font:400 clamp(11px,1.07vw,18px)/1.32 'Musnad Rain',sans-serif;
+  white-space:pre;color:#50b88b;
   mask-image:linear-gradient(180deg,transparent 0%,#000 73%);
   animation:musnadFall 3.7s var(--rain-delay) cubic-bezier(.12,.62,.36,1) both;
 }
-.musnadStream b{font-weight:inherit;color:#88cfac}
+.musnadStream b{font-weight:inherit;color:#a2e9c7;text-shadow:0 0 8px #7ef5bd99}
 @keyframes musnadFall{
   from{transform:translateY(-110px);opacity:.25}
   to{transform:translateY(0);opacity:1}
 }
 @media(max-width:700px){
-  .hero>.musnadRain{opacity:.40}
+  .hero>.musnadRain{opacity:.47}
   .musnadStream:nth-child(even){display:none}
 }
 @media(prefers-reduced-motion:reduce){.musnadStream{animation:none}}

@@ -193,6 +193,7 @@ function drawHumanoidBlueprint(canvas, control) {
 
   const mint = '#a9e5cf', seam = '#629889', dark = '#102d25', ink = '#092019';
   const white = '#f0fff9';
+  const bodyWidth = .80;
   const limit = (x) => Math.min(1, Math.max(0, x));
   const ramp = (t, start, end) => {
     const x = limit((t - start) / (end - start));
@@ -298,36 +299,39 @@ function drawHumanoidBlueprint(canvas, control) {
     ctx.restore();
   }
 
-  function face(x, t, hello, speaking) {
+  function face(x, t, expression) {
     ctx.save();
     ctx.translate(x, 0);
+    ctx.scale(.86, 1);
     paint(() => {
-      ctx.moveTo(-33, 65); ctx.bezierCurveTo(-33, 32, 33, 32, 33, 65);
-      ctx.lineTo(33, 84); ctx.quadraticCurveTo(31, 103, 16, 111);
-      ctx.lineTo(-16, 111); ctx.quadraticCurveTo(-31, 103, -33, 84); ctx.closePath();
-    }, shade(-33, 33, ['#68998a','#2a594a','#193e32']), mint, 1.4);
-    box(-27, 50, 54, 48, 21, '#071c16', '#376e5d');
-    trace([[-22, 53], [-14, 47], [14, 47], [22, 53]], '#8cb8a8');
-    const look = Math.sin(t * .004) * (hello ? 3.5 : 1);
-    const blink = hello && Math.abs(t - 11200) < 85;
-    for (const eye of [-11, 11]) {
-      ellipse(eye + look, 69, 4.2, blink ? 1.1 : 5.6, white, null);
+      ctx.moveTo(-30, 62); ctx.bezierCurveTo(-28, 33, 28, 33, 30, 62);
+      ctx.bezierCurveTo(33, 86, 20, 108, 10, 110);
+      ctx.lineTo(-10, 110); ctx.bezierCurveTo(-20, 108, -33, 86, -30, 62); ctx.closePath();
+    }, shade(-32, 32, ['#507c6d','#214e41','#13392d']), mint, 1.35);
+    paint(() => {
+      ctx.moveTo(-24, 63); ctx.bezierCurveTo(-22, 42, 22, 42, 24, 63);
+      ctx.bezierCurveTo(27, 80, 18, 97, 9, 101);
+      ctx.lineTo(-9, 101); ctx.bezierCurveTo(-18, 97, -27, 80, -24, 63); ctx.closePath();
+    }, shade(-26, 26, ['#14352c','#081915','#0c241e']), '#376e5d');
+    trace([[-22, 58], [-16, 51], [-5, 48]], '#8cb8a8');
+
+    const look = Math.sin(t * .004) * (1 + 2.6 * expression);
+    const blink = ramp(t, 10560, 10630) * (1 - ramp(t, 10680, 10820));
+    for (const eye of [-10.5, 10.5]) {
+      ellipse(eye + look, 68, 3.7, mix(4.6, .8, blink), white, null);
     }
-    if (speaking && Math.sin(t / 88) > .12) {
-      ellipse(look * .5, 83, 3.9, 4.2, white, null);
-    } else {
-      paint(() => {
-        ctx.moveTo(-6 + look * .5, 81);
-        ctx.quadraticCurveTo(look * .5, hello ? 91 : 87, 6 + look * .5, 81);
-      }, null, white, 1.65);
-    }
+    paint(() => {
+      ctx.moveTo(-6.5 + look * .45, 82);
+      ctx.quadraticCurveTo(look * .45, 87 + 5 * expression, 6.5 + look * .45, 82);
+    }, null, white, 1.6);
     ctx.restore();
   }
 
-  function robot(x, t, removedJoint, removedBoard, hello, speaking) {
+  function robot(x, t, removedJoint, removedBoard, expression) {
     ctx.save();
     ctx.translate(x, 0);
-    const shell = shade(-100, 100, ['#346459','#20493c','#2d5b4b']);
+    ctx.scale(bodyWidth, 1);
+    const shell = shade(-100, 100, ['#4a7d6e','#285648','#3a6a59']);
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.scale(side, 1);
@@ -364,11 +368,15 @@ function drawHumanoidBlueprint(canvas, control) {
       ellipse(101, 217, 12, 12, ink, mint);
       ellipse(101, 217, 5, 5, '#25493d', seam);
       box(96, 267, 21, 23, 7, dark, mint);
-      for (let f = 0; f < 4; f++) trace([[98 + f * 5, 284], [99 + f * 5, 299]], '#a0beaf', 1.65);
+      for (let f = 0; f < 4; f++) {
+        const digit = 98 + f * 5;
+        trace([[digit, 285], [digit + 1, 294], [digit, 299 - Math.abs(f - 1.5)]], '#a0beaf', 1.5);
+      }
+      trace([[98, 280], [93, 287], [94, 292]], '#a0beaf', 1.55);
       trace([[91, 164], [98, 198]], '#82ad9b');
       ctx.restore();
     }
-    box(-18, 105, 36, 31, 9, ink, seam);
+    box(-14, 105, 28, 31, 9, ink, seam);
     paint(() => {
       ctx.moveTo(-61, 131);ctx.quadraticCurveTo(-81, 139, -77, 164);
       ctx.lineTo(-55, 224);ctx.quadraticCurveTo(-50, 242, -34, 243);
@@ -377,7 +385,8 @@ function drawHumanoidBlueprint(canvas, control) {
       ctx.quadraticCurveTo(0, 117, -61, 131);ctx.closePath();
     }, shade(-78, 78, ['#35695a','#204537','#396454']), mint, 1.4);
     trace([[-64, 149], [-47, 160], [-39, 207], [-25, 222], [25, 222], [39, 207], [47, 160], [64, 149]], '#7aaa9a');
-    box(-34, 223, 68, 44, 15, ink, '#75a697');
+    box(-26, 223, 52, 45, 13, ink, '#75a697');
+    trace([[-16, 237], [-16, 251], [16, 251], [16, 237]], '#6a9e8d');
     paint(() => {
       ctx.moveTo(-46, 249); ctx.quadraticCurveTo(-57, 252, -55, 268);
       ctx.quadraticCurveTo(-39, 296, -21, 295); ctx.lineTo(21, 295);
@@ -389,9 +398,9 @@ function drawHumanoidBlueprint(canvas, control) {
     if (!removedJoint) ellipse(80, 153, 12, 13, '#326957', seam);
     else ellipse(80, 153, 10, 11, ink, seam);
     box(-29, 164, 58, 45, 9, '#0f2a22', seam);
-    if (!removedBoard) board(0, 186, .48, 0, speaking);
+    if (!removedBoard) board(0, 186, .48, 0, expression > .5);
     ctx.restore();
-    face(x, t, hello, speaking);
+    face(x, t, expression);
   }
 
   function background(x) {
@@ -408,13 +417,12 @@ function drawHumanoidBlueprint(canvas, control) {
     ellipse(x, 481, 106, 12, null, '#3b695c');
   }
 
-  function overview(x, hello) {
+  function overview(x) {
     const left = [[tr('Mechanical design', 'التصميم الميكانيكي'), 147, [-78, 152]], [tr('Electronics', 'الإلكترونيات'), 258, [-23, 186]], [tr('Prototype testing', 'اختبار النماذج'), 391, [-61, 467]]];
-    const right = [[tr('Programming', 'البرمجة'), 147, [34, 83]], [tr('Embedded control', 'التحكم المضمن'), 254, [24, 185]], [tr('Systems integration', 'تكامل الأنظمة'), 391, [49, 276]]];
+    const right = [[tr('Programming', 'البرمجة'), 147, [27, 83]], [tr('Embedded control', 'التحكم المضمن'), 254, [24, 185]], [tr('Systems integration', 'تكامل الأنظمة'), 391, [49, 276]]];
     for (const [group, side] of [[left, -1], [right, 1]]) {
       for (const [name, y, point] of group) {
-        if (hello && side === 1 && y === 147) continue;
-        const tx = x + point[0], ty = point[1];
+        const tx = x + bodyWidth * point[0], ty = point[1];
         trace([[x + side * 190, y + 10], [x + side * 148, y + 10], [tx, ty]], '#4c8171');
         ellipse(tx, ty, 3, 3, dark, mint);
         textLabel(name, x + side * 266, y, 17);
@@ -425,8 +433,7 @@ function drawHumanoidBlueprint(canvas, control) {
   function draw(t) {
     const mechanical = t >= 700 && t < 4870;
     const electronics = t >= 4910 && t < 9150;
-    const hello = t > 9440;
-    const speaking = t > 9810 && t < 10880;
+    const expression = ramp(t, 9440, 10100);
     const open = mechanical ? ramp(t, 700, 1500) * (1 - ramp(t, 4140, 4870))
       : electronics ? ramp(t, 4910, 5740) * (1 - ramp(t, 8420, 9150)) : 0;
     const spread = mechanical ? ramp(t, 1460, 2270) * (1 - ramp(t, 3650, 4240))
@@ -437,10 +444,10 @@ function drawHumanoidBlueprint(canvas, control) {
 
     ctx.clearRect(0, 0, w, h);
     background(x);
-    robot(x, t, mechanical && openPose > .05, electronics && openPose > .05, hello, speaking);
-    if (openPose < .12) overview(x, hello);
+    robot(x, t, mechanical && openPose > .05, electronics && openPose > .05, expression);
+    if (openPose < .12) overview(x);
     if (openPose > .04) {
-      const origin = mechanical ? [x + 80, 153] : [x, 186];
+      const origin = mechanical ? [x + 80 * bodyWidth, 153] : [x, 186];
       const fx = mix(origin[0], 530, openPose);
       const fy = mix(origin[1], 263, openPose);
       ctx.save();
@@ -452,11 +459,7 @@ function drawHumanoidBlueprint(canvas, control) {
       if (mechanical) joint(fx, fy, mix(.55, 1.43, openPose), assembled);
       else board(fx, fy, mix(.48, 2.18, openPose), assembled, false);
     }
-    if (hello) {
-      box(471, 48, 103, 57, 18, '#184739', mint);
-      trace([[478, 99], [465, 113], [498, 104]], mint);
-      textLabel(tr('Hi!', 'مرحبًا!'), 522, 84, 27, white);
-    }
+
   }
 
   const end = 11600;
