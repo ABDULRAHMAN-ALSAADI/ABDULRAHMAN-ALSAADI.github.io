@@ -218,17 +218,19 @@ function drawHeroCompanions(root) {
       line([[43, 54], [57, 54]]);
       line([[78, 54], [89, 54]]);
     },
-    humanoid(line, oval) {
-      line([[58, 17], [59, 10], [64, 6], [72, 6], [77, 10], [78, 17], [75, 24], [61, 24], [58, 17]]);
-      line([[63, 15], [73, 15]]);
-      line([[63, 24], [63, 28], [54, 31], [55, 42], [60, 49], [76, 49], [81, 42], [82, 31], [73, 28], [73, 24]]);
-      line([[57, 34], [68, 37], [79, 34]]);
+    humanoid(line, oval, outline) {
+      outline('M57 16C57 9 61 5 68 5S79 9 79 16C79 23 75 27 68 27S57 23 57 16Z');
+      outline('M60 15C60 12 64 11 68 11S76 12 76 15V18C76 20 73 22 68 22S60 20 60 18Z');
+      line([[64, 16], [64, 17]]);
+      line([[72, 16], [72, 17]]);
+      outline('M65 27V30M71 27V30M55 35Q68 26 81 35L78 44Q77 49 73 50H63Q59 49 58 44Z');
+      outline('M63 50Q68 52 73 50L76 55Q68 59 60 55Z');
       for (const side of [-1, 1]) {
         const trace = points => line(points.map(([x, y]) => [68 + side * x, y]));
-        oval(68 + side * 16, 33, 3.5, 4);
-        trace([[19, 34], [22, 45], [22, 53], [20, 58], [17, 57], [18, 51], [17, 43], [14, 37]]);
-        trace([[8, 49], [11, 54], [10, 63], [8, 74], [10, 78], [3, 78], [3, 72], [4, 63], [3, 55], [0, 53]]);
-        oval(68 + side * 7, 63, 2.5, 2.5);
+        oval(68 + side * 15, 36, 3, 3);
+        trace([[17, 39], [20, 46], [20, 52], [18, 55], [16, 53], [16, 48], [14, 40]]);
+        trace([[7, 56], [10, 63], [8, 74], [12, 77], [12, 79], [3, 79], [3, 74], [4, 64], [2, 57]]);
+        oval(68 + side * 7, 64, 2.2, 2.2);
       }
     }
   };
@@ -256,7 +258,8 @@ function drawHeroCompanions(root) {
       ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
       ctx.stroke();
     };
-    drawings[canvas.dataset.companion](line, oval);
+    const outline = path => ctx.stroke(new Path2D(path));
+    drawings[canvas.dataset.companion](line, oval, outline);
   }
 }
 
@@ -287,6 +290,7 @@ function home() {
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
+    <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
     <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
       'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
@@ -310,10 +314,9 @@ function home() {
     ${cvBtns(true)}
     <div class="heroContact">
       <a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
-      <button class="heroMotion" type="button" aria-label="${tr('Pause background animation', 'إيقاف حركة الخلفية مؤقتًا')}" aria-pressed="false"><span aria-hidden="true"></span></button>
+      <button class="heroMotion" type="button" aria-label="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" title="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" aria-pressed="false"><span aria-hidden="true"></span></button>
     </div>
   </div>
-  <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
@@ -491,41 +494,13 @@ function render() {
 }
 
 let io;
-let flightObserver;
 function afterRender() {
   drawHeroCompanions(app);
-  flightObserver?.disconnect();
-  const drone = app.querySelector('.heroDrone');
-  if (drone) {
-    const layout = app.querySelector('.hireHero');
-    const title = layout.querySelector('h1');
-    const actions = layout.querySelector('.hireDetails');
-    const hero = layout.closest('.homeHero');
-    const motion = layout.querySelector('.heroMotion');
-    const positionFlight = () => {
-      const frame = layout.getBoundingClientRect();
-      const heading = title.getBoundingClientRect();
-      const buttons = actions.getBoundingClientRect();
-      const { offsetWidth: width, offsetHeight: height } = drone;
-      const rtl = document.documentElement.dir === 'rtl';
-      const startX = rtl ? heading.left : heading.right - width;
-      const stacked = buttons.top > heading.bottom;
-      const endX = rtl === stacked ? buttons.left + 12 : buttons.right - width - 12;
-      drone.style.setProperty('--flight-left', `${startX - frame.left}px`);
-      drone.style.setProperty('--flight-top', `${heading.top - frame.top - height}px`);
-      drone.style.setProperty('--flight-x', `${endX - startX}px`);
-      drone.style.setProperty('--flight-y', `${buttons.top - heading.top}px`);
-    };
-    positionFlight();
-    if ('ResizeObserver' in window) {
-      flightObserver = new ResizeObserver(positionFlight);
-      for (const target of [layout, title, actions]) flightObserver.observe(target);
-    }
-    motion.addEventListener('click', () => {
-      const paused = hero.classList.toggle('motionPaused');
-      motion.setAttribute('aria-pressed', String(paused));
-    });
-  }
+  const rainToggle = app.querySelector('.heroMotion');
+  rainToggle?.addEventListener('click', () => {
+    const active = rainToggle.closest('.homeHero').classList.toggle('rainActive');
+    rainToggle.setAttribute('aria-pressed', String(active));
+  });
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {

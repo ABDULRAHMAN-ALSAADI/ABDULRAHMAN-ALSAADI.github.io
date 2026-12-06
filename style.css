@@ -720,8 +720,8 @@ html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext
   display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--bd);
   border-radius:50%;background:#14231e;color:var(--mu);cursor:pointer;
 }
-.heroMotion span{width:9px;height:12px;border-inline:2px solid currentColor}
-.heroMotion[aria-pressed="true"] span{width:0;height:0;border:6px solid transparent;border-inline-start:9px solid currentColor;border-inline-end:0}
+.heroMotion span{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+.heroMotion[aria-pressed="true"] span{width:9px;height:12px;border:0;border-inline:2px solid currentColor}
 .heroMotion:hover,.heroMotion:focus-visible{color:var(--tx);border-color:var(--em2)}
 @media(max-width:960px){
   .hireHero{grid-template-columns:minmax(0,1fr);gap:54px;padding-top:56px}
@@ -861,14 +861,13 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 }
 @keyframes heroLetter{from{opacity:0}to{opacity:1}}
 .heroDrone{
-  position:absolute;left:var(--flight-left,0px);top:var(--flight-top,0px);
+  position:absolute;inset-inline-end:0;inset-block-end:100%;
   display:block;width:clamp(92px,10vw,170px);height:auto;
   opacity:.65;pointer-events:none;
-  animation:heroFlight 10s ease-in-out infinite;
+  animation:heroHover 4s ease-in-out infinite;
 }
-@keyframes heroFlight{
-  0%,8%,100%{transform:translate(0,0)}
-  48%,57%{transform:translate(var(--flight-x,0px),var(--flight-y,0px))}
+@keyframes heroHover{
+  50%{transform:translateY(-5px)}
 }
 .heroCompanions{
   display:flex;justify-content:space-between;align-items:center;gap:8px;
@@ -894,10 +893,8 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 @media(max-width:420px){
   .heroDrone{width:90px}
 }
-.motionPaused .heroDrone,.motionPaused .musnadStream{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   .typedTitle i,.heroDrone,.heroCompanions canvas{animation:none!important}
-  .heroMotion{display:none}
 }
 
 @font-face{
@@ -918,6 +915,10 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
   font:400 clamp(13px,1.23vw,21px)/1.27 'Musnad Rain',sans-serif;
   white-space:pre;color:#64c899;text-shadow:0 0 6px #60e4ad55;
   mask-image:linear-gradient(180deg,transparent 0%,#000 88%);
+  margin-block-start:var(--rain-rest);
+}
+.rainActive .musnadStream{
+  margin-block-start:0;
   animation:musnadFall var(--rain-duration) var(--rain-delay) linear infinite;
 }
 .musnadStream b{font-weight:inherit;color:#d4ffea;text-shadow:0 0 8px #83fccc,0 0 14px #54ffab99}
@@ -930,4 +931,6 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
   .hero>.musnadRain{opacity:.54}
   .musnadStream:nth-child(even){display:none}
 }
-@media(prefers-reduced-motion:reduce){.musnadStream{animation:none;transform:translateY(var(--rain-rest))}}
+@media(prefers-reduced-motion:reduce){
+  .rainActive .musnadStream{animation:musnadFall var(--rain-duration) var(--rain-delay) linear infinite!important}
+}
