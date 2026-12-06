@@ -572,10 +572,26 @@ function drawHeroCompanions(root) {
   }
 }
 
+function musnadRain() {
+  const letters = Array.from({ length: 29 }, (_, index) => String.fromCodePoint(0x10A60 + index));
+  const streams = Array.from({ length: 40 }, (_, column) => {
+    const length = 8 + (column * 7 % 21);
+    const glyphs = Array.from({ length }, (_, row) => {
+      const index = (column * 17 + row * 11 + row * row * 3 + column * row) % letters.length;
+      return letters[index];
+    });
+    const top = (column * 37 % 94) - 24;
+    const delay = (column * 13 % 19) * 35;
+    return `<span class="musnadStream" style="--rain-top:${top}%;--rain-delay:${delay}ms">${glyphs.slice(0, -1).join('\n')}
+<b>${glyphs.at(-1)}</b></span>`;
+  });
+  return `<div class="musnadRain" aria-hidden="true">${streams.join('')}</div>`;
+}
+
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
-  return `<header class="hero homeHero" data-spot><div class="spot"></div>
+  return `<header class="hero homeHero" data-spot><div class="spot"></div>${musnadRain()}
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
