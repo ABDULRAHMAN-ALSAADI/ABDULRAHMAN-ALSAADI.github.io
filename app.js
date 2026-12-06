@@ -128,13 +128,26 @@ ${socials()}${langBtn()}<span class="navcta">${arrow(T('contact'), mail)}</span>
 <button class="ib st menuBtn" type="button" aria-label="${T('openMenu')}" aria-expanded="false" aria-controls="mpanel" data-menu>${ICON.menu}</button></div>
 <div class="mpanel" id="mpanel"><a href="#/">${T('home')}</a><a href="#/about" data-about>${T('about')}</a><a href="#/projects">${T('projects')}</a><a href="#/experience">${T('experience')}</a><a href="#/certifications" data-certs-link>${T('certNav')}</a>${langBtn(true)}<a class="mc" href="${esc(safeUrl(mail))}">${T('contact')}</a></div></nav>`;
 
-const card = (p, i) => `<a class="card reveal${p.academic ? ' academicCard' : ''}" style="transition-delay:${(i % 3) * 90}ms" href="${esc(projectPath(p))}">
-<div class="thumb">${img(p.id === 'scara-robotic-arm' ? p.gallery?.[13] || p.thumbnail : p.thumbnail, p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
-<div class="b"><div class="meta mono"><span>${esc(p.year)}</span><span class="view" aria-hidden="true">${T('viewProject')} &#8594;</span></div>${p.status ? `<div class="state">${esc(p.status)}</div>` : ''}<h3>${esc(p.title)}</h3>
+const card = (p, i, featured = false) => {
+  const isScara = p.id === 'scara-robotic-arm';
+  const photos = isScara ? [p.gallery?.[13], p.gallery?.[12]].map(safeImg).filter(Boolean) : [];
+  const demo = featured && (isScara || p.id === 'wd-drone-teknofest-2026') && p.videoUrl;
+  const href = esc(projectPath(p));
+  return `<article class="card reveal${p.academic ? ' academicCard' : ''}" style="transition-delay:${(i % 3) * 90}ms">
+<div class="thumb${photos.length ? ' scaraThumb' : ''}">${photos.length
+  ? photos.map((photo, index) => `<img src="${esc(photo)}" alt="${index === 0 ? tr(
+    'Full view of the assembled SCARA arm, including the base and gripper',
+    'الذراع الروبوتية SCARA كاملةً مع القاعدة والماسك'
+  ) : tr('SCARA prototype viewed from above', 'نموذج ذراع SCARA من الأعلى')}" loading="lazy" decoding="async">`).join('')
+  : img(p.thumbnail, p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
+<div class="b"><div class="meta mono"><span>${esc(p.year)}</span><span class="view" aria-hidden="true">${T('viewProject')} &#8594;</span></div>${p.status ? `<div class="state">${esc(p.status)}</div>` : ''}<h3><a class="projectCardLink" href="${href}">${esc(p.title)}</a></h3>
 <p class="mu">${esc(p.id === 'wd-drone-teknofest-2026' ? tr(
   'I led autonomy and simulation, integrated the onboard computer and flight controller, and supported 15 flight tests.',
   'تولّيت تطوير مهام الطيران الذاتي والمحاكاة، وربطت الحاسوب المدمج بمتحكم الطيران، وساهمت في 15 اختبار طيران.'
-) : p.tagline)}</p>${p.metrics?.length ? `<div class="cardMetrics">${p.metrics.slice(0, 3).map(m => `<span><b>${esc(m.value)}</b><small>${esc(m.label)}</small></span>`).join('')}</div>` : ''}<div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></a>`;
+) : p.tagline)}</p>${p.metrics?.length ? `<div class="cardMetrics">${p.metrics.slice(0, 3).map(m => `<span><b>${esc(m.value)}</b><small>${esc(m.label)}</small></span>`).join('')}</div>` : ''}
+${demo ? `<a class="cardDemo" href="${esc(safeUrl(demo))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(T('demo') + ' · ' + p.title)}">${T('demo')}</a>` : ''}
+<div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`;
+};
 
 const foot = () => `<section class="cta reveal"><span class="k">${T('connect')}</span><h2>${T('cta')}</h2>${arrow(T('email'), mail, 'g')}${socials('lg')}</section>
 <footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
@@ -206,29 +219,23 @@ function certSection(){
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
-  const scara = featured.find(p => p.id === 'scara-robotic-arm');
-  const photo = safeImg(scara?.gallery?.[13]);
-  const demo = safeUrl(scara?.videoUrl);
   return `<header class="hero homeHero" data-spot>${SITE.heroArt ? heroArt() : ''}<div class="spot"></div>
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
     <p class="hi">${esc(SITE.name)}</p>
     <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
+  </div>
+  <div class="hireDetails">
     <h2>${tr('Robotics & Product Development', 'الروبوتات وتطوير المنتجات')}</h2>
     <p class="hireCredentials">${tr('CSWP · June 2026 graduate', 'شهادة CSWP · خريج يونيو 2026')}</p>
     <p class="mu">${tr('Open to junior engineering roles across Saudi Arabia.', 'متاح للفرص الهندسية للمبتدئين في جميع أنحاء السعودية.')}</p>
     <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${arrow(T('email'), mail, 'o')}</div>
     ${cvBtns()}
   </div>
-  ${scara && photo ? `<figure class="heroPrototype">
-    <img src="${esc(photo)}" alt="${tr('Assembled SCARA arm on the workbench with its gripper fitted', 'ذراع SCARA بعد التجميع على طاولة العمل مع تركيب الماسك')}" fetchpriority="high" decoding="async">
-    <figcaption><div><strong>${esc(scara.title)}</strong><span>${tr('Designed, built and tested independently', 'صممته وصنعته واختبرته بنفسي')}</span></div>
-    ${demo ? `<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">${tr('Watch SCARA demo', 'شاهد عرض SCARA')}</a>` : ''}</figcaption>
-  </figure>` : ''}
 </div></div></header>
 <main id="mainContent" class="homeMain">
-<section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map(card).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
+<section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
 <section class="wrap sec experienceHome" id="industry"><span class="k reveal">${T("career")}</span><h2 class="reveal">${T("industry")}</h2>${backgroundExperienceTeaser()}</section>
 <section class="wrap sec" id="about"><div class="cols" style="border:0;padding:0"><div><span class="k reveal">${T('about')}</span><h2 class="reveal">${esc(SITE.aboutTitle)}</h2></div><div><p class="reveal" style="font-size:clamp(17px,1.5vw,20px)">${esc(SITE.summary)}</p><div id="resume" class="resumeAnchor"><span class="k resumeLabel">${T('resumes')}</span>${cvBtns()}</div></div></div>
 <div class="strip compactStack"><small>${T("coreStack")}</small><ul>${(SITE.stack || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
@@ -249,7 +256,7 @@ function archive(cat, group = projectGroup()) {
   return `<header class="hero" style="min-height:0"><div class="wrap wide">${nav('projects')}<span class="k reveal" style="margin-top:clamp(36px,6vw,64px)">${T('selected')}</span><h1 class="reveal" style="font-size:clamp(56px,10vw,132px)">${T('projects')}</h1>
 <p class="mu reveal" style="max-width:52ch;margin-top:20px">${esc(lead)}</p></div></header>
 <section class="wrap"><div class="filters projectCollections" role="group" aria-label="${esc(groupLabel)}">${tabs.map(([key,href,label,count]) => `<a class="${key === group ? 'on' : ''}" href="${href}" ${key === group ? 'aria-current="page"' : ''}>${esc(label)} <span>${count}</span></a>`).join('')}</div><div class="filters" role="group" aria-label="${T('filter')}">${cats.map(c => `<button type="button" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-<div class="grid">${pool.filter(p => cat === T('all') || p.category === cat).map(card).join('')}</div></section><div style="height:clamp(56px,8vw,96px)"></div>${foot()}`;
+<div class="grid">${pool.filter(p => cat === T('all') || p.category === cat).map((p, i) => card(p, i)).join('')}</div></section><div style="height:clamp(56px,8vw,96px)"></div>${foot()}`;
 }
 
 function experienceArchive() {
