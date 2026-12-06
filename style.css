@@ -836,3 +836,54 @@ html[dir='rtl'] .contactEmail em{transform:none}
   .cta.in .contactArrowLine{stroke-dashoffset:0}
   .cta.in .contactArrowTip{opacity:1}
 }
+
+.hireIntro{position:relative}
+.hero h1 .typedTitle{
+  width:max-content;
+  max-width:100%;
+  animation:heroTyping 1.12s steps(13,end) .12s both;
+}
+@keyframes heroTyping{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+html[dir='rtl'] .hero h1 .typedTitle{animation:heroTypingRtl .9s ease-out .2s both}
+@keyframes heroTypingRtl{
+  from{clip-path:inset(0 0 0 100%)}
+  to{clip-path:inset(0 0 0 0)}
+}
+.heroDrone{
+  display:block;width:clamp(112px,12.4vw,204px);height:auto;
+  margin-block-end:clamp(2px,1vw,12px);margin-inline-start:auto;
+  opacity:.59;animation:droneDrift 3.8s ease-in-out both;
+  pointer-events:none;
+}
+@keyframes droneDrift{
+  from{transform:translate(-15px,7px);opacity:0}
+  42%{opacity:.59}
+  69%{transform:translate(0,-5px)}
+  to{transform:translate(0,0);opacity:.59}
+}
+.heroCompanions{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  max-width:570px;margin-block-start:clamp(16px,2.5vw,33px);
+  pointer-events:none;
+}
+.heroCompanions canvas{
+  display:block;width:min(28%,122px);height:auto;
+  opacity:.48;animation:companionEnter .9s ease-out both;
+}
+.heroCompanions canvas:nth-child(1){animation-delay:.55s}
+.heroCompanions canvas:nth-child(2){animation-delay:.7s}
+.heroCompanions canvas:nth-child(3){animation-delay:.85s}
+@keyframes companionEnter{
+  from{transform:translateY(6px);opacity:0}
+  to{transform:translateY(0);opacity:.48}
+}
+@media(max-width:800px){
+  .heroDrone{width:108px}
+  .heroCompanions{max-width:400px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero h1 .typedTitle,.heroDrone,.heroCompanions canvas{animation:none!important}
+}

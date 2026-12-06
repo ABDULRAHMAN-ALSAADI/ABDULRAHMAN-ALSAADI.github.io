@@ -301,8 +301,13 @@ function drawHumanoidBlueprint(canvas, control) {
   function face(x, t, hello, speaking) {
     ctx.save();
     ctx.translate(x, 0);
-    box(-35, 39, 70, 73, 28, shade(-35, 35, ['#427568','#224b3e','#16372d']), mint);
-    box(-30, 49, 60, 50, 22, '#071c16', '#376e5d');
+    paint(() => {
+      ctx.moveTo(-33, 65); ctx.bezierCurveTo(-33, 32, 33, 32, 33, 65);
+      ctx.lineTo(33, 84); ctx.quadraticCurveTo(31, 103, 16, 111);
+      ctx.lineTo(-16, 111); ctx.quadraticCurveTo(-31, 103, -33, 84); ctx.closePath();
+    }, shade(-33, 33, ['#68998a','#2a594a','#193e32']), mint, 1.4);
+    box(-27, 50, 54, 48, 21, '#071c16', '#376e5d');
+    trace([[-22, 53], [-14, 47], [14, 47], [22, 53]], '#8cb8a8');
     const look = Math.sin(t * .004) * (hello ? 3.5 : 1);
     const blink = hello && Math.abs(t - 11200) < 85;
     for (const eye of [-11, 11]) {
@@ -326,14 +331,36 @@ function drawHumanoidBlueprint(canvas, control) {
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.scale(side, 1);
-      box(38, 274, 34, 100, 16, shell, '#86b9a9');
-      box(41, 368, 28, 90, 13, shell, '#86b9a9');
+      paint(() => {
+        ctx.moveTo(31, 286); ctx.quadraticCurveTo(42, 265, 68, 282);
+        ctx.quadraticCurveTo(78, 310, 67, 354);
+        ctx.quadraticCurveTo(63, 369, 55, 373);
+        ctx.quadraticCurveTo(44, 372, 41, 355); ctx.closePath();
+      }, shell, '#86b9a9');
+      paint(() => {
+        ctx.moveTo(45, 376); ctx.quadraticCurveTo(62, 367, 69, 392);
+        ctx.quadraticCurveTo(66, 428, 61, 451);
+        ctx.quadraticCurveTo(55, 461, 43, 450);
+        ctx.quadraticCurveTo(39, 415, 45, 376); ctx.closePath();
+      }, shell, '#86b9a9');
       ellipse(55, 367, 15, 15, ink, mint);
       ellipse(55, 367, 7, 7, '#25493d', seam);
       trace([[48, 390], [48, 440]], '#79a496');
-      box(35, 448, 47, 26, 12, dark, mint);
-      box(80, 145, 29, 72, 14, shell, '#85b4a4');
-      box(94, 217, 24, 59, 11, shell, '#85b4a4');
+      paint(() => {
+        ctx.moveTo(44, 447); ctx.lineTo(60, 447); ctx.lineTo(66, 455);
+        ctx.quadraticCurveTo(79, 455, 79, 465); ctx.quadraticCurveTo(77, 472, 69, 472);
+        ctx.lineTo(42, 472); ctx.quadraticCurveTo(33, 471, 36, 463); ctx.closePath();
+      }, dark, mint);
+      paint(() => {
+        ctx.moveTo(88, 149); ctx.quadraticCurveTo(103, 147, 109, 162);
+        ctx.lineTo(113, 201); ctx.quadraticCurveTo(112, 216, 101, 220);
+        ctx.quadraticCurveTo(88, 216, 88, 201); ctx.lineTo(81, 169); ctx.closePath();
+      }, shell, '#85b4a4');
+      paint(() => {
+        ctx.moveTo(96, 217); ctx.quadraticCurveTo(108, 209, 117, 226);
+        ctx.quadraticCurveTo(120, 244, 114, 267);
+        ctx.quadraticCurveTo(106, 279, 96, 266); ctx.lineTo(91, 238); ctx.closePath();
+      }, shell, '#85b4a4');
       ellipse(101, 217, 12, 12, ink, mint);
       ellipse(101, 217, 5, 5, '#25493d', seam);
       box(96, 267, 21, 23, 7, dark, mint);
@@ -351,7 +378,11 @@ function drawHumanoidBlueprint(canvas, control) {
     }, shade(-78, 78, ['#35695a','#204537','#396454']), mint, 1.4);
     trace([[-64, 149], [-47, 160], [-39, 207], [-25, 222], [25, 222], [39, 207], [47, 160], [64, 149]], '#7aaa9a');
     box(-34, 223, 68, 44, 15, ink, '#75a697');
-    box(-56, 249, 112, 47, 20, shell, mint);
+    paint(() => {
+      ctx.moveTo(-46, 249); ctx.quadraticCurveTo(-57, 252, -55, 268);
+      ctx.quadraticCurveTo(-39, 296, -21, 295); ctx.lineTo(21, 295);
+      ctx.quadraticCurveTo(39, 296, 55, 268); ctx.quadraticCurveTo(57, 252, 46, 249); ctx.closePath();
+    }, shell, mint);
     trace([[-35, 265], [-20, 274], [20, 274], [35, 265]], '#84ae9d');
     ellipse(-80, 153, 19, 20, '#294d40', mint);
     ellipse(80, 153, 19, 20, '#102d25', mint);
@@ -465,6 +496,82 @@ function drawHumanoidBlueprint(canvas, control) {
   });
 }
 
+function drawHeroCompanions(root) {
+  const drawings = {
+    drone(line, oval) {
+      line([[70, 46], [103, 33], [132, 46], [123, 62], [80, 62], [70, 46]]);
+      line([[78, 54], [41, 35], [28, 32]]);
+      line([[124, 54], [164, 35], [176, 32]]);
+      line([[88, 44], [58, 22], [45, 21]]);
+      line([[113, 44], [144, 22], [155, 21]]);
+      for (const [x, y, r] of [[28, 29, 23], [176, 29, 23], [45, 18, 15], [155, 18, 15]]) {
+        oval(x, y, r, r * .16);
+        line([[x, y], [x, y + 6]]);
+      }
+      line([[83, 62], [73, 75], [65, 75]]);
+      line([[120, 62], [130, 75], [138, 75]]);
+      oval(103, 64, 6, 5);
+    },
+    arm(line, oval) {
+      oval(37, 68, 27, 7);
+      line([[10, 68], [10, 75], [64, 75], [64, 68]]);
+      line([[28, 66], [27, 55], [37, 49], [47, 55], [47, 66]]);
+      line([[30, 51], [57, 20], [67, 24], [42, 56]]);
+      oval(62, 22, 7, 7);
+      line([[68, 18], [99, 28], [97, 39], [66, 27]]);
+      oval(98, 33, 6, 6);
+      line([[100, 39], [101, 50], [96, 56], [95, 61]]);
+      line([[101, 50], [107, 56], [108, 61]]);
+    },
+    amr(line, oval) {
+      line([[15, 36], [34, 22], [91, 22], [112, 36], [112, 57], [96, 66], [34, 66], [15, 55], [15, 36]]);
+      line([[15, 36], [34, 46], [96, 46], [112, 36]]);
+      line([[34, 46], [34, 66]]);
+      line([[96, 46], [96, 66]]);
+      oval(52, 66, 10, 7);
+      oval(84, 66, 10, 7);
+      oval(64, 31, 12, 5);
+      oval(64, 28, 9, 4);
+      line([[43, 54], [57, 54]]);
+      line([[78, 54], [89, 54]]);
+    },
+    hexapod(line, oval) {
+      line([[42, 37], [56, 22], [77, 22], [91, 37], [78, 54], [56, 54], [42, 37]]);
+      line([[53, 39], [61, 30], [73, 30], [80, 39], [73, 46], [61, 46], [53, 39]]);
+      for (const [x, y, x2, y2, x3, y3] of [[51, 26, 34, 15, 14, 20], [43, 36, 23, 35, 7, 47], [53, 48, 31, 54, 20, 70], [81, 26, 98, 15, 118, 20], [90, 36, 111, 35, 127, 47], [81, 48, 102, 54, 113, 70]]) {
+        line([[x, y], [x2, y2], [x3, y3]]);
+        oval(x2, y2, 2.5, 2.5);
+      }
+    }
+  };
+
+  for (const canvas of root.querySelectorAll('[data-companion]')) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) continue;
+    const width = Number(canvas.getAttribute('width'));
+    const height = Number(canvas.getAttribute('height'));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.ceil(width * dpr);
+    canvas.height = Math.ceil(height * dpr);
+    ctx.scale(dpr, dpr);
+    ctx.strokeStyle = '#eefcf6';
+    ctx.lineWidth = 1.35;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const line = points => {
+      ctx.beginPath();
+      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.stroke();
+    };
+    const oval = (x, y, rx, ry) => {
+      ctx.beginPath();
+      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    };
+    drawings[canvas.dataset.companion](line, oval);
+  }
+}
+
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
@@ -472,7 +579,8 @@ function home() {
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
-    <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
+    <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
+    <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}">${esc(role[0])}</span><span class="grad${LANG === 'ar' ? ' typedTitle' : ''}">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
       'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
       'أحوّل الأفكار الهندسية إلى أجهزة تعمل فعليًا. أجمع بين التصميم الميكانيكي والإلكترونيات والبرمجيات المضمنة وتكامل الأنظمة، من الفكرة الأولى حتى الاختبار العملي.'
@@ -485,6 +593,11 @@ function home() {
       <div class="heroActions"><a class="pill g heroProject" href="#/projects">${tr('Personal Engineering Projects', 'المشاريع الهندسية الشخصية')}<em>${ICON.projects}</em></a>
       <a class="pill o heroProject" href="#/projects/university">${universityText()}<em>${ICON.university}</em></a><a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a></div>
       ${cvBtns(true)}
+    </div>
+    <div class="heroCompanions" aria-hidden="true">
+      <canvas data-companion="arm" width="136" height="82"></canvas>
+      <canvas data-companion="amr" width="136" height="82"></canvas>
+      <canvas data-companion="hexapod" width="136" height="82"></canvas>
     </div>
   </div>
   <figure class="heroRobot">
@@ -672,6 +785,7 @@ function render() {
 
 let io;
 function afterRender() {
+  drawHeroCompanions(app);
   drawHumanoidBlueprint(app.querySelector('.heroAssembly'), app.querySelector('.robotPlayback'));
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
