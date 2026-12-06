@@ -61,48 +61,64 @@
   ],
   "skills": [
     {
-      "group": "Mechanical Design & Product Development",
+      "group": "Mechanical Design & Prototyping",
       "items": [
-        "SolidWorks",
-        "SolidWorks Simulation",
-        "ANSYS Rigid Dynamics",
-        "ANSYS Mechanical",
-        "FEA",
-        "Topology Optimization",
-        "DFM",
-        "Dimensional Tolerancing",
-        "Fits & Clearances",
-        "Bearing Fits",
-        "BOM Development",
-        "3D Printing",
-        "Manufacturing Drawings"
+        "SOLIDWORKS (CSWP)",
+        "3D CAD & Assemblies",
+        "Reverse Engineering",
+        "Manufacturing Drawings",
+        "Belt Drives",
+        "Cycloidal Reducers",
+        "Torque & Gear Ratio Calculations",
+        "Motor, Bearing & Shaft Selection",
+        "Design for Manufacturing (DFM)",
+        "Design for Assembly (DFA)",
+        "Material Selection",
+        "Tolerancing, Fits & Clearances",
+        "3D Printing & Assembly"
       ]
     },
     {
-      "group": "Robotics & Autonomy",
+      "group": "Engineering Analysis",
       "items": [
-        "ROS 2 Humble",
+        "ANSYS Mechanical",
+        "ANSYS Rigid Dynamics",
+        "SOLIDWORKS Simulation",
+        "FEA",
+        "Static Structural Analysis",
+        "Explicit Dynamics",
+        "Fatigue Analysis",
+        "CFD",
+        "Topology Optimization",
+        "MATLAB/Simulink (Academic)"
+      ]
+    },
+    {
+      "group": "Robotics & Simulation",
+      "items": [
+        "ROS 2 Humble & Jazzy",
+        "ROS 2 Nodes, Topics & Services",
+        "ROS 2 Actions, Custom Interfaces & Launch Files",
         "Gazebo",
         "RViz",
         "URDF/Xacro",
         "ArduPilot SITL",
-        "MAVLink",
-        "pymavlink",
         "Forward & Inverse Kinematics"
       ]
     },
     {
-      "group": "Embedded Systems & Integration",
+      "group": "Embedded Control & Integration",
       "items": [
         "ESP32",
         "Raspberry Pi 5",
         "Arduino",
         "Cube Orange",
+        "Servo, Stepper & BLDC Motors",
+        "MQTT",
+        "MAVLink / pymavlink",
         "UART",
         "PWM",
-        "MQTT",
-        "Stepper, Servo & BLDC Motors",
-        "Systems Integration"
+        "Sensor & Actuator Integration"
       ]
     },
     {
@@ -111,7 +127,42 @@
         "C++",
         "Python",
         "OpenCV",
-        "Linux (Ubuntu)"
+        "Linux (Ubuntu)",
+        "Git & GitHub"
+      ]
+    },
+    {
+      "group": "Project Planning & Coordination",
+      "items": [
+        "Scope & Resource Planning",
+        "Scheduling & Work Breakdown Structure (WBS)",
+        "Milestones, Dependencies & Progress Tracking",
+        "Team Coordination, Task Allocation & Delegation",
+        "Change, Issue & Contingency Management"
+      ]
+    },
+    {
+      "group": "Procurement & Cost Control",
+      "items": [
+        "Budget Planning & Tracking",
+        "Cost Estimation",
+        "Procurement Planning",
+        "Supplier Evaluation & Communication",
+        "Quotation Comparison",
+        "Lead Times & Inventory"
+      ]
+    },
+    {
+      "group": "Engineering Quality & Reporting",
+      "items": [
+        "Requirements Definition",
+        "Bill of Materials (BOM)",
+        "Test Planning & Acceptance Criteria",
+        "Quality Inspection & Corrective Actions",
+        "Technical Reporting & Lessons Learned",
+        "Microsoft Excel, Word & Teams",
+        "Notion",
+        "AI Tools"
       ]
     }
   ],
@@ -120,11 +171,11 @@
       "id": "smart-methods-internship",
       "company": "Smart Methods",
       "title": "Full Stack Robotics Engineering Internship",
-      "tagline": "I assembled and programmed a 5-DOF training arm and built web and mobile interfaces to control it.",
+      "tagline": "I designed a 5-DOF arm concept in SOLIDWORKS and assembled and programmed a separate 4-DOF training arm.",
       "category": "Internship",
       "year": "2025",
       "timeline": "Jul – Aug 2025",
-      "role": "Full Stack Robotics Engineering Intern",
+      "role": "Robotics Engineering Intern",
       "place": "Saudi Arabia",
       "thumbnail": "assets/media/117f8ef5deb68092.jpg",
       "image": "assets/media/117f8ef5deb68092.jpg",
@@ -165,13 +216,13 @@
         "PHP / MySQL",
         "Flutter"
       ],
-      "summary": "During my two months at Smart Methods, I designed and analyzed robot-arm parts, then assembled and programmed a physical training arm. I worked on its kinematics and web and mobile controls and completed exercises in computer vision and AI.",
+      "summary": "During my internship at Smart Methods, I designed a 5-DOF arm concept, analyzed parts and programmed a separate 4-DOF training arm. I documented requirements and reported progress to my supervisors.",
       "features": [
         "Designed robotic-arm concepts in SolidWorks, including a complete 5-DOF mechanical assembly with links, joint structures and motor mounts",
         "Redesigned a robotic-arm joint bracket with an integrated bearing housing and evaluated it using SolidWorks Simulation FEA",
         "Performed Denavit-Hartenberg forward kinematics, static payload torque calculations, and servo-motor selection for robotic-arm applications",
-        "Assembled and programmed a physical 5-DOF robotic-arm training kit using Arduino and ESP32",
-        "Built robot-control interfaces across web and mobile platforms using PHP, MySQL, Flutter, ESP32, HTTP and JSON",
+        "Assembled and programmed a physical 4-DOF training arm with servos, Arduino and ESP32.",
+        "Built web and Flutter interfaces with a shared MySQL database to control six joints via ESP32 and save and replay movements.",
         "Worked on Python/OpenCV computer-vision exercises and AI voice-assistant applications with speech-to-text and text-to-speech integration"
       ],
       "architecture": "The internship was structured as a multidisciplinary robotics training program. Mechanical CAD and analysis tasks were paired with embedded-control exercises and software interfaces, allowing each subsystem to be developed independently and then connected through robot-control workflows.",
@@ -203,7 +254,7 @@
       "category": "Internship",
       "year": "2025",
       "timeline": "Jun – Jul 2025",
-      "role": "Industrial Automation Panel Assembly Intern",
+      "role": "Mechatronics & Industrial Automation Engineering Intern",
       "place": "Saudi Arabia",
       "thumbnail": "assets/media/wash-thru-panel-58.jpg",
       "image": "assets/media/wash-thru-panel-58.jpg",
@@ -223,7 +274,7 @@
         "Contactors",
         "Motor Protection"
       ],
-      "summary": "During my two-month internship at Wash Thru, I helped assemble and wire custom control panels. I followed the electrical schematics and wiring diagrams for each panel.",
+      "summary": "At Wash Thru, I assembled, wired and inspected an industrial control panel with more than 20 components, including Siemens PLC hardware, I/O modules, VFDs, contactors and relays. I worked from schematics, helped correct wiring issues and documented the assembly.",
       "features": [
         "Interpreted electrical schematics and wiring diagrams to position components and prepare connections.",
         "Worked with PLC modules, contactors, relays, motor overloads, variable frequency drives, energy meters, phase-failure relays and terminal blocks.",
@@ -258,7 +309,10 @@
     {
       "degree": "B.Sc. Mechatronics Engineering",
       "school": "Karabük University, Türkiye",
-      "period": "Graduated Jun 2026"
+      "period": "Graduated Jun 2026",
+      "notes": [
+        "Graduated with honors · 3.21/4.00 GPA · 50% merit-based tuition scholarship"
+      ]
     }
   ],
   "certifications": [
@@ -490,13 +544,15 @@
       "contribution": [
         "Designed the parts for printing and prepared the drawings and parts list.",
         "Wrote the ESP32 code for homing and forward and inverse kinematics. Built the browser controls and connected the arm to the rest of the cell over MQTT.",
-        "Planned the physical tests, revised the design, and checked the payload at full extension."
+        "Planned the physical tests, revised the design, and checked the payload at full extension.",
+        "Defined the scope and delivered the prototype on time and within budget. I estimated the cost of the 30-component BOM at 4,509 TL.",
+        "3D-printed and assembled 17 parts in one week. I coordinated integration with the conveyor and mobile robot teams, prepared the technical report and demonstrated automated box transfer to academic evaluators."
       ]
     },
     {
       "id": "wd-drone-teknofest-2026",
       "title": "WD Drone: TEKNOFEST 2026",
-      "tagline": "I developed the autonomous flight logic in simulation, integrated the onboard computer with the flight controller, and helped run 15 flight tests.",
+      "tagline": "I coordinated work across our six-person team, helped develop the airframe and onboard systems, and supported 15 flight tests.",
       "category": "UAVs & Drones",
       "year": "2026",
       "timeline": "Feb – Jul 2026, Karabük",
@@ -534,7 +590,7 @@
         "Cube Orange",
         "SolidWorks FEA"
       ],
-      "summary": "Six of us worked on the WD Drone for six months for TEKNOFEST 2026. I worked on the flight software, simulation and onboard integration. I also helped define the system requirements, work through mechanical and assembly issues, and plan and run tests.",
+      "summary": "Six of us built the WD Drone for TEKNOFEST 2026. I planned the work across mechanical, electronics, avionics and software tasks while developing the autonomy software and integrating the onboard hardware. I also helped with frame material selection, structural analysis, fabrication and flight testing.",
       "features": [
         "System requirements, UAV architecture, component selection, BOM/costing, and technical documentation during the R&D phase",
         "Mechanical development support including component placement, BOM development, prototyping, assembly, fastener selection, SolidWorks structural FEA, and physical load validation",
@@ -594,9 +650,11 @@
       ],
       "status": "Flight Tested",
       "contribution": [
-        "Set up Gazebo and ArduPilot SITL, wrote the OpenCV mission logic, and connected the Raspberry Pi to the Cube Orange flight controller.",
-        "Helped define requirements, select components, estimate costs and prepare the parts list and technical documentation. I also helped coordinate the team's day-to-day work.",
-        "Helped with mechanical development, assembly, troubleshooting and testing."
+        "Built the project schedule and work breakdown structure (WBS), allocated tasks and tracked dependencies. I adjusted the plan when requirements changed and helped the team recover time to meet deadlines.",
+        "Helped define requirements and prepare the BOM. I compared supplier quotes and coordinated procurement for 23 components plus replacements, totaling about 207,000 TL (52.5% of the project budget). I tracked lead times and inventory.",
+        "Ran structural FEA in SOLIDWORKS, helped select carbon fiber frame materials, and designed and 3D-printed UAV parts. I helped place components, select fasteners, assemble the aircraft and check its structure under load.",
+        "Built the Gazebo and ArduPilot SITL simulation and deployed the Python mission code on Raspberry Pi 5. I connected Camera Module 3 and integrated the Cube Orange flight controller over MAVLink/UART.",
+        "Set acceptance criteria, reported progress and supported integration checks and 15 flight tests. I helped troubleshoot and tune PID, and documented corrective actions and lessons learned."
       ]
     },
     {
@@ -696,17 +754,19 @@
         "assets/media/bc687c8b1e5a27b6.jpg"
       ],
       "tags": [
+        "ROS 2 Jazzy",
         "ROS 2 Humble",
         "Gazebo",
         "RViz",
         "URDF/Xacro",
         "ros2_control"
       ],
-      "summary": "I followed a guided exercise to model and simulate a 6-DOF myCobot 280 with ROS 2 Humble, URDF/Xacro, RViz, Gazebo and ros2_control. I set up launch files, worked with topics, publishers, subscribers, parameters and actions, and practiced publishing joint states and sending FollowJointTrajectory commands.",
+      "summary": "I followed a guided exercise to model and simulate a 6-DOF myCobot 280 with ROS 2 Humble, URDF/Xacro, RViz, Gazebo and ros2_control. I set up launch files, worked with topics, publishers, subscribers, parameters and actions, and practiced publishing joint states and sending FollowJointTrajectory commands. In a separate ROS 2 Jazzy workspace, I created a URDF/Xacro model and launch files for the 6-DOF arm, wrote nodes with publishers, subscribers, services, actions and custom interfaces, and tested all six joints in RViz.",
       "features": [
         "ROS 2 topics, publishers/subscribers, parameters, actions and launch files",
         "Manipulator motion commanded through FollowJointTrajectory",
-        "joint_state_publisher and robot_state_publisher setup"
+        "joint_state_publisher and robot_state_publisher setup",
+        "Tested all six joints in RViz in a ROS 2 Jazzy workspace."
       ],
       "architecture": "",
       "results": "",

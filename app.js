@@ -190,10 +190,7 @@ function backgroundExperienceTeaser() {
   return `<a class="backgroundExp reveal" href="#/experience/${esc(e.id)}" aria-label="${esc(T('viewExperience') + ': ' + (e.company || e.title || ''))}">
     <div class="backgroundExpTop"><span class="k">${T('industry')}</span><span class="backgroundExpArrow" aria-hidden="true">&#8599;</span></div>
     <div class="backgroundExpHead"><div><h3>${esc(e.company || e.title)}</h3><p class="backgroundExpRole">${esc(e.role || e.title || '')}</p></div><span class="backgroundExpPeriod">${esc(e.timeline || '')}</span></div>
-    <p class="backgroundExpSummary">${esc(e.id === 'smart-methods-internship' ? tr(
-      'Assembled and programmed a physical 5-DOF robotic arm training kit and built web and mobile control interfaces.',
-      'جمّعت وبرمجت ذراعًا روبوتية تدريبية بخمس درجات حرية، وطوّرت واجهتين للتحكم بها عبر الويب والجوال.'
-    ) : e.summary || e.tagline || '')}</p>
+    <p class="backgroundExpSummary">${esc(e.tagline || e.summary || '')}</p>
     ${tags.length ? `<div class="tags backgroundExpTags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
     <span class="backgroundExpLink">${T('viewExperience')} <b aria-hidden="true">&#8594;</b></span>
   </a>`;
@@ -262,7 +259,7 @@ function home() {
 <div class="strip compactStack"><small>${T("coreStack")}</small><ul>${(SITE.stack || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
 <div class="skills">${(C.skills || []).map((g, i) => `<div class="reveal" style="transition-delay:${i * 70}ms"><h3>${esc(g.group)}</h3><div class="tags">${(g.items || []).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('')}</div></section>
 <section class="wrap sec backgroundSection"><span class="k reveal">${T('career')}</span><h2 class="reveal" style="margin-bottom:24px">${T('background')}</h2>
-${grp(T('education'), (C.education || []).map(e => it(e.degree, e.school, e.period)).join(''))}
+${grp(T('education'), (C.education || []).map(e => it(e.degree, e.school, e.period, e.notes)).join(''))}
 ${certSection()}
 ${grp(T('languages'), languageList())}</section>
 </main>${foot()}`;
@@ -315,8 +312,8 @@ const projectHighlights = {
     ['Handled 100 g at full reach and reduced the first link’s mass by 16.5%.', 'تحققت من حمل 100 غ عند أقصى امتداد وخفّضت كتلة الوصلة الأولى بنسبة 16.5٪.']
   ],
   'wd-drone-teknofest-2026': [
-    ['Led autonomy, simulation and flight-controller integration on a six-person team.', 'تولّيت مهام الطيران الذاتي والمحاكاة وتكامل متحكم الطيران ضمن فريق من ستة أشخاص.'],
-    ['Integrated Raspberry Pi 5 and Cube Orange and implemented OpenCV target detection.', 'ربطت Raspberry Pi 5 مع Cube Orange وطوّرت كشف الأهداف باستخدام OpenCV.'],
+    ['Planned the schedule and coordinated tasks and procurement across our six-person team.', 'أعددت الجدول الزمني ونسّقت المهام والمشتريات ضمن فريقنا المكوّن من ستة أشخاص.'],
+    ['Built the flight software and integrated the onboard hardware. I also ran frame analysis and made prototype parts.', 'طوّرت برنامج الطيران وربطت المكونات المدمجة، وأجريت تحليلًا للهيكل وصنّعت قطعًا للنموذج الأولي.'],
     ['Supported 15 flight tests. Target centering was verified in simulation.', 'ساهمت في 15 اختبار طيران. وتحققت من التمركز فوق الهدف في المحاكاة.']
   ],
   '6DOF_ROBOTIC_ARM': [
