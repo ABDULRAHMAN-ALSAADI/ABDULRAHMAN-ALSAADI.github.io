@@ -732,3 +732,49 @@ html[dir='rtl'] .homeHero h1{font-size:clamp(50px,6.5vw,100px)!important}
 .metrics b{font-size:clamp(24px,3vw,40px);font-size:clamp(20px,15cqi,40px);line-height:1.15;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .metrics span{display:block;margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
 html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext}
+
+/* Homepage introduction and project evidence */
+.hireHero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(24px,5vw,84px);padding-block:clamp(24px,4vw,62px) 12px}
+.hireIntro .hi{font-size:18px;font-weight:650;margin-bottom:10px}
+html[dir='ltr'] .hireIntro h1{font-size:clamp(40px,6.1vw,98px)}
+html[dir='rtl'] .hireIntro h1{font-size:clamp(44px,6vw,88px)!important;margin-inline:0}
+.hireIntro h2{font:700 clamp(20px,2vw,29px)/1.4 var(--body,system-ui),sans-serif;margin-block:12px 8px}
+.hireCredentials{color:var(--em2);font-weight:650;margin-bottom:4px}
+.hireIntro .cvb{gap:8px 22px;margin-top:9px}
+html .hireIntro .cvb .pill{min-height:44px;gap:7px;padding:0;border:0;background:none;border-radius:4px;font-size:14px}
+.hireIntro .cvb .pill em{display:inline;width:auto;height:auto;background:none;color:var(--em2)}
+.hireIntro .cvb .pill:hover{text-decoration:underline;text-underline-offset:4px}
+.heroPrototype{margin:0;overflow:hidden;border:1px solid var(--bd);border-radius:24px;background:#111815;box-shadow:0 24px 60px #0005}
+.heroPrototype img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover;object-position:center 56%}
+.heroPrototype figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 18px}
+.heroPrototype figcaption span{display:block;color:var(--mu);font-size:13px}
+.heroPrototype figcaption a{display:inline-flex;align-items:center;min-height:44px;gap:7px;color:var(--em2);font-weight:700}
+.heroPrototype figcaption a:hover{text-decoration:underline}
+.heroPrototype figcaption a span{color:inherit}
+.projectHighlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:28px;gap:1px;overflow:hidden;border:1px solid var(--bd);border-radius:18px;background:var(--bd)}
+.projectHighlights div{background:var(--card);padding:clamp(16px,2.2vw,28px)}
+.projectHighlights dt{font-weight:750;color:var(--em2);margin-bottom:8px}
+.projectHighlights dd{margin:0;color:var(--tx)}
+.designEvidence{margin:0 0 26px;max-width:650px}
+.designEvidence button{display:block;width:100%;padding:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--card)}
+.designEvidence img{display:block;width:100%;height:auto}
+.designEvidence figcaption{margin-top:8px;color:var(--mu)}
+.hireHero a:focus-visible,.designEvidence button:focus-visible{outline:2px solid var(--em2);outline-offset:3px}
+
+@media(max-width:1450px){nav .loc{display:none}}
+@media(min-width:1101px) and (max-width:1280px){nav .links,nav .navr{gap:12px}nav .logo{font-size:clamp(22px,2.5vw,30px)}}
+@media(max-width:800px){
+  .hireHero,.projectHighlights{grid-template-columns:minmax(0,1fr)}
+  html[dir='ltr'] .hireIntro h1{font-size:clamp(42px,10.5vw,72px)}
+  html[dir='rtl'] .hireIntro h1{font-size:clamp(42px,11vw,72px)!important}
+  .heroPrototype img{aspect-ratio:1.45}
+}
+@media(max-width:420px){
+  nav .navr>.soc,.stickin .navr>.soc{display:none}
+  nav .logo{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:520px){
+  #about .cols{grid-template-columns:minmax(0,1fr)}
+  .resumeAnchor .cvb .pill{max-width:100%;white-space:normal}
+  .resumeAnchor .cvb .pill em{flex-shrink:0}
+}

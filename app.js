@@ -113,6 +113,7 @@ function heroArt() {
 }
 
 /* ---------- shared components ---------- */
+const tr = (en, ar) => LANG === 'ar' ? ar : en;
 const img = (src, t, label, pos) => { const s = safeImg(src); return `<div class="ph phd"><span>${esc(label || t)}</span></div>${s ? `<img class="ph" data-fb src="${esc(s)}" alt="${esc(t)}" loading="lazy" decoding="async"${pos ? ` style="object-position:${esc(String(pos).replace(/[^0-9% .-]/g, ''))}"` : ''}>` : ''}`; };
 const arrow = (label, href, cls = '') => `<a class="pill ${cls}" href="${esc(safeUrl(href))}">${label}<em>&#8594;</em></a>`;
 
@@ -128,9 +129,12 @@ ${socials()}${langBtn()}<span class="navcta">${arrow(T('contact'), mail)}</span>
 <div class="mpanel" id="mpanel"><a href="#/">${T('home')}</a><a href="#/about" data-about>${T('about')}</a><a href="#/projects">${T('projects')}</a><a href="#/experience">${T('experience')}</a><a href="#/certifications" data-certs-link>${T('certNav')}</a>${langBtn(true)}<a class="mc" href="${esc(safeUrl(mail))}">${T('contact')}</a></div></nav>`;
 
 const card = (p, i) => `<a class="card reveal${p.academic ? ' academicCard' : ''}" style="transition-delay:${(i % 3) * 90}ms" href="${esc(projectPath(p))}">
-<div class="thumb">${img(p.thumbnail, p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
+<div class="thumb">${img(p.id === 'scara-robotic-arm' ? p.gallery?.[13] || p.thumbnail : p.thumbnail, p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
 <div class="b"><div class="meta mono"><span>${esc(p.year)}</span><span class="view" aria-hidden="true">${T('viewProject')} &#8594;</span></div>${p.status ? `<div class="state">${esc(p.status)}</div>` : ''}<h3>${esc(p.title)}</h3>
-<p class="mu">${esc(p.tagline)}</p>${p.metrics?.length ? `<div class="cardMetrics">${p.metrics.slice(0, 3).map(m => `<span><b>${esc(m.value)}</b><small>${esc(m.label)}</small></span>`).join('')}</div>` : ''}<div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></a>`;
+<p class="mu">${esc(p.id === 'wd-drone-teknofest-2026' ? tr(
+  'I led autonomy and simulation, integrated the onboard computer and flight controller, and supported 15 flight tests.',
+  'تولّيت تطوير مهام الطيران الذاتي والمحاكاة، وربطت الحاسوب المدمج بمتحكم الطيران، وساهمت في 15 اختبار طيران.'
+) : p.tagline)}</p>${p.metrics?.length ? `<div class="cardMetrics">${p.metrics.slice(0, 3).map(m => `<span><b>${esc(m.value)}</b><small>${esc(m.label)}</small></span>`).join('')}</div>` : ''}<div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></a>`;
 
 const foot = () => `<section class="cta reveal"><span class="k">${T('connect')}</span><h2>${T('cta')}</h2>${arrow(T('email'), mail, 'g')}${socials('lg')}</section>
 <footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
@@ -170,7 +174,10 @@ function backgroundExperienceTeaser() {
   return `<a class="backgroundExp reveal" href="#/experience/${esc(e.id)}" aria-label="${esc(T('viewExperience') + ': ' + (e.company || e.title || ''))}">
     <div class="backgroundExpTop"><span class="k">${T('industry')}</span><span class="backgroundExpArrow" aria-hidden="true">&#8599;</span></div>
     <div class="backgroundExpHead"><div><h3>${esc(e.company || e.title)}</h3><p class="backgroundExpRole">${esc(e.role || e.title || '')}</p></div><span class="backgroundExpPeriod">${esc(e.timeline || '')}</span></div>
-    <p class="backgroundExpSummary">${esc(e.summary || e.tagline || '')}</p>
+    <p class="backgroundExpSummary">${esc(e.id === 'smart-methods-internship' ? tr(
+      'Assembled and programmed a physical 5-DOF robotic arm training kit and built web and mobile control interfaces.',
+      'جمّعت وبرمجت ذراعًا روبوتية تدريبية بخمس درجات حرية، وطوّرت واجهتين للتحكم بها عبر الويب والجوال.'
+    ) : e.summary || e.tagline || '')}</p>
     ${tags.length ? `<div class="tags backgroundExpTags">${tags.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
     <span class="backgroundExpLink">${T('viewExperience')} <b aria-hidden="true">&#8594;</b></span>
   </a>`;
@@ -199,13 +206,27 @@ function certSection(){
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
-  const tr = (en, ar) => LANG === 'ar' ? ar : en;
-  const heroCv = (SITE.cv || []).some(c => c.file) ? `<a class="pill o" href="#/resume">${T('downloadResume')}<em>&#8595;</em></a>` : '';
+  const scara = featured.find(p => p.id === 'scara-robotic-arm');
+  const photo = safeImg(scara?.gallery?.[13]);
+  const demo = safeUrl(scara?.videoUrl);
   return `<header class="hero homeHero" data-spot>${SITE.heroArt ? heroArt() : ''}<div class="spot"></div>
 <div class="wrap wide hin">${nav('home')}
-<div class="heroBody"><div><p class="hi">${esc(SITE.name)} <span class="heroNameSep" aria-hidden="true">/</span> ${tr("Engineering portfolio","ملف الأعمال الهندسية")}</p><h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1></div>
-<aside><span class="k heroK">${esc(SITE.location)} <span class="heroNameSep" aria-hidden="true">·</span> ${tr("Open to engineering opportunities","متاح للفرص الهندسية")}</span><h3>${esc(SITE.pitch)}</h3><p class="mu">${esc(SITE.sub)}</p><div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${heroCv}</div></aside></div>
-<div class="pillars">${(SITE.pillars || []).map((p, i) => `<div><b>#0${i + 1}</b><br>${esc(p)}</div>`).join('')}</div></div></header>
+<div class="hireHero">
+  <div class="hireIntro">
+    <p class="hi">${esc(SITE.name)}</p>
+    <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
+    <h2>${tr('Robotics & Product Development', 'الروبوتات وتطوير المنتجات')}</h2>
+    <p class="hireCredentials">${tr('CSWP · June 2026 graduate', 'شهادة CSWP · خريج يونيو 2026')}</p>
+    <p class="mu">${tr('Open to junior engineering roles across Saudi Arabia.', 'متاح للفرص الهندسية للمبتدئين في جميع أنحاء السعودية.')}</p>
+    <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${arrow(T('email'), mail, 'o')}</div>
+    ${cvBtns()}
+  </div>
+  ${scara && photo ? `<figure class="heroPrototype">
+    <img src="${esc(photo)}" alt="${tr('Assembled SCARA arm on the workbench with its gripper fitted', 'ذراع SCARA بعد التجميع على طاولة العمل مع تركيب الماسك')}" fetchpriority="high" decoding="async">
+    <figcaption><div><strong>${esc(scara.title)}</strong><span>${tr('Designed, built and tested independently', 'صممته وصنعته واختبرته بنفسي')}</span></div>
+    ${demo ? `<a href="${esc(demo)}" target="_blank" rel="noopener noreferrer">${tr('Watch SCARA demo', 'شاهد عرض SCARA')}</a>` : ''}</figcaption>
+  </figure>` : ''}
+</div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map(card).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
 <section class="wrap sec experienceHome" id="industry"><span class="k reveal">${T("career")}</span><h2 class="reveal">${T("industry")}</h2>${backgroundExperienceTeaser()}</section>
@@ -259,6 +280,24 @@ ${GALI.length ? `<div class="cols" style="grid-template-columns:1fr"><h3 class="
 <div class="pn" style="grid-template-columns:1fr"><a href="#/experience"><small class="mu">&#8592; ${T('backExperience')}</small><h3>${T('experience')}</h3></a></div></main>${foot()}</div>`;
 }
 
+const projectHighlights = {
+  'scara-robotic-arm': [
+    ['Owned the CAD, fabrication, firmware and integration.', 'تولّيت التصميم والتصنيع والبرمجة وتكامل الأنظمة.'],
+    ['Built a 3-DOF arm with ESP32 control and MQTT integration.', 'بنيت ذراعًا بثلاث درجات حرية بتحكم ESP32 وربط MQTT.'],
+    ['Handled 100 g at full reach and reduced the first link’s mass by 16.5%.', 'تحققت من حمل 100 غ عند أقصى امتداد وخفّضت كتلة الوصلة الأولى بنسبة 16.5٪.']
+  ],
+  'wd-drone-teknofest-2026': [
+    ['Led autonomy, simulation and flight-controller integration on a six-person team.', 'تولّيت مهام الطيران الذاتي والمحاكاة وتكامل متحكم الطيران ضمن فريق من ستة أشخاص.'],
+    ['Integrated Raspberry Pi 5 and Cube Orange and implemented OpenCV target detection.', 'ربطت Raspberry Pi 5 مع Cube Orange وطوّرت كشف الأهداف باستخدام OpenCV.'],
+    ['Supported 15 flight tests. Target centering was verified in simulation.', 'ساهمت في 15 اختبار طيران. وتحققت من التمركز فوق الهدف في المحاكاة.']
+  ],
+  '6DOF_ROBOTIC_ARM': [
+    ['Owned joint sizing, bearings, tolerances and manufacturing drawings.', 'تولّيت تحجيم المفاصل واختيار المحامل وتحديد التفاوتات وإعداد رسومات التصنيع.'],
+    ['Completed the SolidWorks design with five custom 27:1 cycloidal reducers.', 'أكملت التصميم على SolidWorks بخمسة مخفّضات سيكلويدية مخصصة بنسبة 27:1.'],
+    ['Completed the design phase. Physical validation is pending.', 'أكملت مرحلة التصميم، والتحقق العملي في مرحلة لاحقة.']
+  ]
+};
+
 function detail(id, group = 'main') {
   const pool = group === 'university' ? ACADEMIC : DATA;
   const back = group === 'university' ? '#/projects/university' : '#/projects';
@@ -275,6 +314,10 @@ function detail(id, group = 'main') {
 <div class="ttl wrap wide"><span class="k">${catIcon(p.category)}${esc(p.category)}</span><h1 style="font-size:clamp(42px,8vw,108px)">${esc(p.title)}</h1></div></div>
 <main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}<p class="mu" style="font-size:clamp(18px,1.6vw,22px);max-width:60ch;margin-top:32px">${esc(p.tagline)}</p>${p.status ? `<div class="statusWrap"><span class="statusBadge">${esc(p.status)}</span></div>` : ''}
 <div class="bar"><div><small>${T('timeline')}</small>${esc(p.timeline || p.year)}</div><div><small>${T('role')}</small>${esc(p.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
+${projectHighlights[p.id] ? `<dl class="projectHighlights">${projectHighlights[p.id].map(([en, ar], index) => `<div><dt>${[
+  tr('What I owned', 'مسؤوليتي'), tr('What I developed', 'ما طوّرته'), tr('Results', 'النتائج')
+][index]}</dt><dd>${esc(tr(en, ar))}</dd></div>`).join('')}</dl>` : ''}
+${p.id === '6DOF_ROBOTIC_ARM' && GALI[11] ? `<figure class="designEvidence"><button type="button" data-gi="11" aria-label="${tr('Enlarge mounting plate drawing', 'تكبير رسم صفيحة التثبيت')}"><img src="${esc(GALI[11].src)}" alt="${tr('Dimensioned mounting plate drawing with an isometric view', 'رسم بأبعاد صفيحة التثبيت ومنظور متساوي القياس')}" loading="lazy" decoding="async"></button><figcaption>${tr('Mounting plate drawing prepared for fabrication', 'رسم صفيحة التثبيت المعدّ للتصنيع')}</figcaption></figure>` : ''}
 ${(p.tags || []).length > 5 ? `<div class="cloud">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
 ${sec(T('overview'), richText(p.summary))}
 ${sec(T('contribution'), p.contribution?.length ? `<ul>${p.contribution.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : richText(p.contribution))}
