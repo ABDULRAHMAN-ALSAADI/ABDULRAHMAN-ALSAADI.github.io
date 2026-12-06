@@ -179,88 +179,39 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
-function drawHeroCompanions(root) {
-  const drawings = {
-    drone(line, oval) {
-      line([[70, 46], [103, 33], [132, 46], [123, 62], [80, 62], [70, 46]]);
-      line([[78, 54], [41, 35], [28, 32]]);
-      line([[124, 54], [164, 35], [176, 32]]);
-      line([[88, 44], [58, 22], [45, 21]]);
-      line([[113, 44], [144, 22], [155, 21]]);
-      for (const [x, y, r] of [[28, 29, 23], [176, 29, 23], [45, 18, 15], [155, 18, 15]]) {
-        oval(x, y, r, r * .16);
-        line([[x, y], [x, y + 6]]);
-      }
-      line([[83, 62], [73, 75], [65, 75]]);
-      line([[120, 62], [130, 75], [138, 75]]);
-      oval(103, 64, 6, 5);
-    },
-    arm(line, oval) {
-      oval(37, 68, 27, 7);
-      line([[10, 68], [10, 75], [64, 75], [64, 68]]);
-      line([[28, 66], [27, 55], [37, 49], [47, 55], [47, 66]]);
-      line([[30, 51], [57, 20], [67, 24], [42, 56]]);
-      oval(62, 22, 7, 7);
-      line([[68, 18], [99, 28], [97, 39], [66, 27]]);
-      oval(98, 33, 6, 6);
-      line([[100, 39], [101, 50], [96, 56], [95, 61]]);
-      line([[101, 50], [107, 56], [108, 61]]);
-    },
-    amr(line, oval) {
-      line([[15, 36], [34, 22], [91, 22], [112, 36], [112, 57], [96, 66], [34, 66], [15, 55], [15, 36]]);
-      line([[15, 36], [34, 46], [96, 46], [112, 36]]);
-      line([[34, 46], [34, 66]]);
-      line([[96, 46], [96, 66]]);
-      oval(52, 66, 10, 7);
-      oval(84, 66, 10, 7);
-      oval(64, 31, 12, 5);
-      oval(64, 28, 9, 4);
-      line([[43, 54], [57, 54]]);
-      line([[78, 54], [89, 54]]);
-    },
-    humanoid(line, oval, outline) {
-      outline('M57 16C57 9 61 5 68 5S79 9 79 16C79 23 75 27 68 27S57 23 57 16Z');
-      outline('M60 15C60 12 64 11 68 11S76 12 76 15V18C76 20 73 22 68 22S60 20 60 18Z');
-      line([[64, 16], [64, 17]]);
-      line([[72, 16], [72, 17]]);
-      outline('M65 27V30M71 27V30M55 35Q68 26 81 35L78 44Q77 49 73 50H63Q59 49 58 44Z');
-      outline('M63 50Q68 52 73 50L76 55Q68 59 60 55Z');
-      for (const side of [-1, 1]) {
-        const trace = points => line(points.map(([x, y]) => [68 + side * x, y]));
-        oval(68 + side * 15, 36, 3, 3);
-        trace([[17, 39], [20, 46], [20, 52], [18, 55], [16, 53], [16, 48], [14, 40]]);
-        trace([[7, 56], [10, 63], [8, 74], [12, 77], [12, 79], [3, 79], [3, 74], [4, 64], [2, 57]]);
-        oval(68 + side * 7, 64, 2.2, 2.2);
-      }
-    }
+function drawHeroDrone(canvas) {
+  const ctx = canvas?.getContext('2d');
+  if (!ctx) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.ceil(canvas.width * dpr);
+  canvas.height = Math.ceil(canvas.height * dpr);
+  ctx.scale(dpr, dpr);
+  ctx.strokeStyle = '#eefcf6';
+  ctx.lineWidth = 1.35;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  const line = points => {
+    ctx.beginPath();
+    points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.stroke();
   };
-
-  for (const canvas of root.querySelectorAll('[data-companion]')) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) continue;
-    const width = Number(canvas.getAttribute('width'));
-    const height = Number(canvas.getAttribute('height'));
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.ceil(width * dpr);
-    canvas.height = Math.ceil(height * dpr);
-    ctx.scale(dpr, dpr);
-    ctx.strokeStyle = '#eefcf6';
-    ctx.lineWidth = 1.35;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    const line = points => {
-      ctx.beginPath();
-      points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-      ctx.stroke();
-    };
-    const oval = (x, y, rx, ry) => {
-      ctx.beginPath();
-      ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    };
-    const outline = path => ctx.stroke(new Path2D(path));
-    drawings[canvas.dataset.companion](line, oval, outline);
+  const oval = (x, y, rx, ry) => {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  };
+  line([[70, 46], [103, 33], [132, 46], [123, 62], [80, 62], [70, 46]]);
+  line([[78, 54], [41, 35], [28, 32]]);
+  line([[124, 54], [164, 35], [176, 32]]);
+  line([[88, 44], [58, 22], [45, 21]]);
+  line([[113, 44], [144, 22], [155, 21]]);
+  for (const [x, y, r] of [[28, 29, 23], [176, 29, 23], [45, 18, 15], [155, 18, 15]]) {
+    oval(x, y, r, r * .16);
+    line([[x, y], [x, y + 6]]);
   }
+  line([[83, 62], [73, 75], [65, 75]]);
+  line([[120, 62], [130, 75], [138, 75]]);
+  oval(103, 64, 6, 5);
 }
 
 function musnadRain() {
@@ -272,9 +223,9 @@ function musnadRain() {
       return letters[index];
     });
     const duration = 5.9 + (column * 1.7 % 4.6);
-    const delay = column * 2.3 % duration;
-    const rest = (column * 37 % 80) - 20;
-    return `<span class="musnadStream" style="--rain-duration:${duration}s;--rain-delay:-${delay}s;--rain-rest:${rest}cqh">${glyphs.slice(0, -1).join('\n')}
+    const phase = (17 + (column * 37 % 57)) / 100;
+    const delay = duration * phase;
+    return `<span class="musnadStream" style="--rain-duration:${duration}s;--rain-delay:-${delay}s;--rain-rest:calc(-${(1 - phase) * 100}% + ${phase * 100}cqh)">${glyphs.slice(0, -1).join('\n')}
 <b>${glyphs.at(-1)}</b></span>`;
   });
   return `<div class="musnadRain" aria-hidden="true">${streams.join('')}</div>`;
@@ -290,7 +241,7 @@ function home() {
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
-    <canvas class="heroDrone" data-companion="drone" width="204" height="82" aria-hidden="true"></canvas>
+    <canvas class="heroDrone" width="204" height="82" aria-hidden="true"></canvas>
     <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
       'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
@@ -300,11 +251,11 @@ function home() {
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
-    <div class="heroCompanions" aria-hidden="true">
-      <canvas data-companion="arm" width="120" height="82"></canvas>
-      <canvas data-companion="amr" width="127" height="82"></canvas>
-      <canvas data-companion="humanoid" width="136" height="82"></canvas>
-    </div>
+    <ul class="heroDisciplines" aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
+      <li><strong>${tr('Mechanical design', 'التصميم الميكانيكي')}</strong><small>${tr('SOLIDWORKS · FEA', 'SOLIDWORKS · تحليل العناصر المحدودة')}</small></li>
+      <li><strong>${tr('Electronics', 'الإلكترونيات')}</strong><small>${tr('Sensors · Integration', 'الحساسات · التكامل')}</small></li>
+      <li><strong>${tr('Embedded software', 'البرمجيات المضمنة')}</strong><small dir="ltr">ESP32 · C++</small></li>
+    </ul>
   </div>
   <div class="hireDetails">
     <div class="heroActions">
@@ -494,13 +445,41 @@ function render() {
 }
 
 let io;
+let rainLayoutObserver;
 function afterRender() {
-  drawHeroCompanions(app);
-  const rainToggle = app.querySelector('.heroMotion');
-  rainToggle?.addEventListener('click', () => {
-    const active = rainToggle.closest('.homeHero').classList.toggle('rainActive');
-    rainToggle.setAttribute('aria-pressed', String(active));
-  });
+  drawHeroDrone(app.querySelector('.heroDrone'));
+  rainLayoutObserver?.disconnect();
+  rainLayoutObserver = undefined;
+  const rain = app.querySelector('.musnadRain');
+  if (rain) {
+    const homeHero = rain.closest('.homeHero');
+    const protectedAreas = [...homeHero.querySelectorAll('.hin > nav, .hireIntro, .hireDetails')];
+    const updateRainClip = () => {
+      const frame = rain.getBoundingClientRect();
+      const rectangle = (left, top, right, bottom) => `M ${left} ${top} H ${right} V ${bottom} H ${left} Z`;
+      const holes = protectedAreas.map(area => {
+        const box = area.getBoundingClientRect();
+        return rectangle(
+          Math.max(0, box.left - frame.left - 12),
+          Math.max(0, box.top - frame.top - 8),
+          Math.min(frame.width, box.right - frame.left + 12),
+          Math.min(frame.height, box.bottom - frame.top + 8)
+        );
+      });
+      rain.style.clipPath = `path(evenodd, "${rectangle(0, 0, frame.width, frame.height)} ${holes.join(' ')}")`;
+    };
+    updateRainClip();
+    if ('ResizeObserver' in window) {
+      rainLayoutObserver = new ResizeObserver(updateRainClip);
+      for (const area of [rain, ...protectedAreas]) rainLayoutObserver.observe(area);
+    }
+    const rainToggle = homeHero.querySelector('.heroMotion');
+    rainToggle.addEventListener('click', () => {
+      homeHero.classList.add('rainStarted');
+      const active = homeHero.classList.toggle('rainActive');
+      rainToggle.setAttribute('aria-pressed', String(active));
+    });
+  }
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {

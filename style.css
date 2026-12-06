@@ -869,32 +869,24 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 @keyframes heroHover{
   50%{transform:translateY(-5px)}
 }
-.heroCompanions{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  max-width:570px;margin-block-start:clamp(16px,2.5vw,33px);
-  pointer-events:none;
+.heroDisciplines{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  list-style:none;padding:14px 0 0;margin:clamp(22px,3vw,38px) 0 0;
+  max-width:660px;border-top:1px solid #4b89776b;
 }
-.heroCompanions canvas{
-  display:block;width:min(28%,122px);height:auto;
-  opacity:.62;animation:companionEnter .9s ease-out both;
-}
-.heroCompanions canvas:nth-child(1){animation-delay:.55s}
-.heroCompanions canvas:nth-child(2){animation-delay:.7s}
-.heroCompanions canvas:nth-child(3){animation-delay:.85s}
-@keyframes companionEnter{
-  from{transform:translateY(6px);opacity:0}
-  to{transform:translateY(0);opacity:.62}
-}
+.heroDisciplines strong,.heroDisciplines small{display:block}
+.heroDisciplines strong{font-size:clamp(12px,1.05vw,16px);line-height:1.25}
+.heroDisciplines small{margin-top:5px;color:var(--mu);font-size:clamp(11px,.9vw,14px);line-height:1.35;text-align:start}
+html[dir='rtl'] .heroDisciplines small[dir='ltr']{text-align:right}
 @media(max-width:960px){
   html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,10.5vw,82px)}
   .heroDrone{width:108px}
-  .heroCompanions{max-width:400px}
 }
 @media(max-width:420px){
   .heroDrone{width:90px}
 }
 @media(prefers-reduced-motion:reduce){
-  .typedTitle i,.heroDrone,.heroCompanions canvas{animation:none!important}
+  .typedTitle i,.heroDrone{animation:none!important}
 }
 
 @font-face{
@@ -915,12 +907,13 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
   font:400 clamp(13px,1.23vw,21px)/1.27 'Musnad Rain',sans-serif;
   white-space:pre;color:#64c899;text-shadow:0 0 6px #60e4ad55;
   mask-image:linear-gradient(180deg,transparent 0%,#000 88%);
-  margin-block-start:var(--rain-rest);
+  opacity:.87;transform:translateY(var(--rain-rest));
 }
-.rainActive .musnadStream{
-  margin-block-start:0;
+.rainStarted .musnadStream{
   animation:musnadFall var(--rain-duration) var(--rain-delay) linear infinite;
+  animation-play-state:paused;
 }
+.rainActive .musnadStream{animation-play-state:running}
 .musnadStream b{font-weight:inherit;color:#d4ffea;text-shadow:0 0 8px #83fccc,0 0 14px #54ffab99}
 @keyframes musnadFall{
   0%{transform:translateY(-100%);opacity:0}
@@ -932,5 +925,6 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
   .musnadStream:nth-child(even){display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .rainActive .musnadStream{animation:musnadFall var(--rain-duration) var(--rain-delay) linear infinite!important}
+  .rainStarted .musnadStream{animation:musnadFall var(--rain-duration) var(--rain-delay) linear infinite paused!important}
+  .rainActive .musnadStream{animation-play-state:running!important}
 }
