@@ -734,12 +734,12 @@ html[dir='rtl'] .homeHero h1{font-size:clamp(50px,6.5vw,100px)!important}
 html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext}
 
 /* Homepage introduction and project evidence */
-.hireHero{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:clamp(24px,5vw,84px);padding-block:clamp(24px,4vw,62px) 12px}
+.hireHero{position:relative;padding-block:clamp(34px,5vw,86px) clamp(18px,3vw,44px)}
 .hireIntro .hi{font-size:18px;font-weight:650;margin-bottom:10px}
 html[dir='ltr'] .hireIntro h1{font-size:clamp(40px,6.1vw,98px)}
 html[dir='rtl'] .hireIntro h1{font-size:clamp(44px,6vw,88px)!important;margin-inline:0}
-.hireDetails h2{font:700 clamp(20px,2vw,29px)/1.4 var(--body,system-ui),sans-serif;margin-block:12px 8px}
-.hireCredentials{color:var(--em2);font-weight:650;margin-bottom:4px}
+.heroStatement{max-width:37ch;color:var(--tx);font-size:clamp(18px,1.7vw,25px);line-height:1.45;margin-block:14px 10px}
+.hireCredentials{color:var(--mu);font-weight:600;font-size:14px}
 .hireDetails .cvb{gap:8px 22px;margin-top:9px}
 html .hireDetails .cvb .pill{min-height:44px;gap:7px;padding:0;border:0;background:none;border-radius:4px;font-size:14px}
 .hireDetails .cvb .pill em{display:inline;width:auto;height:auto;background:none;color:var(--em2)}
@@ -757,7 +757,7 @@ html .hireDetails .cvb .pill{min-height:44px;gap:7px;padding:0;border:0;backgrou
 @media(max-width:1450px){nav .loc{display:none}}
 @media(min-width:1101px) and (max-width:1280px){nav .links,nav .navr{gap:12px}nav .logo{font-size:clamp(22px,2.5vw,30px)}}
 @media(max-width:800px){
-  .hireHero,.projectHighlights{grid-template-columns:minmax(0,1fr)}
+  .projectHighlights{grid-template-columns:minmax(0,1fr)}
   html[dir='ltr'] .hireIntro h1{font-size:clamp(42px,10.5vw,72px)}
   html[dir='rtl'] .hireIntro h1{font-size:clamp(42px,11vw,72px)!important}
 }
@@ -780,5 +780,21 @@ article.card{position:relative}
 .scaraThumb{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:2px;padding:0;background:#101714}
 .scaraThumb img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 .scaraThumb .chip{background:#101714;pointer-events:none}
-@media(min-width:801px){.hireHero{padding-block:clamp(34px,5vw,86px) clamp(18px,3vw,44px)}}
-@media(max-width:800px){.hireHero{gap:10px}}
+
+
+.homeHero>.heroArt{inset-block:72px 8px;inset-inline: auto 2%;width:48%;height:calc(100% - 80px);opacity:1;mask-image:none}
+.homeHero .heroArt .ln{stroke:rgba(110,231,183,.56)}
+.homeHero .heroArt .sk{stroke:rgba(167,243,208,.29)}
+.homeHero .heroArt .sk .palm{stroke:rgba(167,243,208,.42)}
+.languageList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:0}
+.languageList dt{font-weight:700;font-size:15px}
+.languageList dd{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.5}
+@media(min-width:801px){.hireIntro{max-inline-size:61%}}
+@media(max-width:800px){
+  .homeHero>.heroArt{inset-inline-end:0;width:76%;opacity:.31}
+}
+@media(max-width:380px){
+  .languageList{gap:8px}
+  .languageList dd{font-size:12.5px}
+}
+.galleryOverview img.ph,.gal .galleryOverview button:hover img.ph{object-fit:contain;transform:none;background:#101714}

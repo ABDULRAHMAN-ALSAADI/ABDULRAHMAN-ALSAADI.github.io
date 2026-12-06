@@ -83,7 +83,7 @@ function heroArt() {
   const towers = [[520, 44, 150], [568, 38, 205], [612, 50, 245], [666, 40, 180], [710, 46, 135], [940, 42, 170], [986, 50, 226], [1040, 40, 190], [1084, 46, 250], [1134, 38, 160]];
   const palms = [[800, B, 215], [872, B, 150], [1176, B, 170]];
   const cross = (x, y) => `M${x - 6} ${y}h12M${x} ${y - 6}v12`;
-  return `<svg class="heroArt" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+  return `<svg class="heroArt" viewBox="455 45 745 655" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
 <g class="ln">
  <g class="spin"><path d="${gear(1010, 140, 78, 66, 18)}"/><circle cx="1010" cy="140" r="30"/><circle cx="1010" cy="140" r="9"/></g>
  <g class="spin rev"><path d="${gear(1146, 262, 56, 46, 13)}"/><circle cx="1146" cy="262" r="16"/></g>
@@ -124,14 +124,16 @@ const logo = () => { const p = String(SITE.name || '').trim().split(/\s+/); retu
 const langBtn = (compact = false) => `<button class="langBtn${compact ? ' compact' : ''}" type="button" data-lang aria-label="${LANG === 'en' ? T('switchArabic') : T('switchEnglish')}">${LANG === 'en' ? T('arabic') : T('english')}</button>`;
 const nav = page => `<nav>${logo()}<div class="navr"><div class="links">
 <a class="${page === 'home' ? 'on' : ''}" href="#/">${T('home')}</a><a href="#/about" data-about>${T('about')}</a><a class="${page === 'projects' ? 'on' : ''}" href="#/projects">${T('projects')}</a><a class="${page === 'experience' ? 'on' : ''}" href="#/experience">${T('experience')}</a><a href="#/certifications" data-certs-link>${T('certNav')}</a>${SITE.location ? `<span class="loc"><i></i>${esc(SITE.location)}</span>` : ''}</div>
-${socials()}${langBtn()}<span class="navcta">${arrow(T('contact'), mail)}</span>
+${socials()}${langBtn()}${page !== 'home' ? `<span class="navcta">${arrow(T('contact'), mail)}</span>` : ''}
 <button class="ib st menuBtn" type="button" aria-label="${T('openMenu')}" aria-expanded="false" aria-controls="mpanel" data-menu>${ICON.menu}</button></div>
 <div class="mpanel" id="mpanel"><a href="#/">${T('home')}</a><a href="#/about" data-about>${T('about')}</a><a href="#/projects">${T('projects')}</a><a href="#/experience">${T('experience')}</a><a href="#/certifications" data-certs-link>${T('certNav')}</a>${langBtn(true)}<a class="mc" href="${esc(safeUrl(mail))}">${T('contact')}</a></div></nav>`;
 
 const card = (p, i, featured = false) => {
   const isScara = p.id === 'scara-robotic-arm';
   const photos = isScara ? [p.gallery?.[13], p.gallery?.[12]].map(safeImg).filter(Boolean) : [];
-  const demo = featured && (isScara || p.id === 'wd-drone-teknofest-2026') && p.videoUrl;
+  const isDrone = p.id === 'wd-drone-teknofest-2026';
+  const dronePhoto = isDrone ? 'assets/media/057daea82c91d4ea.jpg' : '';
+  const demo = featured && (isScara || isDrone) && p.videoUrl;
   const href = esc(projectPath(p));
   return `<article class="card reveal${p.academic ? ' academicCard' : ''}" style="transition-delay:${(i % 3) * 90}ms">
 <div class="thumb${photos.length ? ' scaraThumb' : ''}">${photos.length
@@ -139,7 +141,9 @@ const card = (p, i, featured = false) => {
     'Full view of the assembled SCARA arm, including the base and gripper',
     'الذراع الروبوتية SCARA كاملةً مع القاعدة والماسك'
   ) : tr('SCARA prototype viewed from above', 'نموذج ذراع SCARA من الأعلى')}" loading="lazy" decoding="async">`).join('')
-  : img(p.thumbnail, p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
+  : img(dronePhoto || p.thumbnail, dronePhoto ? tr(
+    'Completed WD Drone on the field before testing', 'طائرة WD Drone بعد التجميع في ميدان الاختبار'
+  ) : p.title, p.short)}<span class="chip">${esc(p.category)}</span></div>
 <div class="b"><div class="meta mono"><span>${esc(p.year)}</span><span class="view" aria-hidden="true">${T('viewProject')} &#8594;</span></div>${p.status ? `<div class="state">${esc(p.status)}</div>` : ''}<h3><a class="projectCardLink" href="${href}">${esc(p.title)}</a></h3>
 <p class="mu">${esc(p.id === 'wd-drone-teknofest-2026' ? tr(
   'I led autonomy and simulation, integrated the onboard computer and flight controller, and supported 15 flight tests.',
@@ -216,6 +220,19 @@ function certSection(){
   </div>`;
 }
 
+function languageList() {
+  const levels = {
+    English: 'Professional working proficiency',
+    Turkish: 'Limited working proficiency',
+    الإنجليزية: 'كفاءة مهنية في العمل',
+    التركية: 'كفاءة محدودة في العمل'
+  };
+  const languages = C.languages || [];
+  return languages.length ? `<dl class="languageList">${languages.map(({ name, level }) =>
+    `<div><dt>${esc(name)}</dt><dd>${esc(levels[name] || level)}</dd></div>`
+  ).join('')}</dl>` : '';
+}
+
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
@@ -225,13 +242,18 @@ function home() {
   <div class="hireIntro">
     <p class="hi">${esc(SITE.name)}</p>
     <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
-  </div>
-  <div class="hireDetails">
-    <h2>${tr('Robotics & Product Development', 'الروبوتات وتطوير المنتجات')}</h2>
-    <p class="hireCredentials">${tr('CSWP · June 2026 graduate', 'شهادة CSWP · خريج يونيو 2026')}</p>
-    <p class="mu">${tr('Open to junior engineering roles across Saudi Arabia.', 'متاح للفرص الهندسية للمبتدئين في جميع أنحاء السعودية.')}</p>
-    <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${arrow(T('email'), mail, 'o')}</div>
-    ${cvBtns()}
+    <p class="heroStatement">${tr(
+      'I design, build and test robotic and electromechanical systems.',
+      'أصمّم وأبني وأختبر أنظمة روبوتية وكهروميكانيكية.'
+    )}</p>
+    <p class="hireCredentials">${tr(
+      'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
+      'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
+    )}</p>
+    <div class="hireDetails">
+      <div class="heroActions">${arrow(T('viewProjects'), '#/featured', 'g')}${arrow(T('email'), mail, 'o')}</div>
+      ${cvBtns()}
+    </div>
   </div>
 </div></div></header>
 <main id="mainContent" class="homeMain">
@@ -243,7 +265,7 @@ function home() {
 <section class="wrap sec backgroundSection"><span class="k reveal">${T('career')}</span><h2 class="reveal" style="margin-bottom:24px">${T('background')}</h2>
 ${grp(T('education'), (C.education || []).map(e => it(e.degree, e.school, e.period)).join(''))}
 ${certSection()}
-${grp(T('languages'), (C.languages || []).map(e => it(e.name, e.level, '')).join(''))}</section>
+${grp(T('languages'), languageList())}</section>
 </main>${foot()}`;
 }
 function archive(cat, group = projectGroup()) {
@@ -310,7 +332,24 @@ function detail(id, group = 'main') {
   const back = group === 'university' ? '#/projects/university' : '#/projects';
   const i = pool.findIndex(p => p.id === id), p = pool[i];
   if (!p) return `<div class="wrap wide">${nav('projects')}<h2 style="margin:80px 0 24px">${T('notFound')}</h2>${arrow(T('backProjects'), '#/projects')}</div>`;
-  const GALI = normalizeGallery(p.gallery, p.galleryCaptions); GAL = GALI.map(g => g.src);
+  const GALI = normalizeGallery(p.gallery, p.galleryCaptions);
+  const overviews = {
+    'scara-robotic-arm': [
+      [p.cover, tr('Full SCARA assembly render', 'عرض ثلاثي الأبعاد لتجميع ذراع SCARA بالكامل')],
+      [p.thumbnail, tr('SCARA design from several angles', 'تصميم ذراع SCARA من عدة زوايا')]
+    ],
+    'wd-drone-teknofest-2026': [
+      [p.thumbnail, tr('WD Drone overview and hardware details', 'نظرة عامة على طائرة WD Drone وتفاصيل مكوناتها')]
+    ],
+    '6DOF_ROBOTIC_ARM': [
+      [p.thumbnail, tr('Cycloidal arm design from several angles', 'تصميم الذراع السيكلويدية من عدة زوايا')]
+    ]
+  };
+  for (const [src, caption] of overviews[p.id] || []) {
+    const image = safeImg(src);
+    if (image && !GALI.some(photo => photo.src === image)) GALI.push({ src: image, caption, overview: true });
+  }
+  GAL = GALI.map(g => g.src);
   const A = accentOf(p);
   const prev = pool[(i - 1 + pool.length) % pool.length], next = pool[(i + 1) % pool.length];
   const links = [[T('github'), p.githubUrl], [T('demo'), p.videoUrl], [T('cad'), p.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('') || `<span class="mu">${T('coming')}</span>`;
@@ -331,7 +370,7 @@ ${sec(T('contribution'), p.contribution?.length ? `<ul>${p.contribution.map(x =>
 ${sec(T('features'), p.features?.length ? `<ul>${p.features.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')}
 ${sec(T('architecture'), richText(p.architecture))}
 ${sec(T('results'), richText(p.results) + (p.metrics?.length ? `<div class="metrics" style="margin-top:${p.results ? '24px' : '0'}">${p.metrics.map(m => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('')}</div>` : ''))}
-${GALI.length ? `<div class="cols" style="grid-template-columns:1fr"><h3 class="reveal">${T('gallery')}</h3><div class="gal">${GALI.map((g, gi) => `<figure class="gitem reveal" style="transition-delay:${(gi % 3) * 80}ms"><button type="button" data-gi="${gi}" aria-label="${T('enlarge')} ${T('imageWord')} ${gi + 1} ${T('ofWord')} ${GALI.length}">${img(g.src, g.caption || p.title, '', g.pos)}</button>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : ''}
+${GALI.length ? `<div class="cols" style="grid-template-columns:1fr"><h3 class="reveal">${T('gallery')}</h3><div class="gal">${GALI.map((g, gi) => `<figure class="gitem reveal${g.overview ? ' galleryOverview' : ''}" style="transition-delay:${(gi % 3) * 80}ms"><button type="button" data-gi="${gi}" aria-label="${T('enlarge')} ${T('imageWord')} ${gi + 1} ${T('ofWord')} ${GALI.length}">${img(g.src, g.caption || p.title, '', g.pos)}</button>${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('')}</div></div>` : ''}
 <div class="pn"><a href="${esc(projectPath(prev))}"><small class="mu">&#8592; ${T('previous')}</small><h3>${esc(prev.title)}</h3></a><a href="${esc(projectPath(next))}"><small class="mu">${T('next')} &#8594;</small><h3>${esc(next.title)}</h3></a></div></main>${foot()}</div>`;
 }
 
