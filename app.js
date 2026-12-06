@@ -54,64 +54,6 @@ const ICON = {
   menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'
 };
 
-/* ---------- hero artwork: blueprint robotics + Saudi palms + Yemeni (Shibam) towers ---------- */
-function heroArt() {
-  const f = v => v.toFixed(1);
-  const gear = (cx, cy, ro, ri, n) => {
-    let d = ''; const s = Math.PI * 2 / n;
-    for (let i = 0; i < n; i++) {
-      const a = i * s, q = (r, t) => f(cx + r * Math.cos(a + t * s)) + ' ' + f(cy + r * Math.sin(a + t * s));
-      d += (i ? 'L' : 'M') + q(ri, 0) + 'L' + q(ro, .16) + 'L' + q(ro, .40) + 'L' + q(ri, .56);
-    }
-    return d + 'Z';
-  };
-  const palm = (x, y, h) => {
-    const cx = x + h * .07, cy = y - h, L = h * .5;
-    let d = `M${x} ${y}Q${f(x + h * .12)} ${f(y - h * .5)} ${f(cx)} ${f(cy)}`;
-    [-168, -138, -108, -78, -48, -14].forEach(a => {
-      const r = a * Math.PI / 180;
-      d += `M${f(cx)} ${f(cy)}Q${f(cx + L * .55 * Math.cos(r))} ${f(cy + L * .55 * Math.sin(r) - L * .2)} ${f(cx + L * Math.cos(r))} ${f(cy + L * Math.sin(r) + L * .38)}`;
-    });
-    return d;
-  };
-  const tower = (x, w, h, b) => {
-    const t = b - h; let d = `M${x} ${b}V${t}H${x + w}V${b}M${x - 3} ${t + 7}H${x + w + 3}`;
-    for (let r = 0; r < Math.floor((h - 26) / 30); r++) { const wy = t + 24 + r * 30; d += `M${f(x + w * .2)} ${wy}h5v10h-5zM${f(x + w * .62)} ${wy}h5v10h-5z`; }
-    return d;
-  };
-  const B = 690;
-  const towers = [[520, 44, 150], [568, 38, 205], [612, 50, 245], [666, 40, 180], [710, 46, 135], [940, 42, 170], [986, 50, 226], [1040, 40, 190], [1084, 46, 250], [1134, 38, 160]];
-  const palms = [[800, B, 215], [872, B, 150], [1176, B, 170]];
-  const cross = (x, y) => `M${x - 6} ${y}h12M${x} ${y - 6}v12`;
-  return `<svg class="heroArt" viewBox="455 45 745 655" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-<g class="ln">
- <g class="spin"><path d="${gear(1010, 140, 78, 66, 18)}"/><circle cx="1010" cy="140" r="30"/><circle cx="1010" cy="140" r="9"/></g>
- <g class="spin rev"><path d="${gear(1146, 262, 56, 46, 13)}"/><circle cx="1146" cy="262" r="16"/></g>
- <g class="spin rev"><path d="${gear(578, 92, 38, 30, 10)}"/><circle cx="578" cy="92" r="10"/></g>
- <path class="fine" d="M470 168H600l26 26H770M520 214H640l20 20h96M480 128H540"/>
- <circle cx="770" cy="194" r="3.5"/><circle cx="756" cy="234" r="3.5"/>
- <path class="fine" d="${cross(700, 60)}${cross(1180, 400)}${cross(540, 300)}"/>
- <rect x="820" y="410" width="210" height="26" rx="8"/>
- <rect x="884" y="150" width="82" height="260" rx="10"/>
- <path class="fine" d="M906 160v240M944 160v240"/>
- <rect x="730" y="196" width="230" height="52" rx="26"/>
- <circle cx="925" cy="222" r="18"/><circle cx="925" cy="222" r="6"/>
- <circle cx="756" cy="222" r="16"/><circle cx="756" cy="222" r="5"/>
- <g transform="translate(756 222) rotate(128)"><rect x="-22" y="-19" width="236" height="38" rx="19"/><circle r="9"/><circle cx="214" r="9"/></g>
- <path d="M624 400v42M604 442h40M608 442v24M640 442v24"/>
- <path class="dash" d="M700 222H990M925 120V452M560 480H1100"/>
- <path class="fine" d="M696 222A60 60 0 0 0 719 269"/>
- <path class="fine" d="M624 496v26M925 496v26M624 509H925M624 509l9-4.5v9zM925 509l-9-4.5v9z"/>
- <path class="fine" d="M1012 150v260M1002 150h20M1002 410h20"/>
-</g>
-<g class="sk">
- <path d="M470 ${B}H1200"/>
- ${towers.map(t => `<path d="${tower(t[0], t[1], t[2], B)}"/>`).join('')}
- ${palms.map(p => `<path class="palm" d="${palm(p[0], p[1], p[2])}"/>`).join('')}
-</g>
-</svg>`;
-}
-
 /* ---------- shared components ---------- */
 const tr = (en, ar) => LANG === 'ar' ? ar : en;
 const img = (src, t, label, pos) => { const s = safeImg(src); return `<div class="ph phd"><span>${esc(label || t)}</span></div>${s ? `<img class="ph" data-fb src="${esc(s)}" alt="${esc(t)}" loading="lazy" decoding="async"${pos ? ` style="object-position:${esc(String(pos).replace(/[^0-9% .-]/g, ''))}"` : ''}>` : ''}`; };
@@ -229,18 +171,39 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
+function engineeringLinks() {
+  const steps = [
+    ['6DOF_ROBOTIC_ARM', tr('Design', 'التصميم'), '27:1',
+      tr('Custom cycloidal reducers for a 6-DOF arm', 'مخفّضات سيكلويدية مخصّصة لذراع بست درجات حرية')],
+    ['scara-robotic-arm', tr('Build', 'التصنيع'), '17',
+      tr('Parts printed and assembled for the SCARA prototype', 'قطعة طبعتها وجمّعتها لنموذج ذراع SCARA')],
+    ['wd-drone-teknofest-2026', tr('Test', 'الاختبار'), '15',
+      tr('Flight tests I supported on the WD Drone', 'اختبار طيران شاركت فيه مع فريق WD Drone')]
+  ];
+  const links = steps.map(([id, label, value, description]) => {
+    const project = DATA.find(p => p.id === id);
+    return project ? `<li><a href="${esc(projectPath(project))}">
+      <div class="engineeringCopy"><strong>${esc(label)}</strong><span>${esc(description)}</span></div>
+      <bdi class="engineeringValue">${esc(value)}</bdi><span class="engineeringArrow" aria-hidden="true">&#8594;</span>
+    </a></li>` : '';
+  }).join('');
+  return links ? `<section class="engineeringLinks" aria-labelledby="engineeringLinksTitle">
+    <h2 id="engineeringLinksTitle">${tr('From design to test', 'من التصميم إلى الاختبار')}</h2>
+    <ul>${links}</ul>
+  </section>` : '';
+}
+
 function home() {
   const role = String(SITE.role || '').split(' ');
   const featured = DATA.slice(0, 3);
-  return `<header class="hero homeHero" data-spot>${SITE.heroArt ? heroArt() : ''}<div class="spot"></div>
+  return `<header class="hero homeHero" data-spot><div class="spot"></div>
 <div class="wrap wide hin">${nav('home')}
 <div class="hireHero">
   <div class="hireIntro">
-    <p class="hi">${esc(SITE.name)}</p>
     <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
-      'I turn engineering requirements into working prototypes and verify them through physical testing. My projects show what I built and how I tested it.',
-      'أحوّل المتطلبات الهندسية إلى نماذج أولية قابلة للتشغيل، وأتحقق من أدائها بالاختبار العملي. تعرض مشاريعي ما بنيته وكيف اختبرته.'
+      'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
+      'أحوّل الأفكار الهندسية إلى أجهزة تعمل فعليًا. أجمع بين التصميم الميكانيكي والإلكترونيات والبرمجيات المضمنة وتكامل الأنظمة، من الفكرة الأولى حتى الاختبار العملي.'
     )}</p>
     <p class="hireCredentials">${tr(
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
@@ -251,6 +214,7 @@ function home() {
       ${cvBtns(true)}
     </div>
   </div>
+  ${engineeringLinks()}
 </div></div></header>
 <main id="mainContent" class="homeMain">
 <section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
