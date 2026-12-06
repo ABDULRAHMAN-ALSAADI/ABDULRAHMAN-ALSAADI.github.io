@@ -170,7 +170,7 @@ function languageList() {
   ).join('')}</dl>` : '';
 }
 
-function drawHeroAssembly(canvas) {
+function drawHeroSystem(canvas) {
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -178,100 +178,173 @@ function drawHeroAssembly(canvas) {
   canvas.width = 640 * density;
   canvas.height = 530 * density;
   ctx.scale(density, density);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  const ink = '#93dfc5';
+  const guide = '#416a5d';
+  const glow = '#b1ffd9';
 
-  const line = (points, color, width = 1) => {
+  function trace(points, color, width = 1) {
     ctx.beginPath();
     points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-    ctx.lineWidth = width;
     ctx.strokeStyle = color;
+    ctx.lineWidth = width;
     ctx.stroke();
-  };
-  const ellipse = (x, y, radius, stroke, fill) => {
-    ctx.beginPath();
-    ctx.ellipse(x, y, radius, radius * .44, 0, 0, Math.PI * 2);
+  }
+  function shape(fill, stroke = ink, width = 1.2) {
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = width;
     ctx.stroke();
-  };
-  const ring = (y, radius, thickness, hole) => {
-    const x = 320;
-    const scale = radius * .44;
+  }
+  function rect(x, y, w, h, radius, fill, stroke) {
     ctx.beginPath();
-    ctx.moveTo(x - radius, y);
-    ctx.ellipse(x, y, radius, scale, 0, Math.PI, 0, true);
-    ctx.lineTo(x + radius, y + thickness);
-    ctx.ellipse(x, y + thickness, radius, scale, 0, 0, Math.PI);
+    ctx.roundRect(x, y, w, h, radius);
+    shape(fill, stroke);
+  }
+  function circle(x, y, radius, fill, stroke = ink) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    shape(fill, stroke);
+  }
+  function label(text, x, y, color = ink) {
+    ctx.font = '600 13px ui-monospace, monospace';
+    ctx.fillStyle = color;
+    ctx.textAlign = 'left';
+    ctx.fillText(text, x, y);
+  }
+  function ellipse(x, y, rx, ry, fill, stroke = ink) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    shape(fill, stroke);
+  }
+
+  const firmwareTrace = [[533, 153], [579, 188], [579, 422], [535, 464], [133, 464], [113, 443], [113, 402]];
+  const motorTrace = [[172, 358], [204, 358], [231, 386], [283, 386]];
+  function pulse(points, progress) {
+    if (progress <= 0 || progress >= 1) return;
+    const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+    let distance = progress * lengths.reduce((sum, length) => sum + length, 0);
+    const i = lengths.findIndex(length => {
+      if (distance <= length) return true;
+      distance -= length;
+      return false;
+    });
+    if (i < 0) return;
+    const [x, y] = points[i];
+    const [endX, endY] = points[i + 1];
+    const t = distance / lengths[i];
+    ctx.save();
+    ctx.shadowColor = glow;
+    ctx.shadowBlur = 16;
+    circle(x + (endX - x) * t, y + (endY - y) * t, 4, glow, glow);
+    ctx.restore();
+  }
+
+  function firmware(time) {
+    rect(418, 41, 192, 112, 12, '#102921', '#6ca791');
+    trace([[418, 70], [610, 70]], '#4d7869');
+    label('>_ FIRMWARE', 432, 60);
+    ['read_encoder();', 'set_target(angle);', 'drive_motor();'].forEach((text, i) => {
+      const active = time < 1500 && Math.floor(time / 500) === i;
+      if (active) rect(425, 77 + i * 22, 178, 20, 4, '#224c3b', '#224c3b');
+      label(text, 432, 92 + i * 22, active ? glow : '#8fbaaa');
+    });
+  }
+
+  function controller(time) {
+    rect(43, 319, 134, 84, 10, '#153c30', '#80c6ac');
+    for (const [x, y] of [[54, 330], [166, 330], [54, 391], [166, 391]]) circle(x, y, 3, '#0a211a');
+    for (const y of [345, 355, 365, 375]) {
+      trace([[59, y], [88, y], [96, 350]], '#599785');
+      trace([[123, 353], [139, y], [165, y]], '#599785');
+      circle(59, y, 2, '#559983', '#559983');
+      circle(165, y, 2, '#559983', '#559983');
+    }
+    rect(88, 342, 45, 37, 4, '#11251e', '#a3d9c7');
+    label('MCU', 99, 365);
+    circle(151, 386, 3, time > 1400 && time < 2800 ? glow : '#5bae92');
+  }
+
+  function jointDetail() {
+    const x = 129, y = 152;
+    ctx.save();
+    ctx.setLineDash([4, 6]);
+    circle(x, y, 60, null, '#5a8e7e');
+    trace([[187, 167], [226, 181], [261, 201]], '#5a8e7e');
+    ctx.restore();
+    ctx.beginPath();
+    for (let i = 0; i < 56; i++) {
+      const angle = i * Math.PI / 28;
+      const radius = i % 4 === 1 || i % 4 === 2 ? 43 : 36;
+      const point = [x + radius * Math.cos(angle), y + radius * Math.sin(angle)];
+      if (i) ctx.lineTo(...point); else ctx.moveTo(...point);
+    }
     ctx.closePath();
-    const face = ctx.createLinearGradient(x - radius, y, x + radius, y + thickness);
-    face.addColorStop(0, '#15372e');
-    face.addColorStop(.5, '#0d2822');
-    face.addColorStop(1, '#091a17');
-    ctx.fillStyle = face;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(95,207,168,.65)';
-    ctx.lineWidth = 1.25;
-    ctx.stroke();
-    ellipse(x, y, radius, '#72d8b2', '#173b32');
-    ellipse(x, y, radius - 8, 'rgba(114,216,178,.38)');
-    if (hole) ellipse(x, y, hole, 'rgba(114,216,178,.64)', '#0d231e');
-  };
-
-  ctx.save();
-  ctx.setLineDash([5, 7]);
-  line([[320, 22], [320, 486]], 'rgba(98,210,169,.48)');
-  for (const x of [225, 415]) line([[x, 124], [x, 410]], 'rgba(98,210,169,.26)');
-  ctx.restore();
-  line([[126, 433], [320, 493], [514, 433], [320, 370], [126, 433]], 'rgba(98,210,169,.20)');
-  line([[225, 451], [225, 470], [415, 470], [415, 451]], 'rgba(98,210,169,.28)');
-  line([[220, 473], [231, 467]], 'rgba(98,210,169,.4)');
-  line([[410, 473], [421, 467]], 'rgba(98,210,169,.4)');
-
-  ring(404, 145, 24, 53);
-  for (const offset of [-112, 112]) ellipse(320 + offset, 410, 7, '#69c9a6', '#0b1a16');
-  ring(328, 119, 20, 72);
-  for (let i = 0; i < 8; i++) {
-    const angle = i * Math.PI / 4;
-    ellipse(320 + 94 * Math.cos(angle), 328 + 41 * Math.sin(angle), 5, '#68c7a5', '#0d231e');
+    shape('#204638', '#81bfad');
+    circle(x, y, 24, '#102d24', '#a3d9c7');
+    circle(x, y, 11, '#0d2019', '#81bfad');
+    trace([[60, 152], [75, 152]], guide);
+    trace([[129, 83], [129, 93]], guide);
   }
 
-  const teeth = Array.from({ length: 72 }, (_, i) => {
-    const theta = i * Math.PI / 36;
-    const radius = i % 4 === 0 || i % 4 === 3 ? 70 : 81;
-    return [320 + Math.cos(theta) * radius, 249 + Math.sin(theta) * radius * .44];
-  });
-  ctx.beginPath();
-  teeth.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-  ctx.closePath();
-  ctx.fillStyle = '#235044';
-  ctx.fill();
-  ctx.strokeStyle = '#9ce5c9';
-  ctx.lineWidth = 1.35;
-  ctx.stroke();
-  ellipse(320, 249, 52, 'rgba(152,229,201,.55)');
-  ellipse(320, 249, 27, '#9ce5c9', '#0c241d');
-  for (const offset of [-37, 37]) ellipse(320 + offset, 249, 4, '#9ce5c9');
-
-  ring(172, 106, 14, 34);
-  for (const offset of [-81, 81]) ellipse(320 + offset, 175, 5, '#80d6b7', '#0b1a16');
-  ring(95, 25, 54, 0);
-  ellipse(320, 95, 13, 'rgba(152,229,201,.65)');
-  for (const x of [239, 401]) {
-    line([[x - 4, 110], [x - 4, 133], [x + 4, 133], [x + 4, 110]], '#73cdae');
-    ellipse(x, 108, 9, '#94dfc5', '#254a3e');
-    line([[x - 4, 108], [x + 4, 108]], '#a6e8d2');
+  function arm(time) {
+    const phase = Math.max(0, Math.min(1, (time - 1900) / 2350));
+    const sweep = Math.sin(Math.PI * phase) ** 2;
+    const shoulder = [293, 348];
+    const elbow = [281 + 12 * sweep, 208 + 12 * sweep];
+    const wrist = [427 + 23 * sweep, 243 + 23 * sweep];
+    const tip = [wrist[0] + 15, wrist[1] + 57];
+    ellipse(293, 413, 78, 22, '#0b2019', '#5c9987');
+    rect(215, 397, 156, 24, 12, '#173a2f', '#79bfa9');
+    ellipse(293, 397, 70, 17, '#234e40', '#9ad2bf');
+    rect(267, 340, 52, 57, 12, '#1a3e32', '#89cdb6');
+    trace([shoulder, elbow, wrist], '#95d7c2', 49);
+    trace([shoulder, elbow, wrist], '#244f42', 46);
+    trace([shoulder, elbow, wrist], '#132f26', 27);
+    trace([shoulder, elbow, wrist], '#5c9d89', 1.3);
+    [shoulder, elbow, wrist].forEach(([x, y], i) => {
+      circle(x, y, i === 2 ? 18 : 24, '#193d31');
+      circle(x, y, i === 2 ? 7 : 10, '#12291f', '#6eae9b');
+      if (i < 2) for (const [dx, dy] of [[0, -17], [0, 17], [-17, 0], [17, 0]]) circle(x + dx, y + dy, 1.7, ink);
+    });
+    trace([wrist, [tip[0], tip[1] - 22]], '#84bdaa', 8);
+    rect(tip[0] - 16, tip[1] - 24, 32, 18, 4, '#244f42', ink);
+    const claw = 16 - 5 * sweep;
+    trace([[tip[0] - 10, tip[1] - 7], [tip[0] - claw, tip[1] + 9], [tip[0] - 8, tip[1] + 14]], ink, 2.5);
+    trace([[tip[0] + 10, tip[1] - 7], [tip[0] + claw, tip[1] + 9], [tip[0] + 8, tip[1] + 14]], ink, 2.5);
+    const bedY = 416;
+    trace([[419, bedY], [527, bedY], [557, bedY - 16], [449, bedY - 16], [419, bedY]], guide);
+    trace([[419, bedY], [419, bedY + 12], [527, bedY + 12], [557, bedY - 4], [557, bedY - 16]], '#659985');
+    rect(465, 382, 26, 22, 3, '#255849', '#79c8b0');
   }
 
-  const guides = [
-    [[421, 162], [471, 131], [522, 131]],
-    [[244, 249], [183, 224], [130, 224]],
-    [[434, 328], [488, 301], [539, 301]]
-  ];
-  for (const points of guides) {
-    line(points, 'rgba(118,217,183,.56)');
-    const [x, y] = points.at(-1);
-    ellipse(x, y, 4, '#73cdae');
+  function draw(time) {
+    ctx.clearRect(0, 0, 640, 530);
+    ctx.save();
+    ctx.setLineDash([3, 6]);
+    trace(firmwareTrace, '#558a79', 1.2);
+    ctx.restore();
+    trace(motorTrace, '#649d8a', 1.3);
+    jointDetail();
+    firmware(time);
+    controller(time);
+    arm(time);
+    pulse(firmwareTrace, (time - 350) / 1230);
+    pulse(motorTrace, (time - 1530) / 430);
   }
+
+  draw(4800);
+  if (REDUCED) return;
+  let began;
+  function animate(now) {
+    if (!canvas.isConnected) return;
+    began ??= now;
+    const elapsed = now - began;
+    draw(elapsed);
+    if (elapsed < 4800) requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
 }
 
 function home() {
@@ -475,7 +548,7 @@ function render() {
 
 let io;
 function afterRender() {
-  drawHeroAssembly(app.querySelector('.heroAssembly'));
+  drawHeroSystem(app.querySelector('.heroAssembly'));
   const els = document.querySelectorAll('.reveal:not(.in)');
   if (REDUCED || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); }
   else {
