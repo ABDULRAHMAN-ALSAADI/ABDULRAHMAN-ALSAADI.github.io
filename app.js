@@ -240,8 +240,8 @@ function home() {
     <p class="hi">${esc(SITE.name)}</p>
     <h1><span>${esc(role[0])}</span><span class="grad">${esc(role.slice(1).join(' '))}</span></h1>
     <p class="heroStatement">${tr(
-      'I design, build and test robotic and electromechanical systems.',
-      'أصمّم وأبني وأختبر أنظمة روبوتية وكهروميكانيكية.'
+      'I enjoy turning ideas into prototypes, then testing them to see what works and what needs to change.',
+      'أحب تحويل الأفكار إلى نماذج أولية واختبارها لأعرف ما ينجح وما يحتاج إلى تعديل.'
     )}</p>
     <p class="hireCredentials">${tr(
       'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
@@ -329,11 +329,11 @@ function detail(id, group = 'main') {
   const back = group === 'university' ? '#/projects/university' : '#/projects';
   const i = pool.findIndex(p => p.id === id), p = pool[i];
   if (!p) return `<div class="wrap wide">${nav('projects')}<h2 style="margin:80px 0 24px">${T('notFound')}</h2>${arrow(T('backProjects'), '#/projects')}</div>`;
-  const GALI = normalizeGallery(p.gallery, p.galleryCaptions);
+  const gallery = normalizeGallery(p.gallery, p.galleryCaptions);
   const overviews = {
     'scara-robotic-arm': [
-      [p.cover, tr('Full SCARA assembly render', 'عرض ثلاثي الأبعاد لتجميع ذراع SCARA بالكامل')],
-      [p.thumbnail, tr('SCARA design from several angles', 'تصميم ذراع SCARA من عدة زوايا')]
+      [p.thumbnail, tr('SCARA design from several angles', 'تصميم ذراع SCARA من عدة زوايا')],
+      [p.cover, tr('Full SCARA assembly render', 'عرض ثلاثي الأبعاد لتجميع ذراع SCARA بالكامل')]
     ],
     'wd-drone-teknofest-2026': [
       [p.thumbnail, tr('WD Drone overview and hardware details', 'نظرة عامة على طائرة WD Drone وتفاصيل مكوناتها')]
@@ -342,9 +342,15 @@ function detail(id, group = 'main') {
       [p.thumbnail, tr('Cycloidal arm design from several angles', 'تصميم الذراع السيكلويدية من عدة زوايا')]
     ]
   };
-  for (const [src, caption] of overviews[p.id] || []) {
-    const image = safeImg(src);
-    if (image && !GALI.some(photo => photo.src === image)) GALI.push({ src: image, caption, overview: true });
+  const firstImages = (overviews[p.id] || [])
+    .map(([src, caption]) => ({ src: safeImg(src), caption, overview: true }))
+    .filter((photo, index, photos) => photo.src && photos.findIndex(g => g.src === photo.src) === index);
+  const firstSources = new Set(firstImages.map(photo => photo.src));
+  const GALI = [...firstImages, ...gallery.filter(photo => !firstSources.has(photo.src))];
+  const drawing = p.id === '6DOF_ROBOTIC_ARM' && GALI.find(photo => photo.src === 'assets/media/6d1711b035814326.jpg');
+  if (drawing) {
+    drawing.caption ||= tr('Mounting plate drawing prepared for fabrication', 'رسم صفيحة التثبيت المعدّ للتصنيع');
+    drawing.overview = true;
   }
   GAL = GALI.map(g => g.src);
   const A = accentOf(p);
@@ -360,7 +366,6 @@ function detail(id, group = 'main') {
 ${projectHighlights[p.id] ? `<dl class="projectHighlights">${projectHighlights[p.id].map(([en, ar], index) => `<div><dt>${[
   tr('What I owned', 'مسؤوليتي'), tr('What I developed', 'ما طوّرته'), tr('Results', 'النتائج')
 ][index]}</dt><dd>${esc(tr(en, ar))}</dd></div>`).join('')}</dl>` : ''}
-${p.id === '6DOF_ROBOTIC_ARM' && GALI[11] ? `<figure class="designEvidence"><button type="button" data-gi="11" aria-label="${tr('Enlarge mounting plate drawing', 'تكبير رسم صفيحة التثبيت')}"><img src="${esc(GALI[11].src)}" alt="${tr('Dimensioned mounting plate drawing with an isometric view', 'رسم بأبعاد صفيحة التثبيت ومنظور متساوي القياس')}" loading="lazy" decoding="async"></button><figcaption>${tr('Mounting plate drawing prepared for fabrication', 'رسم صفيحة التثبيت المعدّ للتصنيع')}</figcaption></figure>` : ''}
 ${(p.tags || []).length > 5 ? `<div class="cloud">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
 ${sec(T('overview'), richText(p.summary))}
 ${sec(T('contribution'), p.contribution?.length ? `<ul>${p.contribution.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : richText(p.contribution))}

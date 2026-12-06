@@ -748,11 +748,7 @@ html .hireDetails .cvb .pill{min-height:44px;gap:7px;padding:0;border:0;backgrou
 .projectHighlights div{background:var(--card);padding:clamp(16px,2.2vw,28px)}
 .projectHighlights dt{font-weight:750;color:var(--em2);margin-bottom:8px}
 .projectHighlights dd{margin:0;color:var(--tx)}
-.designEvidence{margin:0 0 26px;max-width:650px}
-.designEvidence button{display:block;width:100%;padding:0;border:1px solid var(--bd);border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--card)}
-.designEvidence img{display:block;width:100%;height:auto}
-.designEvidence figcaption{margin-top:8px;color:var(--mu)}
-.hireHero a:focus-visible,.designEvidence button:focus-visible{outline:2px solid var(--em2);outline-offset:3px}
+.hireHero a:focus-visible{outline:2px solid var(--em2);outline-offset:3px}
 
 @media(max-width:1450px){nav .loc{display:none}}
 @media(min-width:1101px) and (max-width:1280px){nav .links,nav .navr{gap:12px}nav .logo{font-size:clamp(22px,2.5vw,30px)}}
