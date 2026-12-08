@@ -1,312 +1,136 @@
 (() => {
   'use strict';
 
-  const pet = document.getElementById('robotPet');
-  const interact = pet.querySelector('.robotPetInteract');
-  const dismiss = pet.querySelector('.robotPetDismiss');
-  const canvas = pet.querySelector('canvas');
-  const context = canvas.getContext('2d');
-  const lightbox = document.getElementById('lb');
   const app = document.getElementById('app');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const atlas = new Image();
   const poses = {
-    idle: { row: 0, timing: [140, 95, 95, 80, 90, 110] },
-    walk: { row: 1, timing: [65, 65, 65, 65, 65, 65, 65, 65] },
-    wave: { row: 2, timing: [75, 95, 120, 140, 135, 110] },
-    happy: { row: 3, timing: [70, 95, 110, 180, 115, 90] },
-    sleep: { row: 4, timing: [110, 125, 160, 230, 300, 520] }
+    idle: { row: 0, timing: [220, 150, 180, 120, 150, 220] },
+    walk: { row: 1, timing: [170, 170, 170, 170, 170, 170, 170, 170] },
+    wave: { row: 2, timing: [130, 155, 190, 270, 220, 145] },
+    happy: { row: 3, timing: [115, 145, 165, 265, 175, 145] }
   };
 
+  let station;
+  let canvas;
+  let context;
   let ready = false;
-  let hidden = false;
-  let position;
+  let onScreen = false;
+  let greeted = false;
   let timer;
-  let movement;
-  let destination;
-  let placementFrame;
-  let pointing;
-  const visited = new WeakSet();
-  let routeIndex = 0;
-  let pose = 'idle';
-  let clicked = 0;
-  let lastActivity = performance.now();
+  let walking;
+  let offset = 0;
+  let idleCount = 0;
+  let clicks = 0;
 
   function draw(name, frame = 0) {
-    pose = name;
     canvas.dataset.pose = name;
     canvas.dataset.frame = frame;
     context.clearRect(0, 0, canvas.width, canvas.height);
     context.drawImage(atlas, frame * 96, poses[name].row * 88, 96, 88, 0, 0, 96, 88);
   }
 
-  function viewport() {
-    const width = document.documentElement.clientWidth;
-    return {
-      left: 8,
-      right: Math.max(8, width - pet.offsetWidth - 8),
-      top: Math.min(106, Math.round(innerHeight * .19)),
-      bottom: Math.max(8, innerHeight - pet.offsetHeight - 10)
-    };
-  }
-
-  function setPosition(x, y) {
-    position = { x, y };
-    pet.style.left = x + 'px';
-    pet.style.top = y + 'px';
-  }
-
-  function stopWalking() {
-    if (!movement) return;
-    const box = pet.getBoundingClientRect();
-    movement.cancel();
-    movement = undefined;
-    destination = undefined;
-    setPosition(box.left, box.top);
-    updateHitTargets();
-  }
-
-  function stopPointing() {
-    pointing = undefined;
-    delete pet.dataset.pointing;
-  }
-
-  function play(name, next, frame = 0) {
+  function play(name, done, frame = 0) {
     draw(name, frame);
     const timing = poses[name].timing;
     timer = setTimeout(
-      () => frame + 1 < timing.length ? play(name, next, frame + 1) : next(),
+      () => frame + 1 < timing.length ? play(name, done, frame + 1) : done(),
       timing[frame]
     );
   }
 
-  function settle(delay = 1000 + Math.random() * 650) {
-    draw('idle');
-    if (!reducedMotion.matches) timer = setTimeout(choose, delay);
-  }
-
-  // The walking sprite gives way to underlying links. The separate close button stays usable.
-  function updateHitTargets() {
-    const selector = 'a, button, input, select, textarea, summary, [role="button"], .card:has(.projectCardLink)';
-    const rect = interact.getBoundingClientRect();
-    const points = [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]];
-    const occupied = points.some(([x, y]) =>
-      document.elementsFromPoint(rect.left + rect.width * x, rect.top + rect.height * y).some(el =>
-        !pet.contains(el) && el.closest(selector)
-      )
-    );
-    interact.classList.toggle('robotPetPassThrough', occupied);
-    pet.classList.toggle('robotPetLeftEdge', rect.left < 90);
-  }
-
-  function projectToVisit() {
-    const viewportHeight = innerHeight;
-    const cards = [...app.querySelectorAll('#featured .card:has(.projectCardLink), .grid .card:has(.projectCardLink)')];
-    const visible = cards.filter(card => {
-      const box = card.getBoundingClientRect();
-      return box.bottom > viewportHeight * .36 && box.top < viewportHeight * .65;
-    });
-    return visible.find(card => !visited.has(card) && card.querySelector('[href$="/scara-robotic-arm"]')) ||
-      visible.find(card => !visited.has(card));
-  }
-
-  function projectStop(card, area) {
-    const box = card.getBoundingClientRect();
-    const center = box.left + box.width / 2;
-    const above = box.top - pet.offsetHeight - 12;
-    const below = box.bottom + 12;
-    if (box.left >= pet.offsetWidth + 20 || box.right + pet.offsetWidth + 20 <= area.right + pet.offsetWidth) {
-      const x = box.left >= pet.offsetWidth + 20 ? box.left - pet.offsetWidth - 12 : box.right + 12;
-      return { x, y: Math.min(area.bottom, Math.max(area.top, box.top + 26)) };
-    }
-    const x = Math.max(area.left, Math.min(area.right, center - pet.offsetWidth / 2));
-    return { x, y: Math.min(area.bottom, Math.max(area.top, above >= area.top ? above : below)) };
-  }
-
-  function pointAt(card) {
-    if (!card.isConnected) {
-      settle();
-      return;
-    }
-    const box = card.getBoundingClientRect();
-    if (box.bottom < 0 || box.top > innerHeight) {
-      settle();
-      return;
-    }
-    pointing = card;
-    visited.add(card);
-    const x = position.x + interact.offsetWidth / 2;
-    const y = position.y + pet.offsetHeight / 2;
-    const dx = box.left + box.width / 2 - x;
-    const dy = box.top + box.height / 2 - y;
-    pet.dataset.facing = dx >= 0 ? 'right' : 'left';
-    pet.style.setProperty('--point-angle', Math.atan2(dy, dx) + 'rad');
-    pet.dataset.pointing = 'true';
-    play('wave', () => {
-      timer = setTimeout(() => {
-        stopPointing();
-        settle(500);
-      }, 550);
-    });
-  }
-
-  function choose() {
-    if (performance.now() - lastActivity > 65000) {
-      play('sleep', () => draw('sleep', 5));
-      return;
-    }
-
-    const area = viewport();
-    const project = projectToVisit();
-    if (project) {
-      const spot = projectStop(project, area);
-      walk(spot, () => pointAt(project));
-      return;
-    }
-    const route = [
-      { x: area.right, y: area.top },
-      { x: area.left, y: area.top },
-      { x: area.left, y: area.bottom },
-      { x: area.right, y: area.bottom }
-    ];
-    const next = route[routeIndex++ % route.length];
-    if (Math.hypot(next.x - position.x, next.y - position.y) < 20) {
-      play('idle', () => settle(450));
-    } else {
-      walk(next, () => settle());
-    }
-  }
-
-  function walk(next, arrive) {
-    const dx = next.x - position.x;
-    const dy = next.y - position.y;
-    const distance = Math.hypot(dx, dy);
-    if (distance < 8) {
-      arrive();
-      return;
-    }
-    if (Math.abs(dx) > 8) pet.dataset.facing = dx > 0 ? 'right' : 'left';
-    destination = next;
-    const animation = pet.animate(
-      [{ transform: 'translate(0, 0)' }, { transform: 'translate(' + dx + 'px,' + dy + 'px)' }],
-      { duration: Math.max(330, Math.min(2300, distance * 3)), fill: 'forwards' }
-    );
-    movement = animation;
-    animation.onfinish = () => {
-      if (movement !== animation) return;
-      clearTimeout(timer);
-      setPosition(next.x, next.y);
-      animation.cancel();
-      movement = undefined;
-      destination = undefined;
-      updateHitTargets();
-      arrive();
-    };
-    const stride = () => {
-      updateHitTargets();
-      play('walk', stride);
-    };
-    stride();
-  }
-
-  function place() {
-    placementFrame = 0;
-    const visible = ready && !hidden && !document.hidden && !lightbox.classList.contains('on');
-    const wasVisible = !pet.inert;
-    pet.inert = !visible;
-    pet.classList.toggle('visible', visible);
-    if (!visible) {
-      clearTimeout(timer);
-      stopWalking();
-      stopPointing();
-      return;
-    }
-
-    const area = viewport();
-    if (!position) {
-      const rtl = document.documentElement.dir === 'rtl';
-      setPosition(rtl ? area.left : area.right, area.top);
-      routeIndex = rtl ? 2 : 1;
-    }
-    if ([position, destination].some(point => point && (point.x > area.right || point.y > area.bottom))) {
-      stopWalking();
-      setPosition(Math.min(position.x, area.right), Math.min(position.y, area.bottom));
-      if (wasVisible && pose === 'walk') {
-        clearTimeout(timer);
-        settle();
-      }
-    }
-    updateHitTargets();
-    if (!wasVisible) settle(650);
-  }
-
-  function queuePlacement() {
-    if (!placementFrame) placementFrame = requestAnimationFrame(place);
-  }
-
-  function updateControls() {
-    const arabic = document.documentElement.lang === 'ar';
-    interact.setAttribute('aria-label', arabic ? 'العب مع الروبوت' : 'Play with the robot');
-    dismiss.setAttribute('aria-label', arabic ? 'أخفِ الروبوت' : 'Hide robot');
-    dismiss.title = dismiss.getAttribute('aria-label');
-    const restore = document.querySelector('[data-show-robot]');
-    if (restore) restore.hidden = !hidden || !ready;
-    queuePlacement();
-  }
-
-  function setHidden(value) {
-    hidden = value;
-    updateControls();
-    if (!value) {
-      place();
-      if (!pet.inert) interact.focus({ preventScroll: true });
-    }
-  }
-
-  function noteActivity() {
-    lastActivity = performance.now();
-    if (pose === 'sleep' && !pet.inert) {
-      clearTimeout(timer);
-      settle();
-    }
-  }
-
-  interact.addEventListener('click', () => {
-    noteActivity();
+  function stop() {
     clearTimeout(timer);
-    stopWalking();
-    stopPointing();
-    const reaction = clicked++ % 2 === 0 ? 'wave' : 'happy';
+    if (!walking) return;
+    const transform = getComputedStyle(canvas).transform;
+    offset = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
+    walking.cancel();
+    walking = undefined;
+    canvas.style.transform = 'translateX(' + offset + 'px)';
+  }
+
+  function stroll() {
+    const next = offset === 0 ? 22 : -Math.sign(offset) * 22;
+    canvas.style.scale = next < offset ? '-1 1' : '1';
+    const animation = canvas.animate(
+      [{ transform: 'translateX(' + offset + 'px)' }, { transform: 'translateX(' + next + 'px)' }],
+      { duration: 1360, easing: 'ease-in-out', fill: 'forwards' }
+    );
+    walking = animation;
+    play('walk', () => {
+      offset = next;
+      canvas.style.transform = 'translateX(' + offset + 'px)';
+      walking.cancel();
+      walking = undefined;
+      settle();
+    });
+  }
+
+  function settle() {
+    draw('idle');
+    if (reducedMotion.matches || !onScreen || document.hidden) return;
+    timer = setTimeout(() => {
+      if (idleCount++ % 3 === 1) stroll();
+      else play('idle', settle);
+    }, 3800);
+  }
+
+  function syncAnimation() {
+    if (!ready || !station) return;
+    stop();
+    if (!onScreen || document.hidden) return;
+    if (!greeted && !reducedMotion.matches) {
+      greeted = true;
+      draw('idle');
+      timer = setTimeout(() => play('wave', settle), 330);
+    } else {
+      settle();
+    }
+  }
+
+  function interact() {
+    if (!ready) return;
+    stop();
+    greeted = true;
+    const reaction = clicks++ % 2 === 0 ? 'wave' : 'happy';
     if (reducedMotion.matches) {
       draw(reaction, 3);
-      timer = setTimeout(settle, 1100);
+      timer = setTimeout(settle, 1150);
     } else {
       play(reaction, settle);
     }
-  });
-  dismiss.addEventListener('click', () => setHidden(true));
-  document.addEventListener('click', event => {
-    if (event.target.closest('[data-show-robot]')) setHidden(false);
-  });
-  window.addEventListener('scroll', () => {
-    noteActivity();
-    if (pointing) stopPointing();
-    queuePlacement();
-  }, { passive: true });
-  window.addEventListener('resize', queuePlacement, { passive: true });
-  document.addEventListener('pointerdown', noteActivity, { passive: true });
-  document.addEventListener('visibilitychange', place);
-  reducedMotion.addEventListener('change', () => {
-    clearTimeout(timer);
-    stopWalking();
-    stopPointing();
-    if (!pet.inert) settle();
-  });
-  new MutationObserver(updateControls).observe(app, { childList: true });
-  new MutationObserver(queuePlacement).observe(lightbox, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.target !== station) return;
+    onScreen = entry.isIntersecting;
+    syncAnimation();
+  }, { threshold: .3 });
+
+  function mount() {
+    const next = app.querySelector('.robotStation');
+    if (next === station) return;
+    stop();
+    observer.disconnect();
+    station = next;
+    onScreen = false;
+    offset = 0;
+    if (!station) return;
+    canvas = station.querySelector('canvas');
+    context = canvas.getContext('2d');
+    station.querySelector('button').addEventListener('click', interact);
+    if (ready) draw('idle');
+    observer.observe(station);
+  }
+
+  new MutationObserver(mount).observe(app, { childList: true });
+  document.addEventListener('visibilitychange', syncAnimation);
+  reducedMotion.addEventListener('change', syncAnimation);
   atlas.onload = () => {
     ready = true;
-    updateControls();
+    if (station) draw('idle');
+    syncAnimation();
   };
   atlas.src = 'assets/media/robot-pet.webp';
+  mount();
 })();

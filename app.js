@@ -109,7 +109,7 @@ const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>
   <a class="pill g contactEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
   ${contactArrow('right')}
 </div>${socials('lg')}</section>
-<footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><button class="restoreRobot" type="button" data-show-robot hidden>${tr('Show robot', 'أظهر الروبوت')}</button></footer>`;
+<footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
 
 const cvBtns = (withDownloadLabel = false) => `<div class="cvb">${(SITE.cv || []).filter(c => c.file).map(c => `<a class="pill o" href="${esc(safePdf(c.file))}" download="${esc(c.file.startsWith('data:') ? slugFile(c.label) + '.pdf' : basename(c.file))}">${withDownloadLabel ? esc(tr('Download ', 'تحميل ')) : ''}${esc(c.label)}<em aria-hidden="true">&#8595;</em></a>`).join('')}</div>`;
 const statsRow = () => `<div class="stats">${(C.stats || []).map((s, i) => `<div class="reveal" style="transition-delay:${i * 80}ms"><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`;
@@ -272,6 +272,11 @@ function home() {
       <a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
       <button class="heroMotion" type="button" aria-label="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" title="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" aria-pressed="false"><span aria-hidden="true"></span></button>
     </div>
+  </div>
+  <div class="robotStation">
+    <button type="button" class="robotPetInteract" aria-label="${tr('Say hello to the robot', 'حيّ الروبوت')}">
+      <canvas width="96" height="88" aria-hidden="true"></canvas>
+    </button>
   </div>
 </div></div></header>
 <main id="mainContent" class="homeMain">
@@ -462,7 +467,7 @@ function afterRender() {
     const nav = homeHero.querySelector('.hin > nav');
     const intro = homeHero.querySelector('.hireIntro');
     const details = homeHero.querySelector('.hireDetails');
-    const protectedAreas = [nav, intro, details];
+    const protectedAreas = [nav, intro, details, homeHero.querySelector('.robotStation')];
     const updateRainClip = () => {
       const frame = rain.getBoundingClientRect();
       const rectangle = (left, top, right, bottom) => `M ${left} ${top} H ${right} V ${bottom} H ${left} Z`;

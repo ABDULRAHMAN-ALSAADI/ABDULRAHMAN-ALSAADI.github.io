@@ -703,8 +703,8 @@ html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext
 /* Homepage introduction and project evidence */
 .hireHero{
   position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-  align-items:center;gap:clamp(24px,4vw,84px);
-  padding-block:clamp(64px,7vw,120px) clamp(26px,5vw,68px);
+  align-items:center;gap:18px clamp(24px,4vw,84px);
+  padding-block:clamp(64px,7vw,120px) 9px;
 }
 .homeHero .hireDetails{justify-self:end;width:min(100%,610px)}
 .homeHero .heroActions,.hireDetails .cvb{
@@ -937,35 +937,17 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 }
 
 
-/* Keep the pet outside the document layout and its hit targets local to the sprite. */
-#robotPet{
-  position:fixed;left:8px;top:106px;z-index:55;
-  display:flex;align-items:flex-start;direction:ltr;visibility:hidden;pointer-events:none;
+/* A small stage at the bottom of the hero keeps the mascot with the page. */
+.robotStation{
+  grid-column:1/-1;justify-self:center;
+  width:clamp(152px,13vw,190px);
 }
-#robotPet.visible{visibility:visible}
-.robotPetInteract,.robotPetDismiss,.restoreRobot{
-  background:none;color:inherit;font:inherit;cursor:pointer;
+.robotPetInteract{
+  display:grid;place-items:center;width:100%;
+  padding:0;border:0;background:transparent;color:inherit;cursor:pointer;
 }
-.robotPetInteract,.robotPetDismiss{display:block;padding:0;border:0}
-#robotPet.visible button{pointer-events:auto}
-#robotPet.visible .robotPetPassThrough{pointer-events:none}
-#robotPet.robotPetLeftEdge{padding-inline-end:24px}
-#robotPet.robotPetLeftEdge .robotPetDismiss{position:absolute;left:0;top:0}
-#robotPet[data-pointing]::after{
-  content:"";position:absolute;left:38%;top:50%;width:18px;height:11px;
-  background:#90ebbf;clip-path:polygon(0 37%,65% 37%,65% 0,100% 50%,65% 100%,65% 63%,0 63%);
-  transform:translate(-50%,-50%) rotate(var(--point-angle)) translateX(30px);
+.robotPetInteract canvas{display:block;width:clamp(94px,8vw,124px);height:auto;pointer-events:none}
+.robotPetInteract:focus-visible{outline:2px solid var(--em2);outline-offset:4px;border-radius:12px}
+@media(max-width:960px){
+  .robotStation{margin-block-start:-36px}
 }
-.robotPetInteract canvas{display:block;width:clamp(64px,6.3vw,88px);height:auto;pointer-events:none}
-#robotPet[data-facing="left"] canvas{transform:scaleX(-1)}
-.robotPetInteract:focus-visible,.robotPetDismiss:focus-visible,.restoreRobot:focus-visible{
-  outline:2px solid var(--em2);outline-offset:3px;border-radius:6px;
-}
-.robotPetDismiss{
-  width:24px;height:24px;border-radius:50%;line-height:1;color:var(--mu);
-  background:#10241c;border:1px solid var(--bd);visibility:hidden;
-}
-#robotPet.visible:focus-within .robotPetDismiss,#robotPet.visible:hover .robotPetDismiss{visibility:visible}
-@media(hover:none){#robotPet.visible .robotPetDismiss{visibility:visible}}
-.restoreRobot{border:0;padding:4px 0;color:var(--em2)}
-.restoreRobot[hidden]{display:none}
