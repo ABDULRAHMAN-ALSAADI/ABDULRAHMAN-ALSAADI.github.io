@@ -109,7 +109,7 @@ const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>
   <a class="pill g contactEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
   ${contactArrow('right')}
 </div>${socials('lg')}</section>
-<footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
+<footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><button class="restoreRobot" type="button" data-show-robot hidden>${tr('Show robot', 'أظهر الروبوت')}</button></footer>`;
 
 const cvBtns = (withDownloadLabel = false) => `<div class="cvb">${(SITE.cv || []).filter(c => c.file).map(c => `<a class="pill o" href="${esc(safePdf(c.file))}" download="${esc(c.file.startsWith('data:') ? slugFile(c.label) + '.pdf' : basename(c.file))}">${withDownloadLabel ? esc(tr('Download ', 'تحميل ')) : ''}${esc(c.label)}<em aria-hidden="true">&#8595;</em></a>`).join('')}</div>`;
 const statsRow = () => `<div class="stats">${(C.stats || []).map((s, i) => `<div class="reveal" style="transition-delay:${i * 80}ms"><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}</div>`;
@@ -217,52 +217,6 @@ function drawHeroDrone(canvas) {
   oval(103, 64, 6, 5);
 }
 
-function drawHeroMascot(canvas) {
-  const ctx = canvas?.getContext('2d');
-  if (!ctx) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  canvas.width = Math.ceil(canvas.width * dpr);
-  canvas.height = Math.ceil(canvas.height * dpr);
-  ctx.scale(dpr, dpr);
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-
-  const shell = ctx.createLinearGradient(36, 16, 118, 128);
-  shell.addColorStop(0, '#d4eee5');
-  shell.addColorStop(.36, '#9ec9b8');
-  shell.addColorStop(1, '#47766c');
-  const visor = ctx.createLinearGradient(0, 38, 0, 74);
-  visor.addColorStop(0, '#183535');
-  visor.addColorStop(1, '#0a1b20');
-  const shape = (outline, fill, stroke, width = 1) => {
-    const path = new Path2D(outline);
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill(path);
-    }
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = width;
-      ctx.stroke(path);
-    }
-  };
-
-  shape('M32 129C52 138 106 138 126 129C106 121 52 121 32 129Z', '#0a201a', '#467c6b');
-  shape('M56 128H102M79 17V8', null, '#75baa3');
-  shape('M76 7A3 3 0 1 1 82 7A3 3 0 1 1 76 7Z', '#80e4bd');
-  shape('M52 86Q39 105 29 93L24 80M106 86Q119 105 129 93L134 80', null, '#517e73', 8);
-  shape('M52 85Q39 103 30 92L26 82M106 85Q119 103 128 92L132 82', null, '#a3cdbf', 2);
-  shape('M24 83Q17 80 19 73M24 83Q30 79 27 73M134 83Q141 80 139 73M134 83Q128 79 131 73', null, '#a3cdbf', 2.5);
-  shape('M55 77Q79 68 103 77L105 93Q102 116 79 124Q56 116 53 93Z', shell, '#c1e6d8');
-  shape('M67 88Q79 84 91 88V100Q89 109 79 111Q69 109 67 100Z', '#175347', '#477e70');
-  shape('M73 97H76L78 93L81 101L83 97H86', null, '#99eac9', 1.25);
-  shape('M40 47Q30 46 30 56Q30 66 40 66M118 47Q128 46 128 56Q128 66 118 66', '#31554e', '#9bc6b6');
-  shape('M39 50Q41 29 61 22Q79 16 97 22Q117 29 119 50L118 62Q116 78 102 82Q79 87 56 82Q42 78 40 62Z', shell, '#d4eee5');
-  shape('M48 48Q50 39 64 38H94Q108 39 110 48L109 63Q106 73 95 74H63Q52 73 49 63Z', visor, '#4b756a');
-  shape('M55 46Q59 42 66 42H91', null, '#70a392');
-  shape('M66 54V58M92 54V58M75 62Q79 66 83 62', null, '#d2fae9', 3);
-}
-
 function musnadRain() {
   const letters = Array.from({ length: 29 }, (_, index) => String.fromCodePoint(0x10A60 + index));
   const streams = Array.from({ length: 40 }, (_, column) => {
@@ -301,7 +255,6 @@ function home() {
       'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
     )}</p>
     <div class="heroEngineering">
-      <canvas class="heroMascot" width="158" height="140" aria-hidden="true"></canvas>
       <ul aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
         <li><span role="img" aria-label="${tr('Mechanical design', 'التصميم الميكانيكي')}" title="${tr('Mechanical design', 'التصميم الميكانيكي')}">${ICON.mechanical}</span></li>
         <li><span role="img" aria-label="${tr('Embedded programming', 'البرمجة المضمنة')}" title="${tr('Embedded programming', 'البرمجة المضمنة')}">${ICON.embedded}</span></li>
@@ -501,7 +454,6 @@ let rainLayoutObserver;
 function afterRender() {
   const drone = app.querySelector('.heroDrone');
   drawHeroDrone(drone);
-  drawHeroMascot(app.querySelector('.heroMascot'));
   rainLayoutObserver?.disconnect();
   rainLayoutObserver = undefined;
   const rain = app.querySelector('.musnadRain');
