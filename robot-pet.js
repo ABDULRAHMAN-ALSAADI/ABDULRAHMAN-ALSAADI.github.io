@@ -4,7 +4,7 @@
   const app = document.getElementById('app');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const atlas = new Image();
-  const animationSpeed = 1.1;
+  const animationSpeed = 1;
   const poses = {
     idle: { row: 0, timing: [220, 150, 180, 120, 150, 220] },
     wave: { row: 2, timing: [130, 155, 190, 270, 220, 145] },
