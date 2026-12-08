@@ -275,7 +275,7 @@ function home() {
   </div>
   <div class="robotStation">
     <button type="button" class="robotPetInteract" aria-label="${tr('Say hello to the robot', 'حيّ الروبوت')}">
-      <canvas width="96" height="88" aria-hidden="true"></canvas>
+      <canvas width="112" height="88" aria-hidden="true"></canvas>
     </button>
   </div>
 </div></div></header>

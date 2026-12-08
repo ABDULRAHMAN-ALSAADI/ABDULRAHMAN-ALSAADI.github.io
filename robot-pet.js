@@ -4,37 +4,76 @@
   const app = document.getElementById('app');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const atlas = new Image();
-  const animationSpeed = 1.2;
+  const animationSpeed = 1.1;
   const poses = {
     idle: { row: 0, timing: [220, 150, 180, 120, 150, 220] },
-    walk: { row: 1, timing: [170, 170, 170, 170, 170, 170, 170, 170] },
     wave: { row: 2, timing: [130, 155, 190, 270, 220, 145] },
-    happy: { row: 3, timing: [115, 145, 165, 265, 175, 145] },
-    sleep: { row: 4, timing: [130, 180, 220, 300, 400, 420] }
+    play: { row: 3, timing: [115, 145, 165, 265, 175, 145] },
+    sleep: { row: 4, timing: [130, 180, 220, 300, 400, 420] },
+    code: { row: 0, frames: [0, 1, 0, 1, 3, 0], timing: [190, 200, 230, 230, 260, 300] },
+    wire: { row: 2, frames: [0, 1, 2, 2, 1, 0], timing: [170, 220, 280, 280, 240, 240] }
   };
-  const stops = ['email', 'sleep', 'play', 'blink', 'home'];
-  const home = { x: 0, y: 0 };
+  const scenes = ['code', 'play', 'wire', 'sleep', 'idle'];
 
   let station;
-  let button;
-  let email;
   let canvas;
   let context;
   let ready = false;
   let onScreen = false;
   let greeted = false;
   let timer;
-  let movement;
-  let hop;
-  let position = home;
-  let stopIndex = 0;
+  let sceneIndex = 0;
   let clicks = 0;
 
+  function pixel(color, x, y, width, height) {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  }
+
+  function drawLaptop(frame) {
+    pixel('#08241f', 80, 52, 27, 20);
+    pixel('#87cdb0', 81, 52, 25, 2);
+    pixel('#87cdb0', 80, 54, 2, 17);
+    pixel('#87cdb0', 105, 54, 2, 17);
+    for (let line = 0; line < Math.min(frame + 1, 4); line++) {
+      pixel(line % 2 ? '#6dbaa0' : '#b0f5d6', 85, 57 + line * 3, [13, 8, 15, 6][line], 1);
+    }
+    pixel('#527c70', 75, 71, 34, 5);
+    pixel('#a3cabd', 76, 71, 32, 1);
+    pixel('#76d9b6', 96, 74, 2, 1);
+  }
+
+  function drawCircuit(frame) {
+    pixel('#164537', 83, 64, 23, 15);
+    pixel('#77b79d', 84, 64, 21, 1);
+    pixel('#092622', 88, 68, 8, 7);
+    for (let pin = 0; pin < 3; pin++) {
+      pixel('#b8d9b5', 86, 68 + pin * 3, 2, 1);
+      pixel('#b8d9b5', 96, 68 + pin * 3, 2, 1);
+    }
+    const tipX = [76, 77, 82, 91, 91, 91][frame];
+    const tipY = [62, 55, 54, 62, 62, 62][frame];
+    pixel('#edb677', tipX, tipY, 3, 2);
+    pixel('#edb677', tipX, Math.min(tipY, 60), 1, Math.abs(60 - tipY) + 1);
+    pixel('#edb677', tipX, 60, 102 - tipX, 1);
+    pixel('#edb677', 102, 60, 1, 8);
+    pixel(frame >= 3 ? '#a8ffd2' : '#35594b', 100, 69, 3, 3);
+  }
+
   function draw(name, frame = 0) {
+    const { row, frames } = poses[name];
+    const source = frames?.[frame] ?? frame;
     canvas.dataset.pose = name;
     canvas.dataset.frame = frame;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(atlas, frame * 96, poses[name].row * 88, 96, 88, 0, 0, 96, 88);
+    context.drawImage(atlas, source * 96, row * 88, 96, 88, 8, 0, 96, 88);
+    if (name === 'code') drawLaptop(frame);
+    if (name === 'wire') drawCircuit(frame);
+    if (name === 'play') {
+      const y = [73, 62, 52, 59, 69, 74][frame];
+      pixel('#75cfaa', 89, y, 7, 5);
+      pixel('#aeefd4', 91, y - 1, 3, 2);
+    }
   }
 
   function play(name, done, frame = 0, direction = 1) {
@@ -47,158 +86,44 @@
     );
   }
 
-  const translation = ({ x, y }) => 'translate(' + x + 'px, ' + y + 'px)';
-
-  function setPosition(next) {
-    position = next;
-    button.style.transform = translation(next);
-  }
-
-  function stopAnimation() {
-    clearTimeout(timer);
-    hop?.cancel();
-    hop = undefined;
-    if (station) delete station.dataset.pointing;
-    if (!movement) return;
-    const transform = new DOMMatrixReadOnly(getComputedStyle(button).transform);
-    movement.cancel();
-    movement = undefined;
-    setPosition({ x: transform.m41, y: transform.m42 });
-  }
-
-  function getStops() {
-    const stage = station.getBoundingClientRect();
-    const hero = station.closest('.hireHero').getBoundingClientRect();
-    const contact = email.getBoundingClientRect();
-    const center = stage.left + stage.width / 2;
-    const span = Math.max(0, Math.min((hero.width - button.offsetWidth) / 2 - 12, hero.width * .25));
-    const emailOffset = contact.left + contact.width / 2 - center;
-    const direction = emailOffset >= 0 ? 1 : -1;
-    const underEmail = direction * Math.min(span * .72, Math.max(span * .18, Math.abs(emailOffset)));
-    return {
-      email: { x: underEmail, y: Math.min(0, Math.max(-145, contact.bottom + 18 - stage.top)) },
-      sleep: { x: -direction * span * .52, y: 0 },
-      play: { x: direction * span, y: 0 },
-      blink: { x: -direction * span, y: 0 },
-      home
-    };
-  }
-
-  function walk(target, done) {
-    const points = [position];
-    // Travel along the lower hero first, then approach Email me from underneath.
-    if (Math.abs(position.x - target.x) >= 4) points.push({ x: position.x, y: 0 }, { x: target.x, y: 0 });
-    points.push(target);
-    let distance = 0;
-    const keyframes = [{ transform: translation(points[0]), offset: 0 }];
-    for (let i = 1; i < points.length; i++) {
-      distance += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
-      keyframes.push({ transform: translation(points[i]), offset: distance });
-    }
-    if (distance < 4) {
-      setPosition(target);
-      done();
-      return;
-    }
-    if (Math.abs(position.x - target.x) >= 4) canvas.style.scale = target.x < position.x ? '-1 1' : '1';
-    for (const keyframe of keyframes) keyframe.offset /= distance;
-    const animation = button.animate(keyframes, {
-      duration: Math.max(670, distance * 6.6) / animationSpeed, fill: 'forwards'
-    });
-    movement = animation;
-    animation.onfinish = () => {
-      if (animation !== movement) return;
-      clearTimeout(timer);
-      setPosition(target);
-      animation.cancel();
-      movement = undefined;
-      done();
-    };
-    const stride = () => play('walk', stride);
-    stride();
-  }
-
-  function pointTowardEmail() {
-    const box = button.getBoundingClientRect();
-    const target = email.getBoundingClientRect();
-    const x = target.left + target.width / 2 - (box.left + box.width / 2);
-    const y = target.top + target.height / 2 - (box.top + box.height * .42);
-    station.style.setProperty('--robot-point-angle', Math.atan2(y, x) + 'rad');
-    station.dataset.pointing = 'true';
-  }
-
-  function jump() {
-    hop = canvas.animate([
-      { transform: 'translateY(0)', easing: 'ease-out' },
-      { transform: 'translateY(-17px)', offset: .46, easing: 'ease-in' },
-      { transform: 'translateY(0)' }
-    ], { duration: 850 / animationSpeed });
-  }
-
-  function waitForNext(delay = 520) {
+  function rest(delay = 850) {
     draw('idle');
-    if (!reducedMotion.matches && onScreen && !document.hidden) timer = setTimeout(visitNext, delay);
-  }
-
-  function actAt(stop) {
-    station.dataset.stop = stop;
-    if (stop === 'email') {
-      pointTowardEmail();
-      play('wave', () => {
-        timer = setTimeout(() => {
-          delete station.dataset.pointing;
-          waitForNext(250);
-        }, 460);
+    if (reducedMotion.matches || !onScreen || document.hidden) return;
+    timer = setTimeout(() => {
+      const scene = scenes[sceneIndex];
+      sceneIndex = (sceneIndex + 1) % scenes.length;
+      play(scene, () => {
+        if (scene === 'sleep') {
+          timer = setTimeout(() => play('sleep', rest, 4, -1), 1150 / animationSpeed);
+        } else {
+          timer = setTimeout(rest, 450 / animationSpeed);
+        }
       });
-    } else if (stop === 'sleep') {
-      play('sleep', () => {
-        timer = setTimeout(() => play('sleep', waitForNext, 4, -1), 850);
-      });
-    } else if (stop === 'play') {
-      jump();
-      play('happy', waitForNext);
-    } else if (stop === 'blink') {
-      play('idle', waitForNext);
-    } else {
-      waitForNext(750);
-    }
-  }
-
-  function visitNext() {
-    const stop = stops[stopIndex];
-    walk(getStops()[stop], () => {
-      stopIndex = (stopIndex + 1) % stops.length;
-      actAt(stop);
-    });
+    }, delay);
   }
 
   function syncAnimation() {
-    if (!ready || !station) return;
-    stopAnimation();
-    if (!onScreen || document.hidden) return;
-    if (reducedMotion.matches) {
-      setPosition(home);
-      draw('idle');
-    } else if (!greeted) {
+    clearTimeout(timer);
+    if (!ready || !station || !onScreen || document.hidden) return;
+    if (!greeted && !reducedMotion.matches) {
       greeted = true;
       draw('idle');
-      timer = setTimeout(() => play('wave', () => waitForNext(380)), 220);
+      timer = setTimeout(() => play('wave', rest), 250);
     } else {
-      waitForNext();
+      rest();
     }
   }
 
   function interact() {
     if (!ready) return;
-    stopAnimation();
+    clearTimeout(timer);
     greeted = true;
-    const reaction = clicks++ % 2 === 0 ? 'wave' : 'happy';
+    const reaction = clicks++ % 2 === 0 ? 'wave' : 'play';
     if (reducedMotion.matches) {
       draw(reaction, 3);
-      timer = setTimeout(waitForNext, 1150);
+      timer = setTimeout(rest, 1150);
     } else {
-      if (reaction === 'happy') jump();
-      play(reaction, waitForNext);
+      play(reaction, rest);
     }
   }
 
@@ -213,15 +138,13 @@
   function mount() {
     const next = app.querySelector('.robotStation');
     if (next === station) return;
-    stopAnimation();
+    clearTimeout(timer);
     observer.disconnect();
     station = next;
     onScreen = false;
-    position = home;
-    stopIndex = 0;
+    sceneIndex = 0;
     if (!station) return;
-    button = station.querySelector('button');
-    email = station.closest('.hireHero').querySelector('.heroEmail');
+    const button = station.querySelector('button');
     canvas = button.querySelector('canvas');
     context = canvas.getContext('2d');
     button.addEventListener('click', interact);
@@ -231,12 +154,6 @@
 
   new MutationObserver(mount).observe(app, { childList: true });
   document.addEventListener('visibilitychange', syncAnimation);
-  window.addEventListener('resize', () => {
-    if (!station || !ready) return;
-    stopAnimation();
-    setPosition(home);
-    syncAnimation();
-  }, { passive: true });
   reducedMotion.addEventListener('change', syncAnimation);
   atlas.onload = () => {
     ready = true;
