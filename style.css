@@ -939,7 +939,7 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 
 /* Keep the pet outside the document layout and its hit targets local to the sprite. */
 #robotPet{
-  position:fixed;left:10px;bottom:max(8px,env(safe-area-inset-bottom));z-index:55;
+  position:fixed;left:8px;top:106px;z-index:55;
   display:flex;align-items:flex-start;direction:ltr;visibility:hidden;pointer-events:none;
 }
 #robotPet.visible{visibility:visible}
@@ -948,6 +948,12 @@ html[dir='ltr'] .homeHero .hireIntro h1{font-size:clamp(34px,5.45vw,100px)}
 }
 .robotPetInteract,.robotPetDismiss{display:block;padding:0;border:0}
 #robotPet.visible button{pointer-events:auto}
+#robotPet.visible .robotPetPassThrough{pointer-events:none}
+#robotPet[data-pointing]::after{
+  content:"";position:absolute;left:38%;top:50%;width:18px;height:11px;
+  background:#90ebbf;clip-path:polygon(0 37%,65% 37%,65% 0,100% 50%,65% 100%,65% 63%,0 63%);
+  transform:translate(-50%,-50%) rotate(var(--point-angle)) translateX(30px);
+}
 .robotPetInteract canvas{display:block;width:clamp(64px,6.3vw,88px);height:auto;pointer-events:none}
 #robotPet[data-facing="left"] canvas{transform:scaleX(-1)}
 .robotPetInteract:focus-visible,.robotPetDismiss:focus-visible,.restoreRobot:focus-visible{
