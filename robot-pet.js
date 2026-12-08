@@ -4,6 +4,7 @@
   const app = document.getElementById('app');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const atlas = new Image();
+  const animationSpeed = 1.5;
   const poses = {
     idle: { row: 0, timing: [220, 150, 180, 120, 150, 220] },
     walk: { row: 1, timing: [170, 170, 170, 170, 170, 170, 170, 170] },
@@ -35,7 +36,7 @@
     const timing = poses[name].timing;
     timer = setTimeout(
       () => frame + 1 < timing.length ? play(name, done, frame + 1) : done(),
-      timing[frame]
+      timing[frame] / animationSpeed
     );
   }
 
@@ -54,7 +55,7 @@
     canvas.style.scale = next < offset ? '-1 1' : '1';
     const animation = canvas.animate(
       [{ transform: 'translateX(' + offset + 'px)' }, { transform: 'translateX(' + next + 'px)' }],
-      { duration: 1360, easing: 'ease-in-out', fill: 'forwards' }
+      { duration: 1360 / animationSpeed, easing: 'ease-in-out', fill: 'forwards' }
     );
     walking = animation;
     play('walk', () => {
