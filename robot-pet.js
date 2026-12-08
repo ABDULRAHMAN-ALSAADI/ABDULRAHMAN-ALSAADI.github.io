@@ -85,19 +85,18 @@
     if (!reducedMotion.matches) timer = setTimeout(choose, delay);
   }
 
-  // Sample the two small hit targets so underlying links stay clickable during travel and scrolling.
+  // The walking sprite gives way to underlying links. The separate close button stays usable.
   function updateHitTargets() {
     const selector = 'a, button, input, select, textarea, summary, [role="button"], .card:has(.projectCardLink)';
-    for (const button of [interact, dismiss]) {
-      const rect = button.getBoundingClientRect();
-      const points = [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]];
-      const occupied = points.some(([x, y]) =>
-        document.elementsFromPoint(rect.left + rect.width * x, rect.top + rect.height * y).some(el =>
-          !pet.contains(el) && el.closest(selector)
-        )
-      );
-      button.classList.toggle('robotPetPassThrough', occupied);
-    }
+    const rect = interact.getBoundingClientRect();
+    const points = [[.5, .5], [.15, .15], [.85, .15], [.15, .85], [.85, .85]];
+    const occupied = points.some(([x, y]) =>
+      document.elementsFromPoint(rect.left + rect.width * x, rect.top + rect.height * y).some(el =>
+        !pet.contains(el) && el.closest(selector)
+      )
+    );
+    interact.classList.toggle('robotPetPassThrough', occupied);
+    pet.classList.toggle('robotPetLeftEdge', rect.left < 90);
   }
 
   function projectToVisit() {
