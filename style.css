@@ -747,8 +747,12 @@ html[dir='rtl'] .hireIntro h1{font-size:clamp(44px,6vw,88px)!important;margin-in
   html[dir='rtl'] .hireIntro h1{font-size:clamp(42px,11vw,72px)!important}
 }
 @media(max-width:420px){
-  nav .navr>.soc,.stickin .navr>.soc{display:none}
-  nav .logo{white-space:normal;overflow-wrap:anywhere}
+  nav,.stickin{gap:10px}
+  nav .navr,.stickin .navr{flex:none;gap:8px}
+  nav .navr>.soc,.stickin .navr>.soc{gap:6px}
+  nav>.logo,.stickin>.logo{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  nav>.logo{font-size:clamp(22px,6.6vw,27px)}
+  html[dir='rtl'] :is(nav,.stickin)>.logo.logoAr{flex-wrap:wrap;row-gap:0;white-space:normal}
 }
 @media(max-width:520px){
   #about .cols{grid-template-columns:minmax(0,1fr)}
