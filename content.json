@@ -733,7 +733,7 @@
       ],
       "githubUrl": "https://github.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter",
       "cadUrl": "",
-      "videoUrl": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+      "videoUrl": "assets/media/agressive_test.mp4",
       "title": "ROS 2 Turtle Hunter",
       "short": "Turtle Hunter",
       "tagline": "I developed an autonomous target-capture system in ROS 2 and evaluated its controller through seven simulation experiments.",
@@ -787,17 +787,17 @@
       "videos": [
         {
           "title": "A — Baseline",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/baseline.mp4",
+          "url": "assets/media/baseline_test.mp4",
           "caption": "Original proportional controller."
         },
         {
           "title": "B — Fast",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/fast.mp4",
+          "url": "assets/media/fast_test.mp4",
           "caption": "Balanced profile for normal workloads."
         },
         {
           "title": "C — Aggressive",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+          "url": "assets/media/agressive_test.mp4",
           "caption": "High-throughput profile for heavier workloads."
         }
       ]

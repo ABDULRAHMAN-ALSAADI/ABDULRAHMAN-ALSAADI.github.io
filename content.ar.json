@@ -732,7 +732,7 @@
       ],
       "githubUrl": "https://github.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter",
       "cadUrl": "",
-      "videoUrl": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+      "videoUrl": "assets/media/agressive_test.mp4",
       "title": "ROS 2 Turtle Hunter — نظام التقاط الأهداف ذاتيًا",
       "short": "Turtle Hunter",
       "tagline": "طوّرت نظامًا لالتقاط الأهداف ذاتيًا باستخدام ROS 2، وقيّمت أداء المتحكم عبر سبع تجارب محاكاة.",
@@ -786,17 +786,17 @@
       "videos": [
         {
           "title": "A — Baseline",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/baseline.mp4",
+          "url": "assets/media/baseline_test.mp4",
           "caption": "إعداد المتحكم الأساسي."
         },
         {
           "title": "B — Fast",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/fast.mp4",
+          "url": "assets/media/fast_test.mp4",
           "caption": "إعداد متوازن للأحمال العادية."
         },
         {
           "title": "C — Aggressive",
-          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+          "url": "assets/media/agressive_test.mp4",
           "caption": "إعداد عالي الأداء للأحمال المرتفعة."
         }
       ]
