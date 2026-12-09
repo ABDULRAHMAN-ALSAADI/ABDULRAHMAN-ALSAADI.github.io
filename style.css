@@ -117,7 +117,6 @@ nav{position:relative;display:flex;align-items:center;justify-content:space-betw
 .filters button:hover{color:var(--tx)}
 .filters button.on{background:var(--em);color:#04150d;border-color:var(--em)}
 
-.cvb{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;padding-top:32px;border-top:1px solid var(--bd)}
 .stats b{display:block;font:800 clamp(38px,4vw,54px)/1 'Barlow Condensed',Impact,sans-serif}
 .stats span{display:block;margin-top:8px;font:600 11.5px 'JetBrains Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:var(--mu);line-height:1.5}
@@ -284,7 +283,7 @@ html[dir="rtl"] .bar a{margin-right:0;margin-left:12px}
 html[dir="rtl"] .pn a+a{text-align:left}
 html[dir="rtl"] .catIcon{margin-right:0;margin-left:9px}
 html[dir="rtl"] .it .meta span{text-align:left}
-html[dir="rtl"] .heroActions,html[dir="rtl"] .cvb{justify-content:flex-start}
+html[dir="rtl"] .heroActions{justify-content:flex-start}
 html[dir="rtl"] .tags,html[dir="rtl"] .cloud{direction:rtl}
 html[dir="rtl"] .tags span,html[dir="rtl"] .cloud span{direction:ltr;unicode-bidi:isolate}
 html[dir="rtl"] .cardMetrics b,html[dir="rtl"] .metrics b{direction:ltr;unicode-bidi:isolate}
@@ -303,7 +302,6 @@ html[dir="rtl"] #toTop{right:auto;left:24px}
 }
 
 /* ===== Dedicated experience spotlight ===== */
-.resumeAnchor{scroll-margin-top:110px}
 .experienceSection>h2{margin-bottom:10px}
 .experienceSection>.sectionLead{margin-bottom:28px}
 .experienceSpot{display:grid;grid-template-columns:minmax(280px,.9fr) minmax(0,1.25fr);border:1px solid var(--bd);border-radius:30px;overflow:hidden;background:var(--card);box-shadow:0 18px 60px rgba(0,0,0,.18)}
@@ -323,7 +321,6 @@ html[dir="rtl"] #toTop{right:auto;left:24px}
 html[dir="rtl"] .experienceBody ul{padding-left:0;padding-right:18px}
 html[dir="rtl"] .experiencePeriod{font-family:'Thmanyah Sans',Tahoma,'Segoe UI',Arial,sans-serif}
 @media(max-width:820px){.experienceSpot{grid-template-columns:1fr}.experienceMedia{min-height:260px;aspect-ratio:16/10}.experienceHead{flex-direction:column;gap:8px}.experienceHead h3{max-width:none}.experiencePeriod{margin-top:0}}
-.resumeLabel{display:block;margin-top:26px;margin-bottom:10px}
 
 /* ===== Compact experience teaser inside Background ===== */
 .backgroundExp{position:relative;display:block;border:1px solid var(--bd);border-radius:24px;padding:clamp(22px,3vw,32px);margin:0 0 clamp(34px,5vw,56px);background:linear-gradient(135deg,rgba(16,185,129,.07),rgba(255,255,255,.018) 48%,rgba(255,255,255,.008));overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s,background .28s}
@@ -707,11 +704,11 @@ html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext
   padding-block:clamp(64px,7vw,120px) 9px;
 }
 .homeHero .hireDetails{justify-self:end;width:min(100%,610px)}
-.homeHero .heroActions,.hireDetails .cvb{
+.homeHero .heroActions{
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
 }
 .homeHero .heroActions{margin-top:0}
-.homeHero .heroActions .pill,.hireDetails .cvb .pill{
+.homeHero .heroActions .pill{
   justify-content:space-between;white-space:normal;line-height:1.25;
 }
 .heroContact{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
@@ -728,17 +725,13 @@ html[dir='rtl'] .metrics b,html[dir='rtl'] .cardMetrics b{unicode-bidi:plaintext
   .homeHero .hireDetails{justify-self:start}
 }
 @media(max-width:420px){
-  .homeHero .heroActions .pill,.hireDetails .cvb .pill{font-size:12px;padding-inline:10px 6px}
+  .homeHero .heroActions .pill{font-size:12px;padding-inline:10px 6px}
   .homeHero .heroActions em{width:27px;height:27px}
 }
 html[dir='ltr'] .hireIntro h1{font-size:clamp(40px,6.1vw,98px)}
 html[dir='rtl'] .hireIntro h1{font-size:clamp(44px,6vw,88px)!important;margin-inline:0}
 .heroStatement{max-width:52ch;color:var(--tx);font-size:clamp(17px,1.4vw,22px);line-height:1.45;margin-block:14px 10px}
 .hireCredentials{color:var(--mu);font-weight:600;font-size:14px}
-.hireDetails .cvb{gap:10px;margin-top:14px}
-.hireDetails .cvb .pill{min-height:44px;gap:9px;padding:5px 14px;border:1px solid var(--bd);background:#14231e;border-radius:12px;font-size:14px;white-space:normal}
-.hireDetails .cvb .pill em{width:22px;height:22px;flex-shrink:0;background:none;color:var(--em2)}
-.hireDetails .cvb .pill:hover{border-color:var(--em2);background:#19342a}
 .heroEmail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .projectHighlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:28px;gap:1px;overflow:hidden;border:1px solid var(--bd);border-radius:18px;background:var(--bd)}
 .projectHighlights div{background:var(--card);padding:clamp(16px,2.2vw,28px)}
@@ -759,8 +752,6 @@ html[dir='rtl'] .hireIntro h1{font-size:clamp(44px,6vw,88px)!important;margin-in
 }
 @media(max-width:520px){
   #about .cols{grid-template-columns:minmax(0,1fr)}
-  .resumeAnchor .cvb .pill{max-width:100%;white-space:normal}
-  .resumeAnchor .cvb .pill em{flex-shrink:0}
 }
 
 /* The card title covers the card while the demo remains a separate link. */
