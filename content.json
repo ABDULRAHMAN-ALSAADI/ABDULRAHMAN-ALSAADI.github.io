@@ -709,6 +709,100 @@
       ]
     },
     {
+      "id": "ros2-turtle-hunter",
+      "year": "2026",
+      "thumbnail": "assets/media/turtle-hunter/cover.svg",
+      "cover": "assets/media/turtle-hunter/cover.svg",
+      "coverPos": "50% 50%",
+      "gallery": [
+        "assets/media/turtle-hunter/throughput.svg",
+        "assets/media/turtle-hunter/hunt-time.svg",
+        "assets/media/turtle-hunter/distance-per-capture.svg",
+        "assets/media/turtle-hunter/endurance.svg"
+      ],
+      "tags": [
+        "ROS 2 Jazzy",
+        "Python",
+        "rclpy",
+        "Turtlesim",
+        "Motion control",
+        "Asynchronous services",
+        "Custom interfaces",
+        "YAML",
+        "Benchmarking"
+      ],
+      "githubUrl": "https://github.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter",
+      "cadUrl": "",
+      "videoUrl": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+      "title": "ROS 2 Turtle Hunter",
+      "short": "Turtle Hunter",
+      "tagline": "I developed an autonomous target-capture system in ROS 2 and evaluated its controller through seven simulation experiments.",
+      "category": "Learning & Technical Exercises",
+      "timeline": "Dec 2026",
+      "role": "Independent Robotics Software Project",
+      "status": "Simulation Validated",
+      "summary": "I built Turtle Hunter as an independent project while learning ROS 2 Jazzy. I started with the spawner and custom interfaces, then developed a closed-loop controller that selects the nearest stationary target, approaches it and requests its removal. I added performance monitoring, reproducible configurations and graceful shutdown before comparing four controller profiles under normal and heavy workloads.",
+      "contribution": [
+        "Created the Python spawner and controller, custom ROS 2 messages and capture service, and an XML launch package.",
+        "Implemented nearest-target selection, target locking, proportional linear and angular control, normalized heading error and velocity limits.",
+        "Managed asynchronous spawn and kill requests, bounded the active target population and added capture retry logic.",
+        "Instrumented capture throughput, path distance and hunt duration; configured seeded test scenarios and ran seven experiments, including an endurance test."
+      ],
+      "features": [
+        "Three ROS 2 packages with publishers, subscribers, service clients and a service server.",
+        "20 Hz pose-feedback control loop with configurable gains, velocity limits, heading tolerance and capture radius.",
+        "Pending spawn and kill tracking, capacity control and non-blocking service callbacks.",
+        "YAML benchmark profiles, fixed-seed target generation, periodic statistics and graceful shutdown reporting."
+      ],
+      "architecture": "The spawner calls Turtlesim's Spawn and Kill services and publishes a TurtleArray on /alive_turtles. The controller subscribes to this list and /turtle1/pose, selects and locks the nearest target, and publishes Twist commands to /turtle1/cmd_vel. When it reaches the capture radius, it sends a custom CatchTurtle request; the spawner confirms removal by publishing the updated target list. Launch files and YAML profiles configure the three-node system.",
+      "results": "Under normal load, the Fast profile improved capture throughput by 40% over the baseline (40.34 to 56.47 captures/min) and reduced mean hunt time by 30.7%. Under stress, the Aggressive profile achieved 111.93 captures/min, 32.14% more than Fast. In the nearly 15-minute endurance log, I recorded 1,723 confirmed captures at 115.04 captures/min, with no logged errors or observed active-target capacity violations. The last periodic report measured an average hunt of 0.45 s. These results validate simulation behavior, not physical robot performance; the tests used a single random seed.",
+      "metrics": [
+        {
+          "label": "Endurance captures",
+          "value": "1,723"
+        },
+        {
+          "label": "Sustained throughput",
+          "value": "115/min"
+        },
+        {
+          "label": "Normal-load throughput gain",
+          "value": "+40%"
+        },
+        {
+          "label": "Average hunt (890 s report)",
+          "value": "0.45 s"
+        },
+        {
+          "label": "Controller experiments",
+          "value": "7"
+        }
+      ],
+      "galleryCaptions": [
+        "Capture throughput across normal, stress and endurance experiments.",
+        "Average hunting duration for each controller profile.",
+        "Travel distance per confirmed capture, including the endurance snapshot.",
+        "Endurance capture accumulation and per-minute performance."
+      ],
+      "videos": [
+        {
+          "title": "A — Baseline",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/baseline.mp4",
+          "caption": "Original proportional controller."
+        },
+        {
+          "title": "B — Fast",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/fast.mp4",
+          "caption": "Balanced profile for normal workloads."
+        },
+        {
+          "title": "C — Aggressive",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+          "caption": "High-throughput profile for heavier workloads."
+        }
+      ]
+    },
+    {
       "id": "mycobot-280-ros2-simulation",
       "title": "myCobot 280 ROS 2 Learning Simulation",
       "tagline": "I used a simulated myCobot 280 to practice ROS 2 and send joint trajectories to a robot arm.",

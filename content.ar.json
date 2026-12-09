@@ -708,6 +708,100 @@
       ]
     },
     {
+      "id": "ros2-turtle-hunter",
+      "year": "2026",
+      "thumbnail": "assets/media/turtle-hunter/cover.svg",
+      "cover": "assets/media/turtle-hunter/cover.svg",
+      "coverPos": "50% 50%",
+      "gallery": [
+        "assets/media/turtle-hunter/throughput.svg",
+        "assets/media/turtle-hunter/hunt-time.svg",
+        "assets/media/turtle-hunter/distance-per-capture.svg",
+        "assets/media/turtle-hunter/endurance.svg"
+      ],
+      "tags": [
+        "ROS 2 Jazzy",
+        "Python",
+        "rclpy",
+        "Turtlesim",
+        "Motion control",
+        "Asynchronous services",
+        "Custom interfaces",
+        "YAML",
+        "Benchmarking"
+      ],
+      "githubUrl": "https://github.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter",
+      "cadUrl": "",
+      "videoUrl": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+      "title": "ROS 2 Turtle Hunter — نظام التقاط الأهداف ذاتيًا",
+      "short": "Turtle Hunter",
+      "tagline": "طوّرت نظامًا لالتقاط الأهداف ذاتيًا باستخدام ROS 2، وقيّمت أداء المتحكم عبر سبع تجارب محاكاة.",
+      "category": "مشاريع تعلّم وتمارين تقنية",
+      "timeline": "ديسمبر 2026",
+      "role": "مشروع مستقل في برمجيات الروبوتات",
+      "status": "مُختبر بالمحاكاة",
+      "summary": "طوّرت Turtle Hunter كمشروع مستقل أثناء تعلّمي ROS 2 Jazzy. بدأت بعقدة توليد الأهداف والواجهات المخصصة، ثم برمجت متحكمًا ذا حلقة مغلقة يختار أقرب هدف ثابت ويتجه نحوه ويطلب إزالته. أضفت مراقبة الأداء وإعدادات اختبار قابلة للتكرار وإيقافًا منظّمًا، ثم قارنت أربعة إعدادات للمتحكم تحت أحمال عادية ومرتفعة.",
+      "contribution": [
+        "أنشأت عقدتي توليد الأهداف والتحكم بلغة Python، ورسائل ROS 2 المخصصة وخدمة الالتقاط وحزمة التشغيل بملفات XML.",
+        "برمجت اختيار أقرب هدف وتثبيته، والتحكم التناسبي في السرعة الخطية والزاوية وتطبيع خطأ الاتجاه وحدود السرعة.",
+        "أدرت طلبات التوليد والإزالة غير المتزامنة، وحددت العدد الأقصى للأهداف النشطة وأضفت منطق إعادة محاولة الالتقاط.",
+        "قست معدل الالتقاط والمسافة المقطوعة وزمن الوصول للهدف، وأعددت سيناريوهات ثابتة البذرة العشوائية ونفّذت سبع تجارب تشمل اختبار تحمّل."
+      ],
+      "features": [
+        "ثلاث حزم ROS 2 تتضمن ناشرين ومشتركين وعملاء خدمات وخادم خدمة.",
+        "حلقة تحكم بتردد 20 Hz تعتمد على بيانات الموضع والاتجاه، مع معاملات قابلة للضبط وحدود للسرعة ومسافة الالتقاط.",
+        "تتبّع طلبات التوليد والإزالة المعلّقة وتحديد السعة وتنفيذ الخدمات دون حجب حلقة التحكم.",
+        "إعدادات YAML للاختبارات وتوليد أهداف ببذرة عشوائية ثابتة وإحصاءات دورية وإيقاف منظّم."
+      ],
+      "architecture": "تستدعي عقدة التوليد خدمتي Spawn وKill في Turtlesim وتنشر قائمة TurtleArray عبر /alive_turtles. تشترك عقدة التحكم في القائمة وبيانات /turtle1/pose، وتختار أقرب هدف وتثبّته، ثم تنشر أوامر Twist عبر /turtle1/cmd_vel. عند بلوغ مسافة الالتقاط ترسل طلب CatchTurtle المخصص، وتؤكد عقدة التوليد الإزالة عبر نشر القائمة المحدّثة. تضبط ملفات التشغيل وYAML إعدادات العقد الثلاث.",
+      "results": "في الحمل العادي رفع إعداد Fast معدل الالتقاط بنسبة 40% مقارنة بالإعداد الأساسي (من 40.34 إلى 56.47 هدفًا في الدقيقة)، وخفّض متوسط زمن الوصول للهدف بنسبة 30.7%. وفي اختبار الضغط حقق Aggressive معدل 111.93 هدفًا في الدقيقة، متجاوزًا Fast بنسبة 32.14%. سجّل اختبار التحمّل الذي استمر قرابة 15 دقيقة التقاط 1,723 هدفًا بمعدل 115.04 هدفًا في الدقيقة، دون أخطاء مسجّلة أو تجاوز ملحوظ لسعة الأهداف النشطة. بلغ متوسط زمن الوصول للهدف في آخر تقرير دوري 0.45 ثانية. هذه النتائج تخص المحاكاة فقط، وأُجريت الاختبارات ببذرة عشوائية واحدة.",
+      "metrics": [
+        {
+          "label": "الأهداف الملتقطة في اختبار التحمّل",
+          "value": "1,723"
+        },
+        {
+          "label": "معدل الالتقاط المستمر",
+          "value": "115/min"
+        },
+        {
+          "label": "تحسّن المعدل في الحمل العادي",
+          "value": "+40%"
+        },
+        {
+          "label": "متوسط زمن الوصول (تقرير 890 ثانية)",
+          "value": "0.45 s"
+        },
+        {
+          "label": "عدد التجارب",
+          "value": "7"
+        }
+      ],
+      "galleryCaptions": [
+        "مقارنة معدل الالتقاط في الاختبارات العادية والضغط والتحمّل.",
+        "متوسط زمن الوصول إلى الهدف لكل إعداد تحكم.",
+        "المسافة المقطوعة لكل هدف تم التقاطه.",
+        "تراكم الأهداف الملتقطة ومعدل الالتقاط خلال اختبار التحمّل."
+      ],
+      "videos": [
+        {
+          "title": "A — Baseline",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/baseline.mp4",
+          "caption": "إعداد المتحكم الأساسي."
+        },
+        {
+          "title": "B — Fast",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/fast.mp4",
+          "caption": "إعداد متوازن للأحمال العادية."
+        },
+        {
+          "title": "C — Aggressive",
+          "url": "https://raw.githubusercontent.com/ABDULRAHMAN-ALSAADI/ros2-turtle-hunter/main/docs/media/aggressive.mp4",
+          "caption": "إعداد عالي الأداء للأحمال المرتفعة."
+        }
+      ]
+    },
+    {
       "id": "mycobot-280-ros2-simulation",
       "title": "محاكاة myCobot 280 لتعلّم ROS 2",
       "tagline": "تدرّبت على نمذجة ذراع myCobot 280 والتحكم بمسار مفاصلها في محاكاة ROS 2.",
