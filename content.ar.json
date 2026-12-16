@@ -302,12 +302,20 @@
       "priority": 4
     },
     {
+      "title": "شهادة SOLIDWORKS في المحاكاة (CSWA-S)",
+      "issuer": "Dassault Systèmes",
+      "date": "16 ديسمبر 2026",
+      "image": "assets/media/solidworks-simulation-associate-2026.webp",
+      "kind": "professional",
+      "priority": 5
+    },
+    {
       "title": "Full Stack Robotic Engineer Certificate ",
       "issuer": "SMART METHODS ",
       "date": "Aug 2025",
       "image": "assets/media/c5c322bdd9ddb4f7.jpg",
       "kind": "professional",
-      "priority": 5
+      "priority": 6
     },
     {
       "title": "ROS 2 للمبتدئين (ROS Jazzy - 2026)",
@@ -315,7 +323,7 @@
       "date": "8 ديسمبر 2026",
       "image": "assets/media/udemy-ros2-jazzy-2026.jpg",
       "kind": "course",
-      "priority": 6
+      "priority": 7
     },
     {
       "title": "برنامج Forward من McKinsey.org",
@@ -323,7 +331,7 @@
       "date": "7 ديسمبر 2026",
       "image": "assets/media/mckinsey-forward-2026.jpg",
       "kind": "course",
-      "priority": 7
+      "priority": 8
     },
     {
       "title": "Applied Robotics Certification",
@@ -331,7 +339,7 @@
       "date": "Nov 2026",
       "image": "assets/media/boring-sage-applied-robotics-2026.webp",
       "kind": "course",
-      "priority": 8
+      "priority": 9
     },
     {
       "title": "ROS 2 Fundamentals",
@@ -339,7 +347,7 @@
       "date": "May 2025",
       "image": "assets/media/6386a28f666430c9.jpg",
       "kind": "course",
-      "priority": 9
+      "priority": 10
     },
     {
       "title": "SOLIDWORKS: Simulation for Finite Element Analysis",
@@ -347,7 +355,7 @@
       "date": "Nov 2026",
       "image": "assets/media/linkedin-learning-solidworks-fea-2026.webp",
       "kind": "course",
-      "priority": 10
+      "priority": 11
     },
     {
       "title": "SOLIDWORKS: Design for Mechatronics",
@@ -355,7 +363,7 @@
       "date": "Oct 2026",
       "image": "assets/media/linkedin-learning-solidworks-mechatronics-2026.webp",
       "kind": "course",
-      "priority": 11
+      "priority": 12
     },
     {
       "title": "Engineering Drawings for Manufacturing",
@@ -363,7 +371,7 @@
       "date": "Oct 2026",
       "image": "assets/media/linkedin-learning-engineering-drawings-2026.webp",
       "kind": "course",
-      "priority": 12
+      "priority": 13
     },
     {
       "title": "الروبوتات والذكاء الاصطناعي",
@@ -371,7 +379,7 @@
       "date": "Aug 2025",
       "image": "assets/media/smart-methods-robotics-ai-2025.jpg",
       "kind": "professional",
-      "priority": 13
+      "priority": 14
     },
     {
       "title": "الإلكترونيات وأنظمة القدرة وإنترنت الأشياء",
@@ -379,7 +387,7 @@
       "date": "Aug 2025",
       "image": "assets/media/smart-methods-electronics-power-iot-2025.jpg",
       "kind": "professional",
-      "priority": 14
+      "priority": 15
     },
     {
       "title": "التصميم الميكانيكي",
@@ -387,7 +395,7 @@
       "date": "Aug 2025",
       "image": "assets/media/smart-methods-mechanical-design-2025.jpg",
       "kind": "professional",
-      "priority": 15
+      "priority": 16
     },
     {
       "title": "تطوير الويب ومعالجة اللغة الطبيعية",
@@ -395,7 +403,7 @@
       "date": "Aug 2025",
       "image": "assets/media/smart-methods-web-nlp-2025.jpg",
       "kind": "professional",
-      "priority": 16
+      "priority": 17
     },
     {
       "title": "أساسيات الروبوتات",
@@ -403,7 +411,7 @@
       "date": "Aug 2024",
       "image": "assets/media/gast-fundamentals-of-robotics-2024.jpg",
       "kind": "course",
-      "priority": 17
+      "priority": 18
     }
   ],
   "languages": [
