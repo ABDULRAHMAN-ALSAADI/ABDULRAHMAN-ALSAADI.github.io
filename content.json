@@ -646,10 +646,10 @@
       "id": "6DOF_ROBOTIC_ARM",
       "title": "6-DOF Cycloidal Robot Arm",
       "short": "6-DOF Cycloidal Arm",
-      "tagline": "I finished the mechanical design for a 6-DOF arm with custom cycloidal reducers. Prototyping, reducer testing, FEA and ROS 2 integration are in progress.",
+      "tagline": "I completed the mechanical design in September 2026. Prototyping, electronics, and control are future stages.",
       "category": "Robotic Arms & Manipulation",
       "year": "2026",
-      "timeline": "Mechanical design completed Sep 2026 · Prototyping & ROS 2 in progress",
+      "timeline": "Mechanical design completed September 2026",
       "role": "Mechanical Design & Mechatronics Engineer",
       "thumbnail": "assets/media/e1dfeaaca6c5a534.jpg",
       "cover": "assets/media/8e3a36329b1292b0.jpg",
@@ -695,14 +695,14 @@
         "CAD structured for upcoming URDF generation, ROS 2 simulation, FEA, and physical reducer validation"
       ],
       "architecture": "The arm uses a modular bridge architecture where each link carries the current joint reducer and supports the following joint motor. Five joints use custom 27:1 cycloidal reducers, while the wrist-roll axis is direct-drive. Bearings and shafts are selected to separate structural bending loads from the transmission, and the full SolidWorks assembly is organized for manufacturing documentation and later URDF/ROS 2 integration.",
-      "results": "The mechanical-design phase was completed in September 2026 with the full SolidWorks assembly, joint architecture, reducer geometry, torque/inertia calculations, actuator selection, fits and tolerances, BOM, and manufacturing drawings defined. The design targets a 450 mm reach and 0.60 kg payload. These remain design targets until fabrication and physical validation are completed.",
+      "results": "The mechanical-design phase was completed in September 2026 with the full SolidWorks assembly, joint architecture, reducer geometry, torque/inertia calculations, actuator selection, fits and tolerances, BOM, and manufacturing drawings defined. The design targets a 450 mm reach, a 0.60 kg payload, and a 27:1 primary reduction ratio. These remain design targets until fabrication and physical validation are completed.",
       "metrics": [
         {
           "label": "Degrees of Freedom",
           "value": "6-DOF"
         },
         {
-          "label": "Primary gear ratio",
+          "label": "Design reduction ratio target",
           "value": "27:1"
         },
         {

@@ -10,8 +10,8 @@ const projectPath = p => p.academic ? '#/projects/university/' + p.id : '#/proje
 const universityText = () => LANG === 'ar' ? 'المشاريع الجامعية' : 'University Projects';
 let LANG = localStorage.getItem('portfolio-lang') === 'ar' ? 'ar' : 'en';
 const UI = {
-  en: {home:'Home', about:'About', projects:'Projects', contact:'Get in touch', viewProjects:'View projects', experience:'Experience', repositories:'Repositories', coreStack:'Core engineering stack', selectedWork:'Selected engineering work', featured:'Featured projects', featuredLead:'A SCARA arm I built, a drone I helped flight-test, and a cycloidal arm I’m designing.', career:'Career', background:'Background', industry:'Industry Experience', education:'Education', certs:'Certifications & Memberships', certNav:'Certifications', languages:'Languages', moreWork:'More work', explore:'Explore additional engineering projects', allProjects:'See all projects', selected:'Selected work', archiveLead:'Robot arms, a competition drone, and ROS 2 autonomous control and simulation projects.', filter:'Filter by category', all:'All', timeline:'Timeline', role:'Role', stack:'Stack', links:'Links', github:'GitHub', demo:'Demo video', cad:'CAD files', coming:'Coming soon', overview:'Overview', features:'Key features', architecture:'System architecture', results:'Results', gallery:'Gallery', previous:'Previous', next:'Next', connect:'Let\'s connect', cta:'Contact', email:'Email me', arabic:'العربية', english:'EN', top:'Back to top', learning:'Learning & Technical Exercises', viewProject:'View project', viewExperience:'View experience', experienceLead:'Internships in robotics and industrial control panel assembly.', notFound:'Project not found', notFoundExperience:'Experience not found', backProjects:'Back to projects', backExperience:'Back to experience', moreItems:'more', openMenu:'Open menu', closeMenu:'Close menu', switchArabic:'Switch to Arabic', switchEnglish:'Switch to English', enlarge:'Enlarge', imageWord:'image', ofWord:'of', certificateWord:'certificate', musnadLabel:'Musnad-inspired mark', status:'Status', contribution:'My contribution', certAll:'All', certCredentials:'Credentials', certProfessional:'Professional Certifications', certCourses:'Courses', certFilterLabel:'Filter certificates by category', certBadgeCredential:'Credential', certBadgeProfessional:'Professional Certificate', certBadgeCourse:'Course'},
-  ar: {home:'الرئيسية', about:'عني', projects:'المشاريع', contact:'تواصل معي', viewProjects:'استعرض المشاريع', experience:'الخبرات', repositories:'مستودعات GitHub', coreStack:'التقنيات والأدوات', selectedWork:'مختارات من أعمالي', featured:'مشاريع مختارة', featuredLead:'ذراع SCARA بنيتها بنفسي، وطائرة مسيّرة شاركت في اختبارها، وذراع سيكلويدية أعمل على تطويرها.', career:'المسيرة', background:'الخبرات والمؤهلات', industry:'الخبرة المهنية', education:'التعليم', certs:'الشهادات والعضويات المهنية', certNav:'الشهادات', languages:'اللغات', moreWork:'مشاريع أخرى', explore:'مشاريع وتمارين هندسية إضافية', allProjects:'استعرض كل المشاريع', selected:'مختارات', archiveLead:'أذرع روبوتية، وطائرة مسيّرة للمسابقة، ومشاريع التحكم الذاتي والمحاكاة باستخدام ROS 2.', filter:'تصفية المشاريع حسب المجال', all:'الكل', timeline:'الفترة', role:'الدور', stack:'التقنيات والأدوات', links:'الروابط', github:'GitHub', demo:'فيديو المشروع', cad:'ملفات CAD', coming:'قريبًا', overview:'عن المشروع', features:'أبرز ما عملت عليه', architecture:'بنية النظام', results:'النتائج والتحقق', gallery:'الصور', previous:'السابق', next:'التالي', connect:'لنتواصل', cta:'التواصل', email:'راسلني', arabic:'العربية', english:'EN', top:'العودة إلى الأعلى', learning:'مشاريع تعلّم وتمارين تقنية', viewProject:'عرض المشروع', viewExperience:'عرض تفاصيل التدريب', experienceLead:'تدريب في الروبوتات وتجميع لوحات التحكم الصناعية.', notFound:'المشروع غير موجود', notFoundExperience:'الخبرة غير موجودة', backProjects:'العودة إلى المشاريع', backExperience:'العودة إلى الخبرات', moreItems:'تقنيات إضافية', openMenu:'فتح القائمة', closeMenu:'إغلاق القائمة', switchArabic:'التبديل إلى العربية', switchEnglish:'التبديل إلى الإنجليزية', enlarge:'تكبير', imageWord:'الصورة', ofWord:'من', certificateWord:'الشهادة', musnadLabel:'لمسة مستوحاة من خط المسند', status:'الحالة', contribution:'مساهمتي', certAll:'الكل', certCredentials:'الاعتمادات المهنية', certProfessional:'الشهادات المهنية', certCourses:'الدورات', certFilterLabel:'تصفية الشهادات حسب النوع', certBadgeCredential:'اعتماد مهني', certBadgeProfessional:'شهادة مهنية', certBadgeCourse:'دورة'}
+  en: {home:'Home', about:'About', projects:'Projects', contact:'Get in touch', viewProjects:'View projects', experience:'Experience', repositories:'Repositories', coreStack:'Core engineering stack', selectedWork:'Selected engineering work', featured:'Featured projects', featuredLead:'A SCARA arm I built, a drone I helped flight-test, and a cycloidal arm I’m designing.', career:'Career', background:'Background', industry:'Industry Experience', education:'Education', certs:'Certifications & Memberships', certNav:'Certifications', languages:'Languages', moreWork:'More work', explore:'Explore additional engineering projects', allProjects:'See all projects', selected:'Selected work', archiveLead:'Robot arms, a competition drone, and ROS 2 autonomous control and simulation projects.', filter:'Filter by category', all:'All', timeline:'Timeline', role:'Role', stack:'Stack', links:'Links', github:'GitHub', demo:'Demo video', cad:'CAD files',  overview:'Overview', features:'Key features', architecture:'System architecture', results:'Results', gallery:'Gallery', previous:'Previous', next:'Next', connect:'Let\'s connect', cta:'Contact', email:'Email me', arabic:'العربية', english:'EN', top:'Back to top', learning:'Learning & Technical Exercises', viewProject:'View project', viewExperience:'View experience', experienceLead:'Internships in robotics and industrial control panel assembly.', notFound:'Project not found', notFoundExperience:'Experience not found', backProjects:'Back to projects', backExperience:'Back to experience', moreItems:'more', openMenu:'Open menu', closeMenu:'Close menu', switchArabic:'Switch to Arabic', switchEnglish:'Switch to English', enlarge:'Enlarge', imageWord:'image', ofWord:'of', certificateWord:'certificate', musnadLabel:'Musnad-inspired mark', status:'Status', contribution:'My contribution', certBadgeCredential:'Credential', certBadgeProfessional:'Professional Certificate', certBadgeCourse:'Course'},
+  ar: {home:'الرئيسية', about:'عني', projects:'المشاريع', contact:'تواصل معي', viewProjects:'استعرض المشاريع', experience:'الخبرات', repositories:'مستودعات GitHub', coreStack:'التقنيات والأدوات', selectedWork:'مختارات من أعمالي', featured:'مشاريع مختارة', featuredLead:'ذراع SCARA بنيتها بنفسي، وطائرة مسيّرة شاركت في اختبارها، وذراع سيكلويدية أعمل على تطويرها.', career:'المسيرة', background:'الخبرات والمؤهلات', industry:'الخبرة المهنية', education:'التعليم', certs:'الشهادات والعضويات المهنية', certNav:'الشهادات', languages:'اللغات', moreWork:'مشاريع أخرى', explore:'مشاريع وتمارين هندسية إضافية', allProjects:'استعرض كل المشاريع', selected:'مختارات', archiveLead:'أذرع روبوتية، وطائرة مسيّرة للمسابقة، ومشاريع التحكم الذاتي والمحاكاة باستخدام ROS 2.', filter:'تصفية المشاريع حسب المجال', all:'الكل', timeline:'الفترة', role:'الدور', stack:'التقنيات والأدوات', links:'الروابط', github:'GitHub', demo:'فيديو المشروع', cad:'ملفات CAD',  overview:'عن المشروع', features:'أبرز ما عملت عليه', architecture:'بنية النظام', results:'النتائج والتحقق', gallery:'الصور', previous:'السابق', next:'التالي', connect:'لنتواصل', cta:'التواصل', email:'راسلني', arabic:'العربية', english:'EN', top:'العودة إلى الأعلى', learning:'مشاريع تعلّم وتمارين تقنية', viewProject:'عرض المشروع', viewExperience:'عرض تفاصيل التدريب', experienceLead:'تدريب في الروبوتات وتجميع لوحات التحكم الصناعية.', notFound:'المشروع غير موجود', notFoundExperience:'الخبرة غير موجودة', backProjects:'العودة إلى المشاريع', backExperience:'العودة إلى الخبرات', moreItems:'تقنيات إضافية', openMenu:'فتح القائمة', closeMenu:'إغلاق القائمة', switchArabic:'التبديل إلى العربية', switchEnglish:'التبديل إلى الإنجليزية', enlarge:'تكبير', imageWord:'الصورة', ofWord:'من', certificateWord:'الشهادة', musnadLabel:'لمسة مستوحاة من خط المسند', status:'الحالة', contribution:'مساهمتي', certBadgeCredential:'اعتماد مهني', certBadgeProfessional:'شهادة مهنية', certBadgeCourse:'دورة'}
 };
 const T = k => UI[LANG][k] || UI.en[k] || k;
 function applyLangMeta(){ document.documentElement.lang = LANG === 'ar' ? 'ar' : 'en'; document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr'; document.body.classList.toggle('rtl', LANG === 'ar'); const b = document.getElementById('toTop'); if (b) b.setAttribute('aria-label', T('top')); }
@@ -96,6 +96,9 @@ ${demo ? `<a class="cardDemo" href="${esc(safeUrl(demo))}" target="_blank" rel="
 <div class="tags">${(p.tags || []).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div></div></article>`;
 };
 
+const resumeRequestUrl = 'mailto:abdulrahman.sa.eng@gmail.com?subject=R%C3%A9sum%C3%A9%20Request%20%E2%80%94%20Engineering%20Role&body=Hello%20Abdulrahman%2C%0A%0AI%20found%20your%20portfolio%20and%20would%20like%20to%20request%20your%20r%C3%A9sum%C3%A9%20for%20an%20engineering%20role.%0A%0ACompany%3A%0ARole%3A%0ALocation%3A%0A%0AThank%20you.';
+const requestResume = () => `<a class="pill o resumeRequest" href="${esc(resumeRequestUrl)}">${tr('Request Résumé', 'اطلب السيرة الذاتية')}</a>`;
+
 const contactArrow = (side) => `<svg class="contactArrow contactArrow--${side}" viewBox="0 0 260 92" aria-hidden="true" focusable="false">
   <path class="contactArrowLine" pathLength="1" d="M5 28C42 10 62 18 85 43S136 89 169 80C199 72 217 58 251 55"/>
   <path class="contactArrowTip" d="m239 47 13 8-12 10"/>
@@ -103,7 +106,10 @@ const contactArrow = (side) => `<svg class="contactArrow contactArrow--${side}" 
 const foot = () => `<section class="cta reveal"><h2>${T('cta')}</h2>
 <div class="contactAction">
   ${contactArrow('left')}
-  <a class="pill g contactEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+  <div class="contactButtons">
+    <a class="pill g contactEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+    ${requestResume()}
+  </div>
   ${contactArrow('right')}
 </div>${socials('lg')}</section>
 <footer class="wrap"><span class="footerIdentity"><span class="musnadMark" title="${T('musnadLabel')}" aria-label="${T('musnadLabel')}">𐩧𐩥𐩨𐩥𐩩</span><span data-secret>&copy; ${new Date().getFullYear()} ${esc(SITE.name)}${SITE.location ? ' &middot; ' + esc(SITE.location) : ''}</span></span><span class="fl"><a href="${esc(safeUrl(SITE.github))}" target="_blank" rel="noopener noreferrer">GitHub</a><a href="${esc(safeUrl(SITE.linkedin))}" target="_blank" rel="noopener noreferrer">LinkedIn</a></span></footer>`;
@@ -112,7 +118,7 @@ const statsRow = () => `<div class="stats">${(C.stats || []).map((s, i) => `<div
 const it = (t, s, d, pts) => `<div class="it reveal"><div class="meta"><b>${esc(t)}</b><span>${esc(d)}</span></div><p class="mu">${esc(s)}</p>${pts?.length ? `<ul>${pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
 function certKind(c){return ["credential","professional","course"].includes(c.kind)?c.kind:"course";}
 function certKindLabel(kind){return T({credential:"certBadgeCredential",professional:"certBadgeProfessional",course:"certBadgeCourse"}[kind]);}
-const certCard = (c, i) => `<div class="certcard reveal" data-cert-kind="${certKind(c)}" style="transition-delay:${(i % 4) * 70}ms"><button type="button" class="cthumb" ${c.image ? `data-lbsrc="${esc(safeImg(c.image))}"` : 'disabled aria-hidden="true" tabindex="-1"'} aria-label="${LANG === 'ar' ? T('enlarge') + ' ' + T('certificateWord') + ' ' + esc(c.title) : T('enlarge') + ' ' + esc(c.title) + ' ' + T('certificateWord')}" style="${c.image ? '' : 'cursor:default'}">${img(c.image, c.title, T('certificateWord'))}</button><div class="cb"><b>${esc(c.title)}</b><span class="mu">${esc(c.issuer)}</span>${c.date ? `<span class="cd">${esc(c.date)}</span>` : ''}<span class="certBadge">${esc(certKindLabel(certKind(c)))}</span></div></div>`;
+const certCard = (c, i) => `<div class="certcard reveal" style="transition-delay:${(i % 4) * 70}ms"><button type="button" class="cthumb" ${c.image ? `data-lbsrc="${esc(safeImg(c.image))}"` : 'disabled aria-hidden="true" tabindex="-1"'} aria-label="${LANG === 'ar' ? T('enlarge') + ' ' + T('certificateWord') + ' ' + esc(c.title) : T('enlarge') + ' ' + esc(c.title) + ' ' + T('certificateWord')}" style="${c.image ? '' : 'cursor:default'}">${img(c.image, c.title, T('certificateWord'))}</button><div class="cb"><b>${esc(c.title)}</b><span class="mu">${esc(c.issuer)}</span>${c.date ? `<span class="cd">${esc(c.date)}</span>` : ''}<span class="certBadge">${esc(certKindLabel(certKind(c)))}</span></div></div>`;
 const experienceListCard = (e, i) => `<a class="card reveal experienceCard" style="transition-delay:${(i % 3) * 90}ms" href="#/experience/${esc(e.id)}">
 <div class="thumb">${img(e.thumbnail || e.image, e.title || e.company, e.role)}<span class="chip">${esc(e.category || T('industry'))}</span></div>
 <div class="b"><div class="meta mono"><span>${esc(e.year || e.period)}</span><span class="view">${T('viewExperience')} &#8594;</span></div><h3>${esc(e.title || e.role)}</h3>
@@ -145,23 +151,47 @@ function backgroundExperienceTeaser(e) {
   </a>`;
 }
 
-function certSection(){
+const featuredCertificateImages = [
+  '793eae85d0f5b734.jpg',
+  'd8ee489730eed0e0.jpg',
+  'boring-sage-applied-robotics-2026.webp',
+  'solidworks-additive-manufacturing-cswa-am-2026.jpg',
+  'solidworks-simulation-associate-2026.webp'
+];
+const professionalTrainingImages = [
+  'udemy-ros2-jazzy-2026.jpg',
+  'linkedin-learning-engineering-drawings-2026.webp',
+  'linkedin-learning-solidworks-mechatronics-2026.webp',
+  'mckinsey-forward-2026.jpg'
+];
+
+function certSection() {
   const certs = C.certifications || [];
-  if(!certs.length) return "";
-  const tabs = [
-    ["all",T("certAll")],
-    ["credential",T("certCredentials")],
-    ["professional",T("certProfessional")],
-    ["course",T("certCourses")]
-  ];
-  return `<div id="certifications" class="cols certSection" style="grid-template-columns:1fr">
-    <div class="certSectionHead">
-      <h3 class="reveal">${T("certs")}</h3>
-      <div class="certFilters" role="group" aria-label="${esc(T("certFilterLabel"))}">
-        ${tabs.map(([kind,label])=>`<button type="button" data-cert-filter="${kind}" aria-pressed="${kind==="all"}" class="${kind==="all"?"on":""}">${esc(label)}</button>`).join("")}
-      </div>
-    </div>
-    <div class="certs">${certs.slice().sort((a,b)=>(a.priority||99)-(b.priority||99)).map(certCard).join("")}</div>
+  if (!certs.length) return '';
+  const byImage = new Map(certs.map(c => [c.image?.split('/').pop(), c]));
+  const featured = featuredCertificateImages.map(image => byImage.get(image)).filter(Boolean);
+  const training = professionalTrainingImages.map(image => byImage.get(image)).filter(Boolean);
+  const selected = new Set([...featured, ...training]);
+  const additional = certs.filter(c => !selected.has(c)).sort((a, b) => (a.priority || 99) - (b.priority || 99));
+  const tier = (className, heading, cards) => cards.length ? `<section class="certTier ${className}">
+    <h4>${heading}</h4>
+    <div class="certs">${cards.map(certCard).join('')}</div>
+  </section>` : '';
+
+  return `<div id="certifications" class="cols certSection">
+    <h3 class="reveal">${T('certs')}</h3>
+    ${tier('certFeatured', tr('Featured Credentials', 'اعتمادات مميزة'), featured)}
+    ${tier('certTraining', tr('Professional Training', 'تدريب مهني'), training)}
+    ${additional.length ? `<section class="certTier certAdditional">
+      <h4>${tr('Additional Courses', 'دورات إضافية')}</h4>
+      <details>
+        <summary class="pill o">
+          <span class="certMore">${tr('Show more', 'عرض المزيد')}</span>
+          <span class="certLess">${tr('Show less', 'عرض أقل')}</span>
+        </summary>
+        <div class="certs">${additional.map(certCard).join('')}</div>
+      </details>
+    </section>` : ''}
   </div>`;
 }
 
@@ -241,14 +271,24 @@ function home() {
 <div class="hireHero">
   <div class="hireIntro">
     <canvas class="heroDrone" width="204" height="82" aria-hidden="true"></canvas>
-    <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
+    <div class="heroIdentity">
+      <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
+      <p class="heroSpecialties">${tr(
+        'Robotics · Autonomous Systems · Mechanical Design · R&D',
+        'الروبوتات · الأنظمة الذاتية · التصميم الميكانيكي · البحث والتطوير'
+      )}</p>
+      <p class="heroAvailability"><span class="availabilityDot" aria-hidden="true"></span>${tr(
+        'Saudi Arabia · Open to relocation · Open to engineering opportunities',
+        'السعودية · مستعد للانتقال · متاح لفرص هندسية'
+      )}</p>
+    </div>
     <p class="heroStatement">${tr(
       'I turn engineering concepts into functional hardware by combining mechanical design, electronics, embedded software, and system integration from initial concept to real-world testing.',
       'أحوّل الأفكار الهندسية إلى أجهزة تعمل فعليًا. أجمع بين التصميم الميكانيكي والإلكترونيات والبرمجيات المضمنة وتكامل الأنظمة، من الفكرة الأولى حتى الاختبار العملي.'
     )}</p>
     <p class="hireCredentials">${tr(
-      'Certified SOLIDWORKS Professional (CSWP) · Saudi Arabia',
-      'محترف SOLIDWORKS معتمد (CSWP) · السعودية'
+      'Certified SOLIDWORKS Professional (CSWP)',
+      'محترف SOLIDWORKS معتمد (CSWP)'
     )}</p>
     <div class="heroEngineering">
       <ul aria-label="${tr('Engineering disciplines', 'المجالات الهندسية')}">
@@ -264,7 +304,10 @@ function home() {
       <a class="pill o heroProject" href="#/projects/university">${universityText()}<em>${ICON.university}</em></a>
     </div>
     <div class="heroContact">
-      <a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+      <div class="contactButtons">
+        <a class="pill o heroEmail" href="${esc(safeUrl(mail))}">${T('email')}<em>${ICON.mail}</em></a>
+        ${requestResume()}
+      </div>
       <button class="heroMotion" type="button" aria-label="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" title="${tr('Animate Musnad rain', 'تحريك حروف المسند')}" aria-pressed="false"><span aria-hidden="true"></span></button>
     </div>
   </div>
@@ -327,7 +370,7 @@ function experienceDetail(id) {
   if (!e) return `<div class="wrap wide">${nav('experience')}<h2 style="margin:80px 0 24px">${T('notFoundExperience')}</h2>${arrow(T('backExperience'), '#/experience')}</div>`;
   const GALI = normalizeGallery(e.gallery, e.galleryCaptions); GAL = GALI.map(g => g.src);
   const A = accentOf(e);
-  const links = [[T('github'), e.githubUrl], [T('demo'), e.videoUrl], [T('cad'), e.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('') || `<span class="mu">${T('coming')}</span>`;
+  const links = [[T('github'), e.githubUrl], [T('demo'), e.videoUrl], [T('cad'), e.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('');
   const sec = (h, body) => body ? `<div class="cols"><h3 class="reveal">${h}</h3><div>${body}</div></div>` : '';
   const stackPreview = (e.tags || []).slice(0, 5).join(', ') + ((e.tags || []).length > 5 ? ` +${e.tags.length - 5} ${T('moreItems')}` : '');
   return `<div class="proj experienceDetail" style="--acc:${A.acc};--acc-soft:${A.soft};--acc-bd:${A.bd};--acc-glow:${A.glow}">
@@ -336,7 +379,7 @@ ${detailHeader({
   summary: e.tagline || e.company, status: e.status, photo: e.cover || e.thumbnail || e.image
 })}
 <main class="wrap">
-<div class="bar"><div><small>${T('timeline')}</small>${esc(e.timeline || e.period || e.year)}</div><div><small>${T('role')}</small>${esc(e.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
+<div class="bar"><div><small>${T('timeline')}</small>${esc(e.timeline || e.period || e.year)}</div><div><small>${T('role')}</small>${esc(e.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div>${links ? `<div><small>${T('links')}</small>${links}</div>` : ''}</div>
 ${(e.tags || []).length > 5 ? `<div class="cloud">${e.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
 ${sec(T('overview'), richText(e.summary))}
 ${sec(T('contribution'), e.contribution?.length ? `<ul>${e.contribution.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : richText(e.contribution))}
@@ -401,7 +444,7 @@ function detail(id, group = 'main') {
   GAL = GALI.map(g => g.src);
   const A = accentOf(p);
   const prev = pool[(i - 1 + pool.length) % pool.length], next = pool[(i + 1) % pool.length];
-  const links = [[T('github'), p.githubUrl], [T('demo'), p.videoUrl], [T('cad'), p.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('') || `<span class="mu">${T('coming')}</span>`;
+  const links = [[T('github'), p.githubUrl], [T('demo'), p.videoUrl], [T('cad'), p.cadUrl]].filter(l => l[1]).map(l => `<a href="${esc(safeUrl(l[1]))}" target="_blank" rel="noopener noreferrer">${l[0]}</a>`).join('');
   const sec = (h, body) => body ? `<div class="cols"><h3 class="reveal">${h}</h3><div>${body}</div></div>` : '';
   const stackPreview = (p.tags || []).slice(0, 5).join(', ') + ((p.tags || []).length > 5 ? ` +${p.tags.length - 5} ${T('moreItems')}` : '');
   const portrait = p.id === 'scara-robotic-arm';
@@ -417,7 +460,7 @@ function detail(id, group = 'main') {
   return `<div class="proj${p.academic ? ' academicProject' : ''}${p.id === 'ros2-turtle-hunter' ? ' turtleHunterProject' : ''}" style="--acc:${A.acc};--acc-soft:${A.soft};--acc-bd:${A.bd};--acc-glow:${A.glow}">
 ${lead}
 <main class="wrap">${p.academic ? `<div style="padding-top:28px">${arrow(universityText(), back, 'o')}</div>` : ''}
-<div class="bar"><div><small>${T('timeline')}</small>${esc(p.timeline || p.year)}</div><div><small>${T('role')}</small>${esc(p.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div><div><small>${T('links')}</small>${links}</div></div>
+<div class="bar"><div><small>${T('timeline')}</small>${esc(p.timeline || p.year)}</div><div><small>${T('role')}</small>${esc(p.role || '—')}</div><div><small>${T('stack')}</small>${esc(stackPreview)}</div>${links ? `<div><small>${T('links')}</small>${links}</div>` : ''}</div>
 ${projectHighlights[p.id] ? `<dl class="projectHighlights">${projectHighlights[p.id].map(([en, ar], index) => `<div><dt>${[
   tr('What I owned', 'مسؤوليتي'), tr('What I developed', 'ما طوّرته'), tr('Results', 'النتائج')
 ][index]}</dt><dd>${esc(tr(en, ar))}</dd></div>`).join('')}</dl>` : ''}
@@ -533,23 +576,8 @@ function openLB() {
 function closeLB() { $('#lb').classList.remove('on'); app.inert = false; $('#stick').inert = false; $('#toTop').inert = false; if (lbReturnFocus?.isConnected) lbReturnFocus.focus(); lbReturnFocus = null; }
 
 let secretN = 0, secretT;
-function applyCertFilter(button){
-  const kind=button.dataset.certFilter;
-  if(!["all","credential","professional","course"].includes(kind)) return;
-  document.querySelectorAll("[data-cert-filter]").forEach(tab=>{
-    const selected=tab.dataset.certFilter===kind;
-    tab.classList.toggle("on",selected);
-    tab.setAttribute("aria-pressed",String(selected));
-  });
-  document.querySelectorAll(".certcard[data-cert-kind]").forEach(card=>{
-    card.hidden=kind!=="all" && card.dataset.certKind!==kind;
-  });
-}
-
 document.addEventListener('click', e => {
   const t = e.target;
-  const certTab = t.closest('[data-cert-filter]');
-  if (certTab) { applyCertFilter(certTab); return; }
   const f = t.closest('[data-c]');
   if (f) { const y = scrollY, selected = f.dataset.c; app.innerHTML = archive(selected); afterRender(); scrollTo(0, y); const active = [...app.querySelectorAll('[data-c]')].find(b => b.dataset.c === selected); active?.focus({preventScroll:true}); return; }
   const g = t.closest('[data-gi]'); if (g) { LBI = +g.dataset.gi; openLB(); return; }
