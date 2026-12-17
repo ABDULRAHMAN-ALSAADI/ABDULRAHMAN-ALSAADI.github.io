@@ -273,13 +273,9 @@ function home() {
     <canvas class="heroDrone" width="204" height="82" aria-hidden="true"></canvas>
     <div class="heroIdentity">
       <h1 aria-label="${esc(SITE.role)}"><span class="${LANG === 'en' ? 'typedTitle' : ''}" aria-hidden="true">${title}</span><span class="grad" aria-hidden="true">${esc(role.slice(1).join(' '))}</span></h1>
-      <p class="heroSpecialties">${tr(
-        'Robotics · Autonomous Systems · Mechanical Design · R&D',
-        'الروبوتات · الأنظمة الذاتية · التصميم الميكانيكي · البحث والتطوير'
-      )}</p>
       <p class="heroAvailability"><span class="availabilityDot" aria-hidden="true"></span>${tr(
-        'Saudi Arabia · Open to relocation · Open to engineering opportunities',
-        'السعودية · مستعد للانتقال · متاح لفرص هندسية'
+        'Based in Jeddah, Saudi Arabia · Open to relocation · Open to engineering opportunities',
+        'مقيم في جدة، السعودية · مستعد للانتقال · متاح لفرص هندسية'
       )}</p>
     </div>
     <p class="heroStatement">${tr(
@@ -318,7 +314,7 @@ function home() {
   </div>
 </div></div></header>
 <main id="mainContent" class="homeMain">
-<section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} &#8594;</span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} &#8594;</span></a></div></section>
+<section class="wrap sec featured" id="featured"><span class="k reveal">${T('selectedWork')}</span><h2 class="reveal" style="margin-bottom:14px">${T('featured')}</h2><p class="mu reveal sectionLead">${T('featuredLead')}</p><div class="grid featuredGrid">${featured.map((p, i) => card(p, i, true)).join('')}</div><div class="collectionLinks"><a href="#/projects">${tr("Explore engineering projects","استعرض المشاريع الهندسية")} <span>${DATA.length} <span aria-hidden="true">${tr('→', '←')}</span></span></a><a href="#/projects/university">${universityText()} <span>${ACADEMIC.length} <span aria-hidden="true">${tr('→', '←')}</span></span></a></div></section>
 <section class="wrap sec experienceHome" id="industry"><span class="k reveal">${T("career")}</span><h2 class="reveal">${T("industry")}</h2><div class="internshipStack">${EXP.map(backgroundExperienceTeaser).join('')}</div></section>
 <section class="wrap sec" id="about"><div class="cols" style="border:0;padding:0"><div><span class="k reveal">${T('about')}</span><h2 class="reveal">${esc(SITE.aboutTitle)}</h2></div><div><p class="reveal" style="font-size:clamp(17px,1.5vw,20px)">${esc(SITE.summary)}</p></div></div>
 <div class="strip compactStack"><small>${T("coreStack")}</small><ul>${(SITE.stack || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>
@@ -336,7 +332,7 @@ function archive(cat, group = projectGroup()) {
   const tabs = [[ 'main', '#/projects', LANG === 'ar' ? 'المشاريع الهندسية' : 'Engineering Projects', DATA.length ], ['university', '#/projects/university', universityText(), ACADEMIC.length]];
   const groupLabel = LANG === 'ar' ? 'أقسام المشاريع' : 'Project collections';
   const lead = group === 'university' ? (LANG === 'ar' ? 'مشاريع نفّذتها خلال دراستي للميكاترونكس في التصميم الميكانيكي والمحاكاة والإلكترونيات.' : 'Selected academic engineering studies in mechanical design, simulation and electronics completed during my Mechatronics Engineering degree.') : T('archiveLead');
-  return `<header class="hero" style="min-height:0"><div class="wrap wide">${nav('projects')}<span class="k reveal" style="margin-top:clamp(36px,6vw,64px)">${T('selected')}</span><h1 class="reveal" style="font-size:clamp(56px,10vw,132px)">${T('projects')}</h1>
+  return `<header class="hero" style="min-height:0"><div class="wrap wide">${nav('projects')}<span class="k reveal" style="margin-top:clamp(36px,6vw,64px)">${T('selected')}</span><h1 class="reveal" style="font-size:clamp(56px,10vw,132px)">${group === 'university' ? universityText() : T('projects')}</h1>
 <p class="mu reveal" style="max-width:52ch;margin-top:20px">${esc(lead)}</p></div></header>
 <section class="wrap"><div class="filters projectCollections" role="group" aria-label="${esc(groupLabel)}">${tabs.map(([key,href,label,count]) => `<a class="${key === group ? 'on' : ''}" href="${href}" ${key === group ? 'aria-current="page"' : ''}>${esc(label)} <span>${count}</span></a>`).join('')}</div><div class="filters" role="group" aria-label="${T('filter')}">${cats.map(c => `<button type="button" class="${c === cat ? 'on' : ''}" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
 <div class="grid">${pool.filter(p => cat === T('all') || p.category === cat).map((p, i) => card(p, i)).join('')}</div></section><div style="height:clamp(56px,8vw,96px)"></div>${foot()}`;
