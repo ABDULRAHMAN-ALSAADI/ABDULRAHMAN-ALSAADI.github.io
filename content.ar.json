@@ -98,7 +98,10 @@
         "الخدمات وواجهات الرسائل والخدمات المخصصة",
         "المعاملات وملفات التشغيل",
         "أدوات ros2 CLI وrqt وcolcon",
-        "تطوير مشروع باستخدام Turtlesim"
+        "تطوير مشروع باستخدام Turtlesim",
+        "تحويلات الإطارات (TF)",
+        "وصف الروبوت باستخدام URDF وXacro",
+        "محاكاة Gazebo والإضافات والمستشعرات"
       ]
     },
     {
@@ -324,6 +327,14 @@
       "image": "assets/media/udemy-ros2-jazzy-2026.jpg",
       "kind": "course",
       "priority": 7
+    },
+    {
+      "title": "ROS 2 للمبتدئين – المستوى الثاني: TF | URDF | RViz | Gazebo",
+      "issuer": "Udemy",
+      "date": "24 ديسمبر 2026",
+      "image": "assets/media/udemy-ros2-level2-2026.webp",
+      "kind": "course",
+      "priority": 19
     },
     {
       "title": "برنامج Forward من McKinsey.org",

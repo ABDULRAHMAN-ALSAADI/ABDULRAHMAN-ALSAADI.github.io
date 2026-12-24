@@ -160,6 +160,7 @@ const featuredCertificateImages = [
 ];
 const professionalTrainingImages = [
   'udemy-ros2-jazzy-2026.jpg',
+  'udemy-ros2-level2-2026.webp',
   'linkedin-learning-engineering-drawings-2026.webp',
   'linkedin-learning-solidworks-mechatronics-2026.webp',
   'mckinsey-forward-2026.jpg'

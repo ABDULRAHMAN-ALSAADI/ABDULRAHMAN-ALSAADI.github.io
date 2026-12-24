@@ -98,7 +98,10 @@
         "Services & Custom Message and Service Interfaces",
         "Parameters & Launch Files",
         "ros2 CLI, rqt & colcon",
-        "Turtlesim Project Development"
+        "Turtlesim Project Development",
+        "TF & Coordinate Frame Transforms",
+        "Robot Description with URDF & Xacro",
+        "Gazebo Simulation, Plugins & Sensors"
       ]
     },
     {
@@ -324,6 +327,14 @@
       "image": "assets/media/udemy-ros2-jazzy-2026.jpg",
       "kind": "course",
       "priority": 7
+    },
+    {
+      "title": "ROS 2 for Beginners Level 2 - TF | URDF | RViz | Gazebo",
+      "issuer": "Udemy",
+      "date": "Dec 24, 2026",
+      "image": "assets/media/udemy-ros2-level2-2026.webp",
+      "kind": "course",
+      "priority": 19
     },
     {
       "title": "McKinsey.org Forward Program",
