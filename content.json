@@ -830,6 +830,84 @@
       ]
     },
     {
+      "id": "ros2-robot-modeling-simulation",
+      "year": "2026",
+      "thumbnail": "assets/media/ros2-robot-modeling-simulation/mobile-manipulator.webp",
+      "cover": "assets/media/ros2-robot-modeling-simulation/mobile-manipulator.webp",
+      "coverPos": "50% 50%",
+      "gallery": [
+        "assets/media/ros2-robot-modeling-simulation/mobile-robot.png",
+        "assets/media/ros2-robot-modeling-simulation/robotic-arm.webp",
+        "assets/media/ros2-robot-modeling-simulation/mobile-manipulator.webp"
+      ],
+      "tags": [
+        "ROS 2 Jazzy",
+        "URDF / Xacro",
+        "TF2",
+        "RViz2",
+        "Gazebo Harmonic",
+        "ROS–Gazebo Bridge",
+        "SDF",
+        "Robot Modeling",
+        "Joint Position Control",
+        "Differential Drive"
+      ],
+      "githubUrl": "https://github.com/ABDULRAHMAN-ALSAADI/ros2-robot-modeling-simulation",
+      "cadUrl": "",
+      "videoUrl": "",
+      "title": "ROS 2 Robot Modeling & Simulation",
+      "short": "ROS 2 Robot Simulation",
+      "tagline": "Modeled and integrated a mobile robot, two-joint robotic arm and combined mobile manipulator in ROS 2 Jazzy and Gazebo.",
+      "category": "Learning & Technical Exercises",
+      "timeline": "Dec 2026",
+      "role": "Robotics Modeling & Systems Integration Project",
+      "status": "Simulation Bringup Verified",
+      "summary": "I developed parametric robot descriptions as part of my ROS 2 Level 2 learning, starting with the differential-drive mobile base and a two-degree-of-freedom arm. I extended the workspace into three separate simulation configurations, including a combined mobile manipulator, and used the same custom furnished Gazebo world to inspect each model alongside RViz2. The project connects robot modeling, coordinate transformations, simulation physics and ROS communication.",
+      "contribution": [
+        "Modeled the chassis, wheels, camera and arm links in URDF/Xacro, using reusable dimensions, inertia macros, collision geometry and fixed, continuous and revolute joints.",
+        "Configured TF frames, including the camera optical frame, and used robot_state_publisher and RViz2 to inspect the kinematic trees.",
+        "Integrated Gazebo differential-drive and joint-position controller plugins, synchronized simulated time, and connected sensor, actuator and joint-feedback topics using ROS–Gazebo bridges.",
+        "Combined the mobile base, camera and arm into a single robot with one connected frame tree and a unified four-joint feedback stream; configured separate launch paths for all three models.",
+        "Created and used a furnished SDF world for side-by-side Gazebo and RViz2 simulation demonstrations."
+      ],
+      "features": [
+        "Three reusable robot configurations: mobile base with RGB camera, fixed-base two-joint arm, and combined mobile manipulator.",
+        "Modular Xacro geometry and reusable Gazebo drive and arm-controller components.",
+        "Differential-drive velocity commands via /cmd_vel and individual arm joint position targets via Float64 topics.",
+        "One joint-state publisher for the combined robot, odometry-to-base TF, simulated clock, camera image and camera-info interfaces.",
+        "Configured 640 × 480 RGB camera at 20 Hz; camera stream performance is not yet benchmarked."
+      ],
+      "architecture": "A shared XML simulation launch expands the chosen Xacro description and passes the same URDF to robot_state_publisher and the Gazebo spawning node. The mobile drive plugin and arm joint-position controllers run in Gazebo, while a YAML-configured ROS–Gazebo bridge connects velocity and position commands, simulated clock, joint states, TF, and camera topics for the relevant model. The combined model mounts the arm on the mobile base using a fixed joint and publishes both wheel joints and both arm joints together.",
+      "results": "All three robot descriptions passed Xacro model validation. On 25 December 2026, I successfully spawned the mobile robot, standalone arm and combined mobile manipulator independently in the furnished Gazebo world and visualized their corresponding models and TF frames in RViz2. The combined model contains 10 links and 9 joints, including four actuated joints. These screenshots document successful simulation bringup and visual integration; quantitative motion, camera-stream and controller performance testing is not yet documented.",
+      "metrics": [
+        {
+          "label": "Robot configurations",
+          "value": "3"
+        },
+        {
+          "label": "Combined actuated joints",
+          "value": "4"
+        },
+        {
+          "label": "Combined robot links",
+          "value": "10"
+        },
+        {
+          "label": "Combined robot joints",
+          "value": "9"
+        },
+        {
+          "label": "Camera resolution (configured)",
+          "value": "640×480"
+        }
+      ],
+      "galleryCaptions": [
+        "Differential-drive mobile robot in the furnished Gazebo world (left), with its corresponding RViz2 model and TF frames (right).",
+        "Standalone two-joint robotic arm spawned independently in the same world, alongside its RViz2 visualization.",
+        "Combined mobile manipulator with the arm mounted on the moving base, displayed in Gazebo and RViz2."
+      ]
+    },
+    {
       "id": "mycobot-280-ros2-simulation",
       "title": "myCobot 280 ROS 2 Learning Simulation",
       "tagline": "I used a simulated myCobot 280 to practice ROS 2 and send joint trajectories to a robot arm.",
